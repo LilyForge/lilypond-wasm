@@ -7,8 +7,17 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
+from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[2]
+# Transport alternatives only: the registry's original SHA-256 remains authoritative.
+MIRRORS = {
+    'sources/zlib-1.3.1.tar.gz': (
+        'https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz',
+    ),
+}
+ATTEMPTS_PER_URL = 2
 
 def sha(path):
     with path.open('rb') as f:
@@ -37,23 +46,61 @@ def verify(path, row):
         raise ValueError(f'missing or unsafe input: {path}')
     if row.get('bytes') is not None and path.stat().st_size != row['bytes']:
         raise ValueError(f'size mismatch: {path}')
-    if sha(path) != row['sha256']:
-        raise ValueError(f'SHA256 mismatch: {path}')
+    observed = sha(path)
+    if observed != row['sha256']:
+        raise ValueError(f'SHA256 mismatch: {path}: expected {row["sha256"]}, observed {observed}')
+
+def safe_url(url):
+    # Effective release/CDN URLs can carry short-lived signed query parameters.
+    u = urlsplit(url)
+    return urlunsplit((u.scheme, u.netloc.rsplit('@', 1)[-1], u.path, '', ''))
+
+def download_attempt(url, partial):
+    if urlsplit(url).scheme != 'https':
+        raise ValueError('only HTTPS download sources are allowed')
+    result = subprocess.run(
+        ['curl', '--disable', '-fLsS', '--proto', '=https', '--proto-redir', '=https',
+         '--connect-timeout', '20', '--max-time', '300', '--max-filesize', '536870912',
+         '--output', str(partial), '--write-out', '%{http_code}\\n%{url_effective}', url],
+        capture_output=True, text=True, check=False,
+    )
+    status, _, effective = result.stdout.partition('\n')
+    return result.returncode, status, safe_url(effective.strip())
 
 def fetch_one(cache, row, fetch):
     path = cache/row['path']
     if path.exists() or path.is_symlink() or not fetch:
+        # Never silently replace a corrupted pre-existing cache entry.
         verify(path, row)
-    else:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        partial = path.with_suffix(path.suffix+'.partial')
-        try:
-            subprocess.run(['curl','-fLsS','--proto','=https','--proto-redir','=https','--connect-timeout','20','--max-time','600','--retry','2','--output',str(partial),row['url']], check=True)
-            verify(partial,row)
-            partial.replace(path)
-        finally:
-            partial.unlink(missing_ok=True)
-    print('VERIFIED', row['path'], flush=True)
+        print('VERIFIED', row['path'], 'cache', flush=True)
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    urls = (row['url'], *MIRRORS.get(row['path'], ()))
+    # Cycle through independent sources before retrying the same endpoint.
+    for attempt in range(1, ATTEMPTS_PER_URL+1):
+        for url in urls:
+            with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name+'.',
+                                             suffix='.partial', delete=False) as f:
+                partial = Path(f.name)
+            record = {'path': row['path'], 'attempt': attempt, 'url': safe_url(url),
+                      'expectedSha256': row['sha256']}
+            try:
+                code, status, effective = download_attempt(url, partial)
+                record.update({'curlExit': code, 'httpStatus': status, 'effectiveUrl': effective,
+                               'bytes': partial.stat().st_size, 'observedSha256': sha(partial)})
+                if code:
+                    raise ValueError(f'curl exited {code}')
+                verify(partial, row)
+                partial.replace(path)
+                record['result'] = 'VERIFIED'
+                print('DOWNLOAD', json.dumps(record, sort_keys=True), flush=True)
+                return
+            except (ValueError, OSError, subprocess.SubprocessError) as exc:
+                record.update({'result': 'REJECTED', 'error': str(exc)})
+                print('DOWNLOAD', json.dumps(record, sort_keys=True), flush=True)
+            finally:
+                partial.unlink(missing_ok=True)
+    raise ValueError(f'all HTTPS attempts failed integrity/transport checks: {row["path"]}')
 
 def run_git(dest, *args):
     return subprocess.check_output(['git','-C',str(dest),*args], text=True).strip()

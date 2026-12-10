@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/phase01-build.yml'
+      - 'scripts/phase01/inputs.py'
   workflow_dispatch:
     inputs:
       repeat_clean_build:

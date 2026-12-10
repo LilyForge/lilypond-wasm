@@ -1,5 +1,6 @@
 import gzip, hashlib, importlib, json, struct, sys, tempfile, unittest
 from pathlib import Path
+from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/phase01'))
 import inputs, adapt, manifest
 
@@ -17,6 +18,38 @@ class Phase01Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'archive';p.write_bytes(b'a');l=Path(d)/'link';l.symlink_to(p)
             with self.assertRaisesRegex(ValueError,'unsafe'): inputs.verify(l,{'sha256':inputs.sha(p)})
+    def test_fetch_fallback_preserves_digest(self):
+        import contextlib, io
+        row={'path':'sources/zlib-1.3.1.tar.gz','url':'https://zlib.net/fossils/zlib-1.3.1.tar.gz',
+             'sha256':hashlib.sha256(b'correct').hexdigest()}
+        calls=[]
+        def download(url, partial):
+            calls.append(url)
+            partial.write_bytes(b'wrong' if len(calls)==1 else b'correct')
+            return 0,'200',url
+        with tempfile.TemporaryDirectory() as d, patch.object(inputs,'download_attempt',side_effect=download), contextlib.redirect_stdout(io.StringIO()) as log:
+            cache=Path(d);inputs.fetch_one(cache,row,True)
+            self.assertEqual((cache/row['path']).read_bytes(),b'correct')
+            self.assertEqual(calls,[row['url'],inputs.MIRRORS[row['path']][0]])
+            self.assertIn('REJECTED',log.getvalue());self.assertIn('VERIFIED',log.getvalue())
+            self.assertIn(hashlib.sha256(b'wrong').hexdigest(),log.getvalue())
+            self.assertFalse(list(cache.rglob('*.partial')))
+    def test_fetch_rejects_all_mismatches_and_bad_cache(self):
+        import contextlib, io
+        row={'path':'sources/test.tar.gz','url':'https://example.invalid/test.tar.gz',
+             'sha256':hashlib.sha256(b'correct').hexdigest()}
+        def download(url, partial):
+            partial.write_bytes(b'wrong');return 0,'200',url
+        with tempfile.TemporaryDirectory() as d, patch.object(inputs,'download_attempt',side_effect=download) as mock, contextlib.redirect_stdout(io.StringIO()):
+            cache=Path(d)
+            with self.assertRaisesRegex(ValueError,'all HTTPS attempts'): inputs.fetch_one(cache,row,True)
+            self.assertEqual(mock.call_count,inputs.ATTEMPTS_PER_URL)
+            self.assertFalse((cache/row['path']).exists());self.assertFalse(list(cache.rglob('*.partial')))
+            (cache/row['path']).write_bytes(b'wrong')
+            with self.assertRaisesRegex(ValueError,'SHA256 mismatch'): inputs.fetch_one(cache,row,True)
+            self.assertEqual(mock.call_count,inputs.ATTEMPTS_PER_URL)
+    def test_effective_url_diagnostic_strips_credentials(self):
+        self.assertEqual(inputs.safe_url('https://user:pass@cdn.example.org/file?token=secret#frag'),'https://cdn.example.org/file')
     def test_adapt_exact(self):
         line='meson_devel_build glib "$SRC/glib-2.82.5"'
         self.assertEqual(adapt.adapt(line),line+' --wrap-mode=nodownload')
