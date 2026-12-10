@@ -1,0 +1,28 @@
+# Source license evidence review — phase 00
+
+Source: verified archive notices collected by Actions run 48556779390; path and SHA-256 index in `docs/reports/evidence/00-ci-audit.json`. This classifies components and identifies gaps; it does not certify the corresponding-source obligation or a complete license bundle. Source inputs include tests/build scripts not necessarily linked into the final runtime. Check actual linked objects and packaged assets in phase 01. Preserve full original notices, not this summary, before distribution.
+
+| Component | License status | Evidence / remaining work |
+|---|---|---|
+| zlib | Zlib | root LICENSE; contrib license separate |
+| libpng | Libpng-2.0 for current reference library, legacy terms also in LICENSE | root LICENSE; contrib MIT/GPL distinct |
+| Expat | MIT | COPYING |
+| FreeType | FTL selected | LICENSE.TXT identifies dual licensing; obtain docs/FTL.TXT and check optional parts |
+| HarfBuzz | old MIT-style (HPND-family; preserve full notices) | COPYING; individual components/test fonts separately licensed |
+| libunistring | LGPL-3.0-or-later | COPYING.LIB plus COPYING |
+| libffi | MIT | LICENSE, LICENSE-BUILDTOOLS separate |
+| Boehm GC | permissive, multiple copyright notices | no matching notice filename in original collector; review README and source headers |
+| Guile | LGPL-3.0-or-later | LICENSE, COPYING.LESSER, COPYING; lightening separate, JIT disabled |
+| GLib | LGPL-2.1-or-later | upstream declaration; original collector missed top-level text; gvdb LGPL and docs separate |
+| FriBidi | LGPL-2.1-or-later | COPYING |
+| Pixman | MIT-style | COPYING |
+| Fontconfig | MIT-style | COPYING |
+| Cairo | LGPL-2.1 or MPL-1.1; LGPL selected | COPYING, COPYING-LGPL-2.1; util/test licensing separate |
+| Pango | LGPL-2.1-or-later upstream declaration; COPYING historical LGPL v2 text | source headers must be checked for precise effective version |
+| LilyPond | GPL-3.0-or-later | LICENSE, COPYING; documentation GFDL; Emmentaler OFL |
+| PCRE2 | BSD-3-Clause and listed additional notices | LICENCE |
+| Meson wrap patch | MIT | exact LICENSE.build preserved here |
+| Native fonts/data | Emmentaler OFL-1.1, URW AGPL-3.0 + font exception, TeX Gyre GUST Font License | upstream notice; exact font files, origin and applicable license texts still to be mapped |
+| SDK/runtime/sysroot | mixed; Emscripten MIT/NCSA, LLVM Apache-2.0 with LLVM exception, Binaryen Apache-2.0 | candidate SDK not yet fully inventoried; installed compiler tools are distinct from linked runtime code |
+
+No font binaries are included. Project license GPL-3.0-or-later does not replace third-party terms. Full gate remains BLOCKED.

@@ -44,3 +44,5 @@ bash scripts/checkout_baseline.sh
 python3 scripts/audit_baseline.py
 node scripts/smoke_sightread.mjs # only after the audit succeeds
 ```
+
+The follow-up phase 00 provenance workflow (`phase00-provenance.yml`) validates a candidate SDK and native runtime-data manifest. See `docs/reports/00-provenance-probe.md` for limits; it does not build LilyPond.

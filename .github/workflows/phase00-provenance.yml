@@ -1,0 +1,40 @@
+name: Phase 00 SDK and native provenance probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/phase00-provenance.yml'
+      - 'build/provenance/candidate.json'
+      - 'scripts/probe_provenance.py'
+      - 'scripts/probe_sdk.sh'
+      - 'tests/fixtures/sdk-exceptions.cpp'
+      - 'tests/test_provenance.py'
+permissions:
+  contents: read
+concurrency:
+  group: phase00-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Foundation regressions
+        run: python3 -m unittest discover -s tests -v
+      - name: Native data manifest and reference Wasm metadata
+        run: python3 scripts/probe_provenance.py
+      - name: Pinned SDK flag probe (no LilyPond rebuild)
+        if: ${{ !cancelled() }}
+        run: bash scripts/probe_sdk.sh
+      - name: Upload evidence only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase00-provenance-evidence
+          path: work/provenance-evidence/
+          retention-days: 7
+          if-no-files-found: warn

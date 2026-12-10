@@ -17,3 +17,5 @@ Current phase: 00 only. Foundation published on main. Maintainer approved GPL-3.
 See `docs/reports/00-audit.md`. Gate 00 remains OPEN; do not mark PASS or auto-start phase 01. No release claims.
 
 Phase 00 follow-up: `docs/reports/00-ci-bootstrap.md`. Successful audit collection alone does not close provenance or SDK gates.
+
+Phase 00 follow-up probe: `docs/reports/00-provenance-probe.md` — immutable SDK candidate and native manifest/metadata checks prepared. CI results pending; gate remains OPEN.

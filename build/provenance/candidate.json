@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "native": {
+    "archive": "lilypond-2.26.0-linux-x86_64.tar.gz",
+    "url": "https://gitlab.com/lilypond/lilypond/-/releases/v2.26.0/downloads/lilypond-2.26.0-linux-x86_64.tar.gz",
+    "sha256": "cd8a097a9f52cb2b9f4e7914774786f203f4fc61fcd299afcbb63c23fa5c6b24",
+    "bytes": 42590078,
+    "pinSource": "observed in run 48556779390; must compare to official package metadata",
+    "metadataUrl": "https://gitlab.com/api/v4/projects/lilypond%2Flilypond/packages/58476196/package_files?per_page=100"
+  },
+  "sdk": {
+    "version": "6.0.9",
+    "repository": "https://github.com/emscripten-core/emsdk.git",
+    "commit": "5eb0bde7585670252e8ba05e9d361627bffd08b5",
+    "tagsBlob": "4b23816789b6facbb0017e2793c6e48cb60d9b4a",
+    "manifestBlob": "46255d395079f138da13ff0bda757bd2fbc71254",
+    "release": "f04ea239d533260dd1db760dd2d668d5f9a88d6b",
+    "archiveUrl": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/f04ea239d533260dd1db760dd2d668d5f9a88d6b/wasm-binaries.tar.xz",
+    "status": "CANDIDATE: exact Sightread build SDK unknown; compatibility requires actual link/run and subsequent full build"
+  }
+}
