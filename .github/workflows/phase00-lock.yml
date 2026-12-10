@@ -23,4 +23,6 @@ jobs:
       - name: Validate phase 00 handoff lock
         run: python3 scripts/verify_phase00_lock.py
       - name: Check shell syntax
-        run: bash -n scripts/checkout_baseline.sh scripts/probe_sdk.sh
+        run: |
+          bash -n scripts/checkout_baseline.sh
+          bash -n scripts/probe_sdk.sh
