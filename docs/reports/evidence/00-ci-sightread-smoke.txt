@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "node": "v22.23.5",
+  "outputs": {
+    "score.midi": 182,
+    "score.svg": 6352
+  },
+  "logs": [
+    "GNU LilyPond 2.26.0 (running Guile 3.0)",
+    "Changing working directory to: `/output'",
+    "Processing `/input/score.ly'",
+    "Parsing...",
+    "Interpreting music...",
+    "Preprocessing graphical objects...",
+    "Interpreting music...",
+    "MIDI output to `score.midi'...",
+    "Finding the ideal number of pages...",
+    "Fitting music on 1 page...",
+    "Drawing systems...",
+    "Success: compilation successfully completed"
+  ]
+}

@@ -1,0 +1,18 @@
+test_mismatch_never_published (test_audit_baseline.AuditTests.test_mismatch_never_published) ... ok
+test_tar_notice_no_extraction_or_symlink (test_audit_baseline.AuditTests.test_tar_notice_no_extraction_or_symlink) ... ok
+test_unpinned_native_not_pass (test_audit_baseline.AuditTests.test_unpinned_native_not_pass) ... ok
+test_zip_notice (test_audit_baseline.AuditTests.test_zip_notice) ... ok
+test_actual_bytes (test_inventory.InventoryTests.test_actual_bytes) ... ok
+test_duplicate_rejected (test_inventory.InventoryTests.test_duplicate_rejected) ... ok
+test_hash_rejected (test_inventory.InventoryTests.test_hash_rejected) ... ok
+test_metadata (test_inventory.InventoryTests.test_metadata) ... ok
+test_missing_tool (test_inventory.InventoryTests.test_missing_tool) ... ok
+test_patch_mismatch (test_inventory.InventoryTests.test_patch_mismatch) ... ok
+test_traversal (test_inventory.InventoryTests.test_traversal) ... ok
+test_unlicensed_wrap_cannot_pass (test_inventory.InventoryTests.test_unlicensed_wrap_cannot_pass) ... ok
+test_untracked_missing_hash (test_inventory.InventoryTests.test_untracked_missing_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.009s
+
+OK
