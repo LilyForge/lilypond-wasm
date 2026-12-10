@@ -1,0 +1,19 @@
+{
+  "commit":"c6f21637ef7e9b75f5ab64a06f2762311f564f46",
+  "packageVersion":"0.2.0",
+  "binaryRelease":"v0.1.1",
+  "artifacts": [
+    {"name":"lilypond.mjs","bytes":189241,"sha256":"3fe115d72d1a3b3e345c457e46356646ef131f9adbfeec1d007da05294ec5388"},
+    {"name":"lilypond.wasm","bytes":15266329,"sha256":"f267b45340454f472ee6c8a6b0e1b27ee53ce75b8326c0bda6c7ff3e55965137"},
+    {"name":"runtime.data.bin","bytes":15914502,"sha256":"2c823124d890f51b3bff3a617d609aa31c71ce26341cc18558fd10c91dd81117"}
+  ],
+  "patchBlobs": {
+    "libunistring-emscripten-locale.patch":"d7311d441befca8116d91efe09f5d71457d93444",
+    "gc-emscripten-static-roots.patch":"187ee9e640a5b3e86ea4dd3de729d0fe824820db",
+    "guile-wasm.patch":"e9d9936fd7e22d457c94b3596204c757305102b2",
+    "guile-module-init.patch":"c5dc7ff0b44a048b02a635b688e096e8ceb76423",
+    "glib-emscripten-size-type.patch":"82bd269b05102f27067ff8069d015b6073a4f312",
+    "pango-single-thread.patch":"83d30df4111338ffde161a8de9adf03ec3bcf103"
+  },
+  "evidence":"Values declared by pinned upstream, not independently verified against downloaded bytes. v0.2.0 JS package references v0.1.1 engine release."
+}

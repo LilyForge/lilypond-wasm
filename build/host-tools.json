@@ -1,0 +1,32 @@
+{
+ "tools": [
+  {"name":"git","version":null,"license":"GPL-2.0-only"},
+  {"name":"python3","version":null,"license":"PSF-2.0"},
+  {"name":"node","version":null,"minimum":"20.11","license":"MIT + third-party"},
+  {"name":"bun","version":null,"license":"MIT + third-party"},
+  {"name":"emcc","version":null,"license":"MIT AND NCSA"},
+  {"name":"em++","version":null,"license":"MIT AND NCSA"},
+  {"name":"emar","version":null,"license":"MIT AND NCSA"},
+  {"name":"emranlib","version":null,"license":"MIT AND NCSA"},
+  {"name":"emstrip","version":null,"license":"MIT AND NCSA"},
+  {"name":"emnm","version":null,"license":"MIT AND NCSA"},
+  {"name":"emconfigure","version":null,"license":"MIT AND NCSA"},
+  {"name":"emmake","version":null,"license":"MIT AND NCSA"},
+  {"name":"emcmake","version":null,"license":"MIT AND NCSA"},
+  {"name":"wasm-opt","version":null,"license":"Apache-2.0"},
+  {"name":"meson","version":null,"license":"Apache-2.0"},
+  {"name":"ninja","version":null,"license":"Apache-2.0"},
+  {"name":"cmake","version":null,"license":"BSD-3-Clause"},
+  {"name":"autoconf","version":null,"license":"GPL-3.0-or-later WITH Autoconf-exception-3.0"},
+  {"name":"pkg-config","version":null,"license":"implementation-dependent (pkgconf ISC or pkg-config GPL-2.0-or-later)"},
+  {"name":"bison","version":null,"license":"GPL-3.0-or-later WITH Bison-exception-2.2"},
+  {"name":"flex","version":null,"license":"BSD-2-Clause"},
+  {"name":"guile","version":"3.0.11","license":"LGPL-3.0-or-later"},
+  {"name":"lilypond","version":"2.26.0","license":"GPL-3.0-or-later"},
+  {"name":"cc","version":null,"license":"implementation-dependent"},
+  {"name":"make","version":null,"license":"GPL-3.0-or-later (GNU make)"},
+  {"name":"patch","version":null,"license":"GPL-3.0-or-later (GNU patch)"},
+  {"name":"perl","version":null,"license":"Artistic-1.0-Perl OR GPL-1.0-or-later"}
+ ],
+ "note":"Host tool versions other than native Guile and LilyPond are not pinned by inspected baseline. Inventory only; phase 01 must lock versions, host image and transitive tools. Licenses identify expected implementations, not a complete host SBOM."
+}

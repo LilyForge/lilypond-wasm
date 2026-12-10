@@ -1,0 +1,236 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "tools": [
+    {
+      "name": "git",
+      "path": "/usr/bin/git",
+      "expected": null,
+      "observed": "git version 2.47.3",
+      "probeExit": 0,
+      "status": "PRESENT_UNPINNED"
+    },
+    {
+      "name": "python3",
+      "path": "/opt/pyvenv/bin/python3",
+      "expected": null,
+      "observed": "Python 3.13.5",
+      "probeExit": 0,
+      "status": "PRESENT_UNPINNED"
+    },
+    {
+      "name": "node",
+      "path": "/opt/nvm/versions/node/v22.16.0/bin/node",
+      "expected": null,
+      "observed": "v22.16.0",
+      "probeExit": 0,
+      "status": "PRESENT_UNPINNED"
+    },
+    {
+      "name": "bun",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "emcc",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "em++",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "emar",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "emranlib",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "emstrip",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "emnm",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "emconfigure",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "emmake",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "emcmake",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "wasm-opt",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "meson",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "ninja",
+      "path": "/usr/bin/ninja",
+      "expected": null,
+      "observed": "1.12.1",
+      "probeExit": 0,
+      "status": "PRESENT_UNPINNED"
+    },
+    {
+      "name": "cmake",
+      "path": "/usr/bin/cmake",
+      "expected": null,
+      "observed": "cmake version 3.31.6",
+      "probeExit": 0,
+      "status": "PRESENT_UNPINNED"
+    },
+    {
+      "name": "autoconf",
+      "path": "/usr/bin/autoconf",
+      "expected": null,
+      "observed": "autoconf (GNU Autoconf) 2.72",
+      "probeExit": 0,
+      "status": "PRESENT_UNPINNED"
+    },
+    {
+      "name": "pkg-config",
+      "path": "/usr/bin/pkg-config",
+      "expected": null,
+      "observed": "1.8.1",
+      "probeExit": 0,
+      "status": "PRESENT_UNPINNED"
+    },
+    {
+      "name": "bison",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "flex",
+      "path": null,
+      "expected": null,
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "guile",
+      "path": null,
+      "expected": "3.0.11",
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "lilypond",
+      "path": null,
+      "expected": "2.26.0",
+      "observed": null,
+      "status": "MISSING"
+    },
+    {
+      "name": "cc",
+      "path": "/usr/bin/cc",
+      "expected": null,
+      "observed": "cc (Debian 14.2.0-19) 14.2.0",
+      "probeExit": 0,
+      "status": "PRESENT_UNPINNED"
+    },
+    {
+      "name": "make",
+      "path": "/usr/bin/make",
+      "expected": null,
+      "observed": "GNU Make 4.4.1",
+      "probeExit": 0,
+      "status": "PRESENT_UNPINNED"
+    },
+    {
+      "name": "patch",
+      "path": "/usr/bin/patch",
+      "expected": null,
+      "observed": "GNU patch 2.8",
+      "probeExit": 0,
+      "status": "PRESENT_UNPINNED"
+    },
+    {
+      "name": "perl",
+      "path": "/usr/bin/perl",
+      "expected": null,
+      "observed": "This is perl 5, version 40, subversion 1 (v5.40.1) built for x86_64-linux-gnu-thread-multi",
+      "probeExit": 0,
+      "status": "PRESENT_UNPINNED"
+    }
+  ],
+  "status": "BLOCKED",
+  "blockers": [
+    "git",
+    "python3",
+    "node",
+    "bun",
+    "emcc",
+    "em++",
+    "emar",
+    "emranlib",
+    "emstrip",
+    "emnm",
+    "emconfigure",
+    "emmake",
+    "emcmake",
+    "wasm-opt",
+    "meson",
+    "ninja",
+    "cmake",
+    "autoconf",
+    "pkg-config",
+    "bison",
+    "flex",
+    "guile",
+    "lilypond",
+    "cc",
+    "make",
+    "patch",
+    "perl"
+  ]
+}

@@ -1,0 +1,4 @@
+# ADR 0003 — Explicit offline asset lifecycle
+Status: accepted as design; implementation phase 08.
+
+Install verified, versioned assets atomically; retain previous version until new manifest and assets are committed. CacheStorage or OPFS/IndexedDB behind provider based on host capability and measured quota; never assume persistent storage grant. Check availability before ready; handle eviction/quota failures, avoid partial install, permit explicit reinstallation. Native packaged assets use the same provider contract; compile path never fetches remotely. Alternative eager network fetch inside compile is rejected because it breaks offline and privacy guarantees. Native data and SDK provenance remain blocked. Test first install, reload offline, offline failure, eviction, update interruption and downgrade/recovery.

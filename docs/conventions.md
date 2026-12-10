@@ -1,0 +1,2 @@
+# Conventions
+English technical docs and code. Keep build, runtime, packaging, audit and benchmarks separated. Every phase records starting commit, changed files, commands, actual results and gate. PASS means evidence; FAIL means failed verification; BLOCKED means missing prerequisite; NOT RUN means no execution. Immutable sources, patch provenance, no hidden dependency fetch during compile, no generated binaries in git. No desktop repo changes. No remote push/publication without separate authorization.

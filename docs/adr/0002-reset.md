@@ -1,0 +1,4 @@
+# ADR 0002 — Worker and fresh engine per job
+Status: accepted as baseline; validation pending.
+
+Single dedicated worker; no pthreads or required SharedArrayBuffer/COOP/COEP. Reuse verified immutable assets and compiled module, instantiate a new engine and MEMFS per job. Guile globals, GC roots and compiler exit behavior make in-place reset unproven; fresh worker for every job is safer but adds module load/unpack overhead. Hard terminate active worker on abort/deadline, discard stale generation, recreate lazily. Test long Scheme loop, repeated jobs, concurrent cancellation, preload/dispose races, memory recovery and worker loss in phase 02/06. A fresh instance is not proof of isolation; keep the security gate open.

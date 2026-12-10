@@ -1,0 +1,4 @@
+Metadata: PASS
+Source archives: NOT RUN
+Sightread artifacts: NOT RUN
+Full provenance: BLOCKED (PCRE2, PCRE2 Meson wrap patch, native LilyPond data, Emmentaler, URW Base35, TeX Gyre, Emscripten/LLVM/Binaryen/sysroot, host tool pins, Source archives, Sightread artifacts)
