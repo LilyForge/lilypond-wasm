@@ -1,0 +1,40 @@
+{
+  "status": "FLAG_PROBE_PASS",
+  "files": [
+    {
+      "path": "downloads/f04ea239d533260dd1db760dd2d668d5f9a88d6b-wasm-binaries.tar.xz",
+      "sha256": "d5c6c2917fbc1cae1a7d1e581f1c0b2817369dd57f94c7a0d05921476f1a7287",
+      "bytes": 298541944
+    },
+    {
+      "path": "downloads/node-v24.19.0-linux-x64.tar.xz",
+      "sha256": "14b342e71204f811bde6153be8e04b62aef63c236fef92b55f9c83154b409647",
+      "bytes": 31633904
+    },
+    {
+      "path": "node/24.19.0_64bit/bin/node",
+      "sha256": "bc17c508ffeed0ec622934f9b7fa72f8e78da65350e63c3eceb56fa688aa5e12",
+      "bytes": 125989464
+    },
+    {
+      "path": "upstream/bin/clang-24",
+      "sha256": "107e4af1c18238a15601730f925e5c254e1905477999099d8024f1ec3311d73d",
+      "bytes": 147591784
+    },
+    {
+      "path": "upstream/bin/wasm-opt",
+      "sha256": "ece1f96898dc8df0190f21a9641e7323b995eb16aae1a381bd608e80dac3a963",
+      "bytes": 17325856
+    },
+    {
+      "path": "upstream/emscripten/em++",
+      "sha256": "498eba9b6aacffca1c358ba340fc7b37015d7867cb211c7f2d45784ee9310f03",
+      "bytes": 1045
+    },
+    {
+      "path": "upstream/emscripten/emcc",
+      "sha256": "498eba9b6aacffca1c358ba340fc7b37015d7867cb211c7f2d45784ee9310f03",
+      "bytes": 1045
+    }
+  ]
+}

@@ -46,3 +46,5 @@ node scripts/smoke_sightread.mjs # only after the audit succeeds
 ```
 
 The follow-up phase 00 provenance workflow (`phase00-provenance.yml`) validates a candidate SDK and native runtime-data manifest. See `docs/reports/00-provenance-probe.md` for limits; it does not build LilyPond.
+
+Phase-00 handoff inputs and evidence: [`build/provenance/phase00-lock.json`](build/provenance/phase00-lock.json). Validate metadata with `python3 scripts/verify_phase00_lock.py`; optionally verify staged archives with `--sdk-downloads DIR --native-dir DIR`. The verified pre-build lock is not a custom engine build or release. See `docs/status.md` for current gate states.

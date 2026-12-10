@@ -1,21 +1,18 @@
-# Status — 00 foundation
+# Status — 00 foundation / handoff
 
-Current phase: 00 only. Foundation published on main. Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. No engine build, no implementation of worker yet.
+Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. No custom LilyPond WASM build or runtime/worker implementation yet. Desktop repository unchanged.
 
-| Gate | State | Evidence |
+| Phase-00 criterion | State | Evidence |
 |---|---|---|
-| Reference revision, source manifest and baseline metadata | PASS (metadata only) | `build/*.json`, pinned GitHub reads |
-| Complete provenance / SDK / native data and license lock | BLOCKED | 21 pinned downloads verified; native archive and manifest pinned; SDK and complete notices remain open |
+| Reference revision, source and artifact pins | PASS | 18 source/wrap and 3 released assets verified, run 48556779390 |
+| Native input identity and asset manifest | PASS | official GitLab archive hash and 306-file manifest, independently reproduced on three runs |
+| SDK candidate pin and compatibility of reference link flags | PASS (candidate probe only) | two archive SHA-256 pins, compiler identities, actual C++ exception/longjmp WASM probe; run 48559678246 |
 | Architecture, ADR, feature matrix | PASS (design only) | `docs/architecture.md`, `docs/adr/`, `docs/features.md` |
-| Environment check script | PASS (script); BLOCKED (host) | `docs/reports/evidence/00-environment.json` |
-| Foundation tests | PASS (16 local and CI tests) | `docs/reports/evidence/00-provenance-local.txt` |
+| Environment check script | PASS (script); BLOCKED (local host) | `docs/reports/evidence/00-environment.json`; Linux CI functional |
+| Source license classification | PASS (pre-build inventory) | source review, supplemental source texts, 42 classified native font assets, 61 SDK license candidates; **not** release compliance |
+| Foundation tests | PASS | 17 tests on CI, 20 tests locally including final lock validator |
 | Project license | PASS (owner decision) | `LICENSE`, `licenses/README.md` |
-| Network audit and upstream smoke | PASS | `docs/reports/evidence/00-ci-audit.json`, `00-ci-sightread-smoke.txt`; Actions run 48556779390 |
-| Actual native/WASM compile, parity, security, physical mobile | NOT RUN | no toolchain / devices |
-| Phase 01 handoff fully locked | BLOCKED | audit action items |
+| Network audit and upstream smoke | PASS | actual Sightread SVG/MIDI output, run 48556779390 |
+| Phase-01 handoff | READY | `build/provenance/phase00-lock.json`, `scripts/verify_phase00_lock.py`, `docs/reports/00-provenance-probe.md` |
 
-See `docs/reports/00-audit.md`. Gate 00 remains OPEN; do not mark PASS or auto-start phase 01. No release claims.
-
-Phase 00 follow-up: `docs/reports/00-ci-bootstrap.md`. Successful audit collection alone does not close provenance or SDK gates.
-
-Phase 00 follow-up probe: `docs/reports/00-provenance-probe.md` — immutable SDK candidate and native manifest/metadata checks prepared. Run 48558527035 authenticated native bytes and produced manifest; SDK installed but probe stopped before compilation because wasm-opt was not on PATH. Corrected run 48558985385 PASS (native verification and SDK flag/runtime smoke); full SDK archive digest lock and source notice review pending. Gate remains OPEN.
+**Phase 00 pre-build audit/handoff: PASS.** This does not certify a reproducible engine build. The original source registry and early reports are historical audit snapshots; the phase-00 lock and current source review supersede their provisional provenance status fields. The original `verify_inventory.py` full build inventory check can still report BLOCKED: container image and host tool closure, actual Guile/GC/LilyPond build, generated sysroot/link/asset SBOM, native/WASM parity, browser/device/security tests and final distribution compliance are not done. These are explicit phase 01 and later gates, not silently waived tests. No phase 01 implementation started, no release.

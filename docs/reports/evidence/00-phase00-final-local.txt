@@ -1,0 +1,28 @@
+Phase 00 lock metadata: PASS
+Local archive-byte verification: PARTIAL/NOT RUN (use --sdk-downloads and --native-dir); remote evidence recorded separately
+Full reproducible build and release compliance: NOT VERIFIED by this check
+test_mismatch_never_published (test_audit_baseline.AuditTests.test_mismatch_never_published) ... ok
+test_tar_notice_no_extraction_or_symlink (test_audit_baseline.AuditTests.test_tar_notice_no_extraction_or_symlink) ... ok
+test_unpinned_native_not_pass (test_audit_baseline.AuditTests.test_unpinned_native_not_pass) ... ok
+test_zip_notice (test_audit_baseline.AuditTests.test_zip_notice) ... ok
+test_actual_bytes (test_inventory.InventoryTests.test_actual_bytes) ... ok
+test_duplicate_rejected (test_inventory.InventoryTests.test_duplicate_rejected) ... ok
+test_hash_rejected (test_inventory.InventoryTests.test_hash_rejected) ... ok
+test_metadata (test_inventory.InventoryTests.test_metadata) ... ok
+test_missing_tool (test_inventory.InventoryTests.test_missing_tool) ... ok
+test_patch_mismatch (test_inventory.InventoryTests.test_patch_mismatch) ... ok
+test_traversal (test_inventory.InventoryTests.test_traversal) ... ok
+test_unlicensed_wrap_cannot_pass (test_inventory.InventoryTests.test_unlicensed_wrap_cannot_pass) ... ok
+test_untracked_missing_hash (test_inventory.InventoryTests.test_untracked_missing_hash) ... ok
+test_metadata (test_phase00_lock.Phase00LockTests.test_metadata) ... ok
+test_missing_archive (test_phase00_lock.Phase00LockTests.test_missing_archive) ... ok
+test_missing_font (test_phase00_lock.Phase00LockTests.test_missing_font) ... ok
+test_exact_regular_file (test_probe_notices.NoticeProbeTests.test_exact_regular_file) ... ok
+test_metadata_match (test_provenance.ProvenanceTests.test_metadata_match) ... ok
+test_native_manifest_links (test_provenance.ProvenanceTests.test_native_manifest_links) ... ok
+test_wasm_sections (test_provenance.ProvenanceTests.test_wasm_sections) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.097s
+
+OK

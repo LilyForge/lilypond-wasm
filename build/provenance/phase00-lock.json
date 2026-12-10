@@ -1,0 +1,569 @@
+{
+  "schemaVersion": 1,
+  "scope": "Phase 00 pre-build handoff; not full build or distribution lock",
+  "evidence": {
+    "run": 48559678246,
+    "head": "5b4250ba05f90d4479c141156c58a4c3ffaa7fff",
+    "artifact": 16411591924,
+    "artifactSha256": "7382267634ea8d90e7b1aa7b4f1eab227ceaa7b7524243f8373554a0eef528d2"
+  },
+  "reference": {
+    "sourceRegistry": "build/dependencies.json",
+    "baselineRegistry": "build/sightread-baseline.json",
+    "noticeRepository": "https://github.com/sightread/lilypond-wasm",
+    "noticeCommit": "c6f21637ef7e9b75f5ab64a06f2762311f564f46",
+    "noticeBlobs": {
+      "licenses/FreeType.txt": "c406d150fa57aaf7a5b950b6cf302daeba1d0bb9",
+      "licenses/GUST-FONT-LICENSE.txt": "939f314a77b7aa12cd72a700be308c8e6627c360",
+      "licenses/LGPL-2.1.txt": "f1ed6182c52833b498109b1a9403ea83fc8bf465",
+      "licenses/LGPL-3.0.txt": "cca7fc278f5c81ce23a2687208f0d63a6ea44009",
+      "licenses/OFL-1.1.txt": "bbf7c69ff935c3f3fffc669023b73f7802d48eb2",
+      "licenses/PERMISSIVE-NOTICES.txt": "26047e90eba55cae7fe4e8daf4a974145519432e",
+      "licenses/THIRD-PARTY-NOTICES.txt": "944526e99f7d60724bcb5d1bccd8a6d054f53823",
+      "licenses/emscripten.txt": "a1fe6bfe14682088b17842c5f2c8a0c383ab9bf6",
+      "licenses/urw-COPYING.txt": "dba13ed2ddf783ee8118c6a581dbf75305f816a3",
+      "licenses/urw-LICENSE.txt": "cf22439fffd0a70f1078eb38644aeaba02fabb96"
+    },
+    "licenseReview": "licenses/source-review.md",
+    "sourceRegistrySha256": "fa76adcb90f0229c7b9fe3d8c1f9fedafea1a66260a4ad72ade52aebb172c38b",
+    "baselineRegistrySha256": "c3c63b881486d9306cdf9ba41e6ee777f6b649f9fd3cf672f627a18e1ab31145",
+    "verifiedDownloadRun": 48556779390,
+    "registryStatus": "The source registry is the original audit snapshot. This lock and source-review.md supersede its provisional status fields; all 18 source/wrap archives were verified."
+  },
+  "native": {
+    "archive": "lilypond-2.26.0-linux-x86_64.tar.gz",
+    "url": "https://gitlab.com/lilypond/lilypond/-/releases/v2.26.0/downloads/lilypond-2.26.0-linux-x86_64.tar.gz",
+    "sha256": "cd8a097a9f52cb2b9f4e7914774786f203f4fc61fcd299afcbb63c23fa5c6b24",
+    "bytes": 42590078,
+    "pinSource": "Official GitLab package file 292968091; matched size and SHA-256 on run 48558527035",
+    "metadataUrl": "https://gitlab.com/api/v4/projects/lilypond%2Flilypond/packages/58476196/package_files?per_page=100",
+    "manifestSha256": "aa0ebf862a95f775593f09b0d726438fe86d04048ffcb74d9457231bb3d74cf9",
+    "manifestFiles": 306,
+    "manifestBytes": 10054768,
+    "manifest": "build/provenance/native-linux-x86_64-manifest.json",
+    "fontClassifications": [
+      {
+        "path": "fonts/otf/C059-BdIta.otf",
+        "bytes": 103444,
+        "sha256": "60d0ab6a22e4018b1232806d98f4015e04f9a0a569db7a169c40d55e2a9f6252",
+        "family": "URW Base35",
+        "license": "AGPL-3.0-only WITH Font-exception-2.0 (upstream declaration)",
+        "referenceNotices": [
+          "urw-COPYING.txt",
+          "urw-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/C059-Bold.otf",
+        "bytes": 100692,
+        "sha256": "75dea10068264324522e7b96612083582eee0158eb728fa9c219279890f33e26",
+        "family": "URW Base35",
+        "license": "AGPL-3.0-only WITH Font-exception-2.0 (upstream declaration)",
+        "referenceNotices": [
+          "urw-COPYING.txt",
+          "urw-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/C059-Italic.otf",
+        "bytes": 101324,
+        "sha256": "77852deabd3a84f7d0213932239de522410309374c2255ccbd510f01dc7c6e80",
+        "family": "URW Base35",
+        "license": "AGPL-3.0-only WITH Font-exception-2.0 (upstream declaration)",
+        "referenceNotices": [
+          "urw-COPYING.txt",
+          "urw-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/C059-Roman.otf",
+        "bytes": 97476,
+        "sha256": "e00cc7b88f0cf25ae43f0e48de39d0043fe042b55719a3ac32669ab3369542ec",
+        "family": "URW Base35",
+        "license": "AGPL-3.0-only WITH Font-exception-2.0 (upstream declaration)",
+        "referenceNotices": [
+          "urw-COPYING.txt",
+          "urw-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/NimbusMonoPS-Bold.otf",
+        "bytes": 87520,
+        "sha256": "f036d05d2168c7f71cb11d31e81d11133f3d09711e24ebde19d08a24842384d5",
+        "family": "URW Base35",
+        "license": "AGPL-3.0-only WITH Font-exception-2.0 (upstream declaration)",
+        "referenceNotices": [
+          "urw-COPYING.txt",
+          "urw-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/NimbusMonoPS-BoldItalic.otf",
+        "bytes": 89580,
+        "sha256": "a67ed9e364c933c79fc3ce88e17a0265334697c184b065407e754d43cbbf6d0a",
+        "family": "URW Base35",
+        "license": "AGPL-3.0-only WITH Font-exception-2.0 (upstream declaration)",
+        "referenceNotices": [
+          "urw-COPYING.txt",
+          "urw-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/NimbusMonoPS-Italic.otf",
+        "bytes": 82648,
+        "sha256": "7f1f85498027e07befadd3c7592518909b9e8c7f96ee5615e0b21be0c399c4b4",
+        "family": "URW Base35",
+        "license": "AGPL-3.0-only WITH Font-exception-2.0 (upstream declaration)",
+        "referenceNotices": [
+          "urw-COPYING.txt",
+          "urw-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/NimbusMonoPS-Regular.otf",
+        "bytes": 77936,
+        "sha256": "4f225ca8e13acb16f733ce741693105e527d5f7a5443901b9ecc190fca4e149b",
+        "family": "URW Base35",
+        "license": "AGPL-3.0-only WITH Font-exception-2.0 (upstream declaration)",
+        "referenceNotices": [
+          "urw-COPYING.txt",
+          "urw-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/NimbusSans-Bold.otf",
+        "bytes": 83264,
+        "sha256": "7f33328e6b4d4cd21b45fa625791928c9407dc702db6780e56b09ca9a3ecaa67",
+        "family": "URW Base35",
+        "license": "AGPL-3.0-only WITH Font-exception-2.0 (upstream declaration)",
+        "referenceNotices": [
+          "urw-COPYING.txt",
+          "urw-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/NimbusSans-BoldItalic.otf",
+        "bytes": 95396,
+        "sha256": "3f47fb34fcb7de09f8cbc9f305191340ddebf7a068419f4bb5f49287dea59b87",
+        "family": "URW Base35",
+        "license": "AGPL-3.0-only WITH Font-exception-2.0 (upstream declaration)",
+        "referenceNotices": [
+          "urw-COPYING.txt",
+          "urw-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/NimbusSans-Italic.otf",
+        "bytes": 95244,
+        "sha256": "7b0bef5686aa58c0fd0f0d01beeae56664208490e30ca6a25431281c9a0c6402",
+        "family": "URW Base35",
+        "license": "AGPL-3.0-only WITH Font-exception-2.0 (upstream declaration)",
+        "referenceNotices": [
+          "urw-COPYING.txt",
+          "urw-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/NimbusSans-Regular.otf",
+        "bytes": 82264,
+        "sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08",
+        "family": "URW Base35",
+        "license": "AGPL-3.0-only WITH Font-exception-2.0 (upstream declaration)",
+        "referenceNotices": [
+          "urw-COPYING.txt",
+          "urw-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/emmentaler-11.otf",
+        "bytes": 103416,
+        "sha256": "797c60445ffb2826809332a0185c4c7ab84028c1c766128c6fa5eaed43d232f9",
+        "family": "Emmentaler",
+        "license": "OFL-1.1",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/emmentaler-13.otf",
+        "bytes": 103916,
+        "sha256": "595d9c6c03d4a2aafb39d235d0f41aca57e8fc78b5ea578d7cf8128ecdc38780",
+        "family": "Emmentaler",
+        "license": "OFL-1.1",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/emmentaler-14.otf",
+        "bytes": 103228,
+        "sha256": "202aa9dad3ca2886885905192c21798f5bbcebe6ccf375fefa4f68a08156c044",
+        "family": "Emmentaler",
+        "license": "OFL-1.1",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/emmentaler-16.otf",
+        "bytes": 104144,
+        "sha256": "fd3e332dc3d3a2ae7bd99fd33bb5f869a6b89be9d1456b09f8097905805ddd04",
+        "family": "Emmentaler",
+        "license": "OFL-1.1",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/emmentaler-18.otf",
+        "bytes": 102788,
+        "sha256": "a2d8d55fd6df6867bef6b33c25e245c62ac3488faaacc34d43a3e61de90146a3",
+        "family": "Emmentaler",
+        "license": "OFL-1.1",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/emmentaler-20.otf",
+        "bytes": 102548,
+        "sha256": "f68f414053cab3c3a19b7a15360c6f622db74bde25b0ce66004328150b2adee7",
+        "family": "Emmentaler",
+        "license": "OFL-1.1",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/emmentaler-23.otf",
+        "bytes": 103484,
+        "sha256": "214df9e3dde4e9c4057df8ef722dc3c8c55555d4d8dec8b7a640b028b75b572d",
+        "family": "Emmentaler",
+        "license": "OFL-1.1",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/emmentaler-26.otf",
+        "bytes": 103400,
+        "sha256": "630cd6e91f28d413e18f27879b72caef84db8a53561b538e8448f4b3f98920ab",
+        "family": "Emmentaler",
+        "license": "OFL-1.1",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/emmentaler-brace.otf",
+        "bytes": 119924,
+        "sha256": "4d119722558bc56f861ebea2876e90c186500d080dec39b77799e5a16446dc1e",
+        "family": "Emmentaler",
+        "license": "OFL-1.1",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/texgyrecursor-bold.otf",
+        "bytes": 87288,
+        "sha256": "95e9755bfa05759e8d1f8fba21a919ba46091e1275aeb5bf831dffd9c93b041e",
+        "family": "TeX Gyre",
+        "license": "GUST Font License",
+        "referenceNotices": [
+          "GUST-FONT-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/texgyrecursor-bolditalic.otf",
+        "bytes": 90360,
+        "sha256": "6aa5c41f489b898aa890c543e7dcd5e732c63894babc65569e01ee7e46533d82",
+        "family": "TeX Gyre",
+        "license": "GUST Font License",
+        "referenceNotices": [
+          "GUST-FONT-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/texgyrecursor-italic.otf",
+        "bytes": 87536,
+        "sha256": "545f24a2a9e5dd5ace865fe5e80134f55a37794b36e26abae5424aebff600056",
+        "family": "TeX Gyre",
+        "license": "GUST Font License",
+        "referenceNotices": [
+          "GUST-FONT-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/texgyrecursor-regular.otf",
+        "bytes": 84652,
+        "sha256": "0667deb48aa0e88be8f499c4d308e8b9116f290e7f969b0f5a34ee15c9644272",
+        "family": "TeX Gyre",
+        "license": "GUST Font License",
+        "referenceNotices": [
+          "GUST-FONT-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/texgyreheros-bold.otf",
+        "bytes": 135204,
+        "sha256": "b170162835f4efc288886dd4231406dc47e19b614cf4416836635599d44a7d60",
+        "family": "TeX Gyre",
+        "license": "GUST Font License",
+        "referenceNotices": [
+          "GUST-FONT-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/texgyreheros-bolditalic.otf",
+        "bytes": 135264,
+        "sha256": "166fc6d068d9c9974281555cb3d730365537a9b676ab269bb5163f5a75496505",
+        "family": "TeX Gyre",
+        "license": "GUST Font License",
+        "referenceNotices": [
+          "GUST-FONT-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/texgyreheros-italic.otf",
+        "bytes": 139208,
+        "sha256": "6473df7fa107b3fb4be38973710afe22b0640c2ac076d5337cf126bed9aa108c",
+        "family": "TeX Gyre",
+        "license": "GUST Font License",
+        "referenceNotices": [
+          "GUST-FONT-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/texgyreheros-regular.otf",
+        "bytes": 133600,
+        "sha256": "6ae1a09d5a940367b7aaaa91ee8bd8a2c333bfe193e7096e23f931357d62081f",
+        "family": "TeX Gyre",
+        "license": "GUST Font License",
+        "referenceNotices": [
+          "GUST-FONT-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/texgyreschola-bold.otf",
+        "bytes": 141752,
+        "sha256": "988c7b2a0ff0eae77d1df3338751b3c47a5e759117734a375b8e7f9de80e698b",
+        "family": "TeX Gyre",
+        "license": "GUST Font License",
+        "referenceNotices": [
+          "GUST-FONT-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/texgyreschola-bolditalic.otf",
+        "bytes": 144864,
+        "sha256": "95f085da44c04817771f2a3a754b6eeb442b9a79e79f51dc3b0612e3cc0d75cc",
+        "family": "TeX Gyre",
+        "license": "GUST Font License",
+        "referenceNotices": [
+          "GUST-FONT-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/texgyreschola-italic.otf",
+        "bytes": 143152,
+        "sha256": "2f45b8c394037951aaec73d947f0b0c3af715950f8f207c9f4290ba37a53a4d2",
+        "family": "TeX Gyre",
+        "license": "GUST Font License",
+        "referenceNotices": [
+          "GUST-FONT-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/otf/texgyreschola-regular.otf",
+        "bytes": 140596,
+        "sha256": "935b82e25f56b1d1276ca82793205e8ce254fbb37ebd38bedf7388cef21fbf44",
+        "family": "TeX Gyre",
+        "license": "GUST Font License",
+        "referenceNotices": [
+          "GUST-FONT-LICENSE.txt"
+        ]
+      },
+      {
+        "path": "fonts/svg/emmentaler-11.svg",
+        "bytes": 322657,
+        "sha256": "3f505a38168812b0097702ed363109d5cb7e998b8665d744e3fd45b5742b6dcf",
+        "family": "Emmentaler",
+        "license": "OFL-1.1 (upstream declaration; generated font)",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/svg/emmentaler-13.svg",
+        "bytes": 322765,
+        "sha256": "ab11a5d067f1e01c01298217919655f0be8813ca3db4845b91d9f6595a6e6699",
+        "family": "Emmentaler",
+        "license": "OFL-1.1 (upstream declaration; generated font)",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/svg/emmentaler-14.svg",
+        "bytes": 322530,
+        "sha256": "1a5f7dca6fb8b67ab0da4e85cf93c340b0b92786730f877e4f84a6bf9427cd9e",
+        "family": "Emmentaler",
+        "license": "OFL-1.1 (upstream declaration; generated font)",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/svg/emmentaler-16.svg",
+        "bytes": 321256,
+        "sha256": "e47937d50cce6dd793e2b42b009f14d417f35a0aae1122996e3170aee64cad82",
+        "family": "Emmentaler",
+        "license": "OFL-1.1 (upstream declaration; generated font)",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/svg/emmentaler-18.svg",
+        "bytes": 320662,
+        "sha256": "211331ce4375b78c25603fb1189a2ec98e7846f036565b3f2d94cc6df9de5033",
+        "family": "Emmentaler",
+        "license": "OFL-1.1 (upstream declaration; generated font)",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/svg/emmentaler-20.svg",
+        "bytes": 319975,
+        "sha256": "af786c963f5da4f580a25a0bc8e7da397763d451301aa720005a1927dafff3ae",
+        "family": "Emmentaler",
+        "license": "OFL-1.1 (upstream declaration; generated font)",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/svg/emmentaler-23.svg",
+        "bytes": 318670,
+        "sha256": "b75ea85d4a4206036921354287ed5a1e56263f3a1814e36e16f0430aa8b2f7b7",
+        "family": "Emmentaler",
+        "license": "OFL-1.1 (upstream declaration; generated font)",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/svg/emmentaler-26.svg",
+        "bytes": 318003,
+        "sha256": "7af0ebd3c5852ebc9d4dbfa63e8021a329c1f205196e3c2c58e921ed8071d115",
+        "family": "Emmentaler",
+        "license": "OFL-1.1 (upstream declaration; generated font)",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      },
+      {
+        "path": "fonts/svg/emmentaler-brace.svg",
+        "bytes": 286402,
+        "sha256": "c8229da513ac8793d3c680f03511358dc9aacf9b9304c5fc353758229414f677",
+        "family": "Emmentaler",
+        "license": "OFL-1.1 (upstream declaration; generated font)",
+        "referenceNotices": [
+          "OFL-1.1.txt"
+        ]
+      }
+    ]
+  },
+  "sdk": {
+    "version": "6.0.9",
+    "repository": "https://github.com/emscripten-core/emsdk.git",
+    "commit": "5eb0bde7585670252e8ba05e9d361627bffd08b5",
+    "tagsBlob": "4b23816789b6facbb0017e2793c6e48cb60d9b4a",
+    "manifestBlob": "46255d395079f138da13ff0bda757bd2fbc71254",
+    "release": "f04ea239d533260dd1db760dd2d668d5f9a88d6b",
+    "archiveUrl": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/f04ea239d533260dd1db760dd2d668d5f9a88d6b/wasm-binaries.tar.xz",
+    "status": "FLAG_PROBE_PASS: candidate only; full build unproven",
+    "emscriptenCommit": "4e4223852a0835923411059a3929907d7df1232e",
+    "clangVersion": "24.0.0git",
+    "clangCommit": "510126255f89d693717c1ce7105b593f995f07c1",
+    "binaryenVersion": "132",
+    "binaryenRevision": "version_132-49-gd03c25ea4",
+    "nodeVersion": "24.19.0",
+    "archives": [
+      {
+        "path": "downloads/f04ea239d533260dd1db760dd2d668d5f9a88d6b-wasm-binaries.tar.xz",
+        "sha256": "d5c6c2917fbc1cae1a7d1e581f1c0b2817369dd57f94c7a0d05921476f1a7287",
+        "bytes": 298541944,
+        "url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/f04ea239d533260dd1db760dd2d668d5f9a88d6b/wasm-binaries.tar.xz"
+      },
+      {
+        "path": "downloads/node-v24.19.0-linux-x64.tar.xz",
+        "sha256": "14b342e71204f811bde6153be8e04b62aef63c236fef92b55f9c83154b409647",
+        "bytes": 31633904,
+        "url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/deps/node-v24.19.0-linux-x64.tar.xz"
+      }
+    ],
+    "observedBinaries": [
+      {
+        "path": "node/24.19.0_64bit/bin/node",
+        "sha256": "bc17c508ffeed0ec622934f9b7fa72f8e78da65350e63c3eceb56fa688aa5e12",
+        "bytes": 125989464
+      },
+      {
+        "path": "upstream/bin/clang-24",
+        "sha256": "107e4af1c18238a15601730f925e5c254e1905477999099d8024f1ec3311d73d",
+        "bytes": 147591784
+      },
+      {
+        "path": "upstream/bin/wasm-opt",
+        "sha256": "ece1f96898dc8df0190f21a9641e7323b995eb16aae1a381bd608e80dac3a963",
+        "bytes": 17325856
+      },
+      {
+        "path": "upstream/emscripten/em++",
+        "sha256": "498eba9b6aacffca1c358ba340fc7b37015d7867cb211c7f2d45784ee9310f03",
+        "bytes": 1045
+      },
+      {
+        "path": "upstream/emscripten/emcc",
+        "sha256": "498eba9b6aacffca1c358ba340fc7b37015d7867cb211c7f2d45784ee9310f03",
+        "bytes": 1045
+      }
+    ],
+    "licenseIndex": "docs/reports/evidence/00-sdk-license-index.json",
+    "archivePinSource": "Observed bytes downloaded by pinned emsdk over HTTPS and used in successful flag probe; not independently signed upstream digest. Verify both before future extraction."
+  },
+  "supplementalNoticeEvidence": "docs/reports/evidence/00-supplemental-source-notices.json",
+  "remaining": [
+    "Phase 01: pin container image and host tool versions; verify archives before extraction; build and record actual Guile/GC/LilyPond dependencies and generated sysroot.",
+    "Phase 01: complete linked-object and generated asset SBOM, font source mapping and corresponding source instructions. Phase 09/11: independent distribution/license compliance review.",
+    "Exact original SDK of Sightread is unavailable; candidate is for our source build, not a byte-identical reconstruction claim."
+  ],
+  "resolvedInputs": {
+    "PCRE2": {
+      "status": "verified SHA-256",
+      "version": "10.42",
+      "license": "BSD-3-Clause and listed additional notices"
+    },
+    "PCRE2 Meson wrap patch": {
+      "status": "verified SHA-256",
+      "version": "10.42-2",
+      "license": "MIT",
+      "notice": "licenses/PCRE2-Meson-LICENSE.build"
+    },
+    "native LilyPond data": {
+      "status": "verified official package hash and runtime manifest",
+      "manifest": "build/provenance/native-linux-x86_64-manifest.json"
+    },
+    "Emmentaler / URW / TeX Gyre": {
+      "status": "native file hashes and upstream reference license classification recorded",
+      "manifest": "native.fontClassifications"
+    },
+    "SDK": {
+      "status": "pinned release archives and selected executable hashes; flag/runtime probe PASS",
+      "manifest": "sdk"
+    }
+  }
+}
