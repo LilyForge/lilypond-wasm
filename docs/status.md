@@ -6,9 +6,9 @@ Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 0
 
 | Criterion | State |
 |---|---|
-| New build/manifest/smoke scripts | IMPLEMENTED; 26 foundation + phase 01 tests PASS on CI |
-| Pinned source/SDK/native/reference input closure | PASS — 24 inputs verified, run 48588653423 |
-| Source build, host closure and offline build | BLOCKED — first CI failed during APT TLS bootstrap; second failed at zlib integrity check before Docker; retry/fallback awaiting CI verification |
+| New build/manifest/smoke scripts | IMPLEMENTED; 29 foundation + phase 01 tests PASS on CI |
+| Pinned source/SDK/native/reference input closure | PASS — all 24 inputs verified again in run 48652095974 |
+| Source build, host closure and offline build | BLOCKED — run 48652095974 passed TLS and all input checks; snapshot returned HTTP 500/503 on unnecessary indexes; narrowed snapshot and host cache awaiting CI |
 | Native / Sightread / candidate smoke and browser | NOT RUN in phase 01 |
 | Reproducibility, debug/profiling and linked SBOM | OPEN |
 | Handoff to phase 02 | BLOCKED |

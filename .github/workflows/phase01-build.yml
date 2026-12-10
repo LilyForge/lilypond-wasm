@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/phase01-build.yml'
       - 'scripts/phase01/inputs.py'
+      - 'build/phase01/**'
+      - 'scripts/phase01/driver.sh'
   workflow_dispatch:
     inputs:
       repeat_clean_build:
@@ -30,13 +32,34 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -v
           python3 scripts/verify_phase00_lock.py
-          for f in scripts/phase01/*.sh; do bash -n "$f"; done
+          for f in scripts/phase01/*.sh build/phase01/*.sh; do bash -n "$f"; done
           for f in scripts/phase01/*.mjs; do node --check "$f"; done
-      - name: Fetch and verify inputs, build pinned host container
+      - name: Fetch and verify pinned inputs
         run: |
           mkdir -p work/phase01-runs
           set -o pipefail
-          bash scripts/phase01/driver.sh bootstrap 2>&1 | tee work/phase01-runs/bootstrap.log
+          bash scripts/phase01/driver.sh fetch 2>&1 | tee work/phase01-runs/fetch.log
+      - name: Restore exact host toolchain cache (main only)
+        id: host-cache
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: work/phase01-host-cache
+          key: phase01-host-main-amd64-v1-${{ hashFiles('build/phase01/Dockerfile', 'build/phase01/provision-apt.sh', 'scripts/phase01/driver.sh') }}
+      - name: Provision and validate host toolchain
+        env:
+          PHASE01_RESTORE_HOST_CACHE: ${{ steps.host-cache.outputs.cache-hit == 'true' }}
+          PHASE01_SAVE_HOST_CACHE: ${{ github.ref == 'refs/heads/main' }}
+        run: |
+          mkdir -p work/phase01-runs
+          set -o pipefail
+          bash scripts/phase01/driver.sh provision 2>&1 | tee work/phase01-runs/provision.log
+      - name: Save validated host toolchain before source build
+        if: github.ref == 'refs/heads/main' && steps.host-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: work/phase01-host-cache
+          key: phase01-host-main-amd64-v1-${{ hashFiles('build/phase01/Dockerfile', 'build/phase01/provision-apt.sh', 'scripts/phase01/driver.sh') }}
       - name: First clean build, network disabled
         run: bash scripts/phase01/driver.sh build release-1
       - name: Actual Node and native compiler smoke
@@ -55,7 +78,9 @@ jobs:
         with:
           name: phase01-evidence
           path: |
-            work/phase01-runs/bootstrap.log
+            work/phase01-runs/fetch.log
+            work/phase01-runs/provision.log
+            work/phase01-runs/host-packages.tsv
             work/phase01-inputs/host-image.txt
             work/phase01-runs/*/build.log
             work/phase01-runs/*/smoke.log

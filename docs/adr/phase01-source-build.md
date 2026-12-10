@@ -14,3 +14,7 @@ Status: proposed implementation, integration and actual build not yet verified.
 ## Bootstrap CA trust correction
 
 The first remote attempt verified all 24 inputs but failed before compilation because the base image lacks CA roots. Mount the host CA bundle with BuildKit for the signed HTTPS snapshot fetch only; the installed CA package still comes from the snapshot. No certificate/signature bypass, no floating APT package source, and no host trust bundle copied into the final image. The driver accepts `PHASE01_CA_BUNDLE` as an explicit path override. Bootstrap logs are retained even on failure. CI remains bounded and path-scoped as described in the integration report.
+
+## Snapshot availability and CI host reuse
+
+After successful TLS and input verification, run 48652095974 failed on unnecessary backports/multiverse snapshot indexes. Restrict explicit signed apt sources to noble/noble-updates/noble-security main and universe; require actual apt dependency resolution, verified download and local-only installation. Bounded retries apply to indexes and downloads, not partially installed packages. Keep snapshot timestamp and Ubuntu digest unchanged. CI saves only the validated host image before compiling, using an exact recipe-keyed main-branch cache; no partial/prefix restore, no target artifact reuse. Checksums and image/manifest validation detect cache corruption or mismatch, not malicious replacement by a trusted cache writer. Independent host reprovisioning remains a separate reproducibility check. Cache is not a release or compiler artifact.
