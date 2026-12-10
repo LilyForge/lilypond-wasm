@@ -105,6 +105,8 @@ def main():
         archive = args.work/native['archive']; rows = native_manifest(archive)
         (args.evidence/'native-runtime-manifest.json').write_text(json.dumps(rows, indent=2)+'\n')
         report['nativeManifest'] = {'files': len(rows), 'bytes': sum(r['bytes'] for r in rows), 'sha256': digest(args.evidence/'native-runtime-manifest.json')}
+        if 'manifestSha256' in native and (report['nativeManifest']['sha256'] != native['manifestSha256'] or len(rows) != native['manifestFiles'] or report['nativeManifest']['bytes'] != native['manifestBytes']):
+            raise ValueError('native runtime manifest differs from verified pin')
         (args.evidence/'native-notices.json').write_text(json.dumps(notices(archive), indent=2)+'\n')
         try:
             raw = subprocess.check_output(['curl','-fsSL','--proto','=https','--proto-redir','=https','--max-time','30',native['metadataUrl']], timeout=40)

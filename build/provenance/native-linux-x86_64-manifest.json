@@ -1,0 +1,1532 @@
+[
+  {
+    "path": "fonts/00-lilypond-fonts.conf",
+    "bytes": 3224,
+    "sha256": "da5f3da0ccacb6ddac0e9b304c1bcb3dcf0c2b295ce9daf003a2c34706d72ec2"
+  },
+  {
+    "path": "fonts/99-lilypond-fonts.conf",
+    "bytes": 992,
+    "sha256": "288f5a97a4d70977959016677aadeb58d8bfc536ac89085f4b983cf26658d8bf"
+  },
+  {
+    "path": "fonts/emmentaler-font.conf",
+    "bytes": 654,
+    "sha256": "0e40484c30d8a47f6a3d7fddf6f54f423a68ae8e8c4e8f51d60c6dc9cf3e4052"
+  },
+  {
+    "path": "fonts/otf/C059-BdIta.otf",
+    "bytes": 103444,
+    "sha256": "60d0ab6a22e4018b1232806d98f4015e04f9a0a569db7a169c40d55e2a9f6252"
+  },
+  {
+    "path": "fonts/otf/C059-Bold.otf",
+    "bytes": 100692,
+    "sha256": "75dea10068264324522e7b96612083582eee0158eb728fa9c219279890f33e26"
+  },
+  {
+    "path": "fonts/otf/C059-Italic.otf",
+    "bytes": 101324,
+    "sha256": "77852deabd3a84f7d0213932239de522410309374c2255ccbd510f01dc7c6e80"
+  },
+  {
+    "path": "fonts/otf/C059-Roman.otf",
+    "bytes": 97476,
+    "sha256": "e00cc7b88f0cf25ae43f0e48de39d0043fe042b55719a3ac32669ab3369542ec"
+  },
+  {
+    "path": "fonts/otf/NimbusMonoPS-Bold.otf",
+    "bytes": 87520,
+    "sha256": "f036d05d2168c7f71cb11d31e81d11133f3d09711e24ebde19d08a24842384d5"
+  },
+  {
+    "path": "fonts/otf/NimbusMonoPS-BoldItalic.otf",
+    "bytes": 89580,
+    "sha256": "a67ed9e364c933c79fc3ce88e17a0265334697c184b065407e754d43cbbf6d0a"
+  },
+  {
+    "path": "fonts/otf/NimbusMonoPS-Italic.otf",
+    "bytes": 82648,
+    "sha256": "7f1f85498027e07befadd3c7592518909b9e8c7f96ee5615e0b21be0c399c4b4"
+  },
+  {
+    "path": "fonts/otf/NimbusMonoPS-Regular.otf",
+    "bytes": 77936,
+    "sha256": "4f225ca8e13acb16f733ce741693105e527d5f7a5443901b9ecc190fca4e149b"
+  },
+  {
+    "path": "fonts/otf/NimbusSans-Bold.otf",
+    "bytes": 83264,
+    "sha256": "7f33328e6b4d4cd21b45fa625791928c9407dc702db6780e56b09ca9a3ecaa67"
+  },
+  {
+    "path": "fonts/otf/NimbusSans-BoldItalic.otf",
+    "bytes": 95396,
+    "sha256": "3f47fb34fcb7de09f8cbc9f305191340ddebf7a068419f4bb5f49287dea59b87"
+  },
+  {
+    "path": "fonts/otf/NimbusSans-Italic.otf",
+    "bytes": 95244,
+    "sha256": "7b0bef5686aa58c0fd0f0d01beeae56664208490e30ca6a25431281c9a0c6402"
+  },
+  {
+    "path": "fonts/otf/NimbusSans-Regular.otf",
+    "bytes": 82264,
+    "sha256": "7c25be4d78155523080ab85b10277150657ff7dabbcad7037bdd536c9b6d0d08"
+  },
+  {
+    "path": "fonts/otf/emmentaler-11.otf",
+    "bytes": 103416,
+    "sha256": "797c60445ffb2826809332a0185c4c7ab84028c1c766128c6fa5eaed43d232f9"
+  },
+  {
+    "path": "fonts/otf/emmentaler-13.otf",
+    "bytes": 103916,
+    "sha256": "595d9c6c03d4a2aafb39d235d0f41aca57e8fc78b5ea578d7cf8128ecdc38780"
+  },
+  {
+    "path": "fonts/otf/emmentaler-14.otf",
+    "bytes": 103228,
+    "sha256": "202aa9dad3ca2886885905192c21798f5bbcebe6ccf375fefa4f68a08156c044"
+  },
+  {
+    "path": "fonts/otf/emmentaler-16.otf",
+    "bytes": 104144,
+    "sha256": "fd3e332dc3d3a2ae7bd99fd33bb5f869a6b89be9d1456b09f8097905805ddd04"
+  },
+  {
+    "path": "fonts/otf/emmentaler-18.otf",
+    "bytes": 102788,
+    "sha256": "a2d8d55fd6df6867bef6b33c25e245c62ac3488faaacc34d43a3e61de90146a3"
+  },
+  {
+    "path": "fonts/otf/emmentaler-20.otf",
+    "bytes": 102548,
+    "sha256": "f68f414053cab3c3a19b7a15360c6f622db74bde25b0ce66004328150b2adee7"
+  },
+  {
+    "path": "fonts/otf/emmentaler-23.otf",
+    "bytes": 103484,
+    "sha256": "214df9e3dde4e9c4057df8ef722dc3c8c55555d4d8dec8b7a640b028b75b572d"
+  },
+  {
+    "path": "fonts/otf/emmentaler-26.otf",
+    "bytes": 103400,
+    "sha256": "630cd6e91f28d413e18f27879b72caef84db8a53561b538e8448f4b3f98920ab"
+  },
+  {
+    "path": "fonts/otf/emmentaler-brace.otf",
+    "bytes": 119924,
+    "sha256": "4d119722558bc56f861ebea2876e90c186500d080dec39b77799e5a16446dc1e"
+  },
+  {
+    "path": "fonts/otf/texgyrecursor-bold.otf",
+    "bytes": 87288,
+    "sha256": "95e9755bfa05759e8d1f8fba21a919ba46091e1275aeb5bf831dffd9c93b041e"
+  },
+  {
+    "path": "fonts/otf/texgyrecursor-bolditalic.otf",
+    "bytes": 90360,
+    "sha256": "6aa5c41f489b898aa890c543e7dcd5e732c63894babc65569e01ee7e46533d82"
+  },
+  {
+    "path": "fonts/otf/texgyrecursor-italic.otf",
+    "bytes": 87536,
+    "sha256": "545f24a2a9e5dd5ace865fe5e80134f55a37794b36e26abae5424aebff600056"
+  },
+  {
+    "path": "fonts/otf/texgyrecursor-regular.otf",
+    "bytes": 84652,
+    "sha256": "0667deb48aa0e88be8f499c4d308e8b9116f290e7f969b0f5a34ee15c9644272"
+  },
+  {
+    "path": "fonts/otf/texgyreheros-bold.otf",
+    "bytes": 135204,
+    "sha256": "b170162835f4efc288886dd4231406dc47e19b614cf4416836635599d44a7d60"
+  },
+  {
+    "path": "fonts/otf/texgyreheros-bolditalic.otf",
+    "bytes": 135264,
+    "sha256": "166fc6d068d9c9974281555cb3d730365537a9b676ab269bb5163f5a75496505"
+  },
+  {
+    "path": "fonts/otf/texgyreheros-italic.otf",
+    "bytes": 139208,
+    "sha256": "6473df7fa107b3fb4be38973710afe22b0640c2ac076d5337cf126bed9aa108c"
+  },
+  {
+    "path": "fonts/otf/texgyreheros-regular.otf",
+    "bytes": 133600,
+    "sha256": "6ae1a09d5a940367b7aaaa91ee8bd8a2c333bfe193e7096e23f931357d62081f"
+  },
+  {
+    "path": "fonts/otf/texgyreschola-bold.otf",
+    "bytes": 141752,
+    "sha256": "988c7b2a0ff0eae77d1df3338751b3c47a5e759117734a375b8e7f9de80e698b"
+  },
+  {
+    "path": "fonts/otf/texgyreschola-bolditalic.otf",
+    "bytes": 144864,
+    "sha256": "95f085da44c04817771f2a3a754b6eeb442b9a79e79f51dc3b0612e3cc0d75cc"
+  },
+  {
+    "path": "fonts/otf/texgyreschola-italic.otf",
+    "bytes": 143152,
+    "sha256": "2f45b8c394037951aaec73d947f0b0c3af715950f8f207c9f4290ba37a53a4d2"
+  },
+  {
+    "path": "fonts/otf/texgyreschola-regular.otf",
+    "bytes": 140596,
+    "sha256": "935b82e25f56b1d1276ca82793205e8ce254fbb37ebd38bedf7388cef21fbf44"
+  },
+  {
+    "path": "fonts/source/common-modules-and-initialization.mf",
+    "bytes": 928,
+    "sha256": "64d7575927fb930d33060766c5c4cc72fbecc9ff0ddde3a6d6c62548c0aa8527"
+  },
+  {
+    "path": "fonts/source/debugging-settings.mf",
+    "bytes": 381,
+    "sha256": "ae82d1189113f4a30d6be79f777fe1a576bea0c9ffff69630e2a3768e887f542"
+  },
+  {
+    "path": "fonts/source/declare-autometric-parameters.mf",
+    "bytes": 498,
+    "sha256": "7e76163ffb11b24b586d4c8c0c9742e57335ec0c7e8fc4ed3cb65c6e856714fb"
+  },
+  {
+    "path": "fonts/source/feta-accidentals.mf",
+    "bytes": 1863,
+    "sha256": "c31f4196840592544652d44db79e3f7d69e4dd8aa64dff783d1939a3980c81cb"
+  },
+  {
+    "path": "fonts/source/feta-accordion.mf",
+    "bytes": 12930,
+    "sha256": "b1505ce5460e2660150c246ccb09090dc9fb3ed5a474eb28d8a97c0fca5324ad"
+  },
+  {
+    "path": "fonts/source/feta-alphabet-generic.mf",
+    "bytes": 580,
+    "sha256": "7dbaab0f0602ed34047f0ca770948312f5175ccff9c48cd91c8c6314e9456b8a"
+  },
+  {
+    "path": "fonts/source/feta-alphabet11.mf",
+    "bytes": 98,
+    "sha256": "92e2eed9ebc097fda70665e20f4354f1275959a7386b48d421102934900a84ee"
+  },
+  {
+    "path": "fonts/source/feta-alphabet13.mf",
+    "bytes": 98,
+    "sha256": "d55e4e44c0aa02442f8efbd37db5543dc4011dd37100a30b12a972b1495acd43"
+  },
+  {
+    "path": "fonts/source/feta-alphabet14.mf",
+    "bytes": 98,
+    "sha256": "237c3cead88b1d4ab417b10cd5e5d56f2e7d54d6b320203538df9bef5501863a"
+  },
+  {
+    "path": "fonts/source/feta-alphabet16.mf",
+    "bytes": 98,
+    "sha256": "a5f34e8f478c1722f51321210224ba1054444d7ab5295c0de1ff10c987720fb9"
+  },
+  {
+    "path": "fonts/source/feta-alphabet18.mf",
+    "bytes": 98,
+    "sha256": "76ea905d927a24270f9d5cc2cfddcb8218908125679d16417e952db8a8f7e20a"
+  },
+  {
+    "path": "fonts/source/feta-alphabet20.mf",
+    "bytes": 95,
+    "sha256": "45254750e4b9d1e3f4bea579df1225ce38010c92765ba3004a7c7b53f40db196"
+  },
+  {
+    "path": "fonts/source/feta-alphabet23.mf",
+    "bytes": 98,
+    "sha256": "97a1e1c3dcaec1011f5638edd5658b82e6b966754707905a2d1d295657716e2c"
+  },
+  {
+    "path": "fonts/source/feta-alphabet26.mf",
+    "bytes": 98,
+    "sha256": "2b7d085c820f482cb6a32c91a9aa33fd796add93a196032a866e761d620fb381"
+  },
+  {
+    "path": "fonts/source/feta-arrow.mf",
+    "bytes": 4093,
+    "sha256": "354bbaddefb776e4ba90f9eaee47e24eb1634ca76e69699c7dc53b44fd395795"
+  },
+  {
+    "path": "fonts/source/feta-arrowheads.mf",
+    "bytes": 5106,
+    "sha256": "3ae7bdce74c64f2d9aa153f57acbc18fef733f05a13aa74f948c545dc594231e"
+  },
+  {
+    "path": "fonts/source/feta-autometric.mf",
+    "bytes": 7511,
+    "sha256": "18bc5b57c03adec1a22416f8865f288c93e791c7e11de2ec03c033d606fe8d9e"
+  },
+  {
+    "path": "fonts/source/feta-braces-a.mf",
+    "bytes": 115,
+    "sha256": "39b6a9c5f256a43d675593aaf1aa31e60750f6087ac6ff1dd906e055273266f5"
+  },
+  {
+    "path": "fonts/source/feta-braces-b.mf",
+    "bytes": 111,
+    "sha256": "53ad073419ce285b93d1dd67464581fc2cb8edd28b8f83a7e64a13c71fe01afe"
+  },
+  {
+    "path": "fonts/source/feta-braces-c.mf",
+    "bytes": 111,
+    "sha256": "bd114c56d705a0614cbcd8c4d7987c1fc83bbc2b0994d3e712ad58b5fdc29e02"
+  },
+  {
+    "path": "fonts/source/feta-braces-d.mf",
+    "bytes": 111,
+    "sha256": "dfa849da1d557ba21056217c8e32ab23f51af03272d0b2c6a740ff62e843b63d"
+  },
+  {
+    "path": "fonts/source/feta-braces-e.mf",
+    "bytes": 111,
+    "sha256": "e9b1cdea2bd135dc7b0f271ed9e94c8ef81e7e991b1ac13a06b64e8a8730b966"
+  },
+  {
+    "path": "fonts/source/feta-braces-f.mf",
+    "bytes": 111,
+    "sha256": "5c80f5a04fa61bff75734147179c52a921a4a230835ed99e5e34ee0981d1cdd1"
+  },
+  {
+    "path": "fonts/source/feta-braces-g.mf",
+    "bytes": 111,
+    "sha256": "0cb914ba73473418fa3384fa216807ef4e6e23ad89c9667d252e3eaaa4ae1413"
+  },
+  {
+    "path": "fonts/source/feta-braces-generic.mf",
+    "bytes": 1395,
+    "sha256": "2e988d297dddcbe8fa830d6e44718d3468428cd81f7fca7cc7729e906c5e0d55"
+  },
+  {
+    "path": "fonts/source/feta-braces-h.mf",
+    "bytes": 111,
+    "sha256": "e7dcb8f036023ac0634468df7d29b6cafc978d0bb55418c4c3e94ee97dbab0c1"
+  },
+  {
+    "path": "fonts/source/feta-braces-i.mf",
+    "bytes": 111,
+    "sha256": "92eaf910e313b581669620fa300ede80d0b5ac8d420dfa99a7d9dfc080616069"
+  },
+  {
+    "path": "fonts/source/feta-braces.mf",
+    "bytes": 3468,
+    "sha256": "7375581741d31dcb7889c0f5b3cfe52ed896de48aea64298b3f81662ba18c601"
+  },
+  {
+    "path": "fonts/source/feta-brackettips.mf",
+    "bytes": 2511,
+    "sha256": "18ec8c1eaea8e9986467f132b0c9a0896dbf5fed366d40a19ad6c5a8f6cce23f"
+  },
+  {
+    "path": "fonts/source/feta-clefs.mf",
+    "bytes": 26906,
+    "sha256": "3a805a4f507b9d2b740424de915589d71389ac1499fc7b8068527e02c0d0ea6c"
+  },
+  {
+    "path": "fonts/source/feta-dots.mf",
+    "bytes": 1220,
+    "sha256": "4ca4999d9d7db8f8835e7b7260e27f0362288b8553b72ec954ee89dc7f74b477"
+  },
+  {
+    "path": "fonts/source/feta-dynamics.mf",
+    "bytes": 20413,
+    "sha256": "f0a6eb7a40313af126fe86ccd7ed864a6ca598b4949d708f468f80352c458695"
+  },
+  {
+    "path": "fonts/source/feta-flags-generic.mf",
+    "bytes": 575,
+    "sha256": "6dccfa5172914e303935492ccb9f4244382aba121878760767271f1accd9bdc8"
+  },
+  {
+    "path": "fonts/source/feta-flags.mf",
+    "bytes": 38274,
+    "sha256": "357bfaffe169970d723ead1318881a8a54f8cbc605e68186a6ea8a91af871a6d"
+  },
+  {
+    "path": "fonts/source/feta-flags11.mf",
+    "bytes": 95,
+    "sha256": "316290ac7c5785d3e8787d25ab7dfb514365c87986e25d5e43abd60b962a0476"
+  },
+  {
+    "path": "fonts/source/feta-flags13.mf",
+    "bytes": 95,
+    "sha256": "d0c311b5007cdf39d677f6e3e5140fe8b8f2ddf196f416872481b8a98142c4c7"
+  },
+  {
+    "path": "fonts/source/feta-flags14.mf",
+    "bytes": 95,
+    "sha256": "95d0975ca5bee44efe6d4929aeec5e6a8a7d14b941b5323b6430147cdbb25ea0"
+  },
+  {
+    "path": "fonts/source/feta-flags16.mf",
+    "bytes": 95,
+    "sha256": "27e9f86a3d4c9d3dcfbbece6b7732bc138731a17a64038ef8882d5d793a255c1"
+  },
+  {
+    "path": "fonts/source/feta-flags18.mf",
+    "bytes": 95,
+    "sha256": "5036b0204df25f508b2710f333dbaeced8cd648e246f83edd8a01c57a8ca9650"
+  },
+  {
+    "path": "fonts/source/feta-flags20.mf",
+    "bytes": 92,
+    "sha256": "671c2d289434e320b95ff23c7b7bd67b39c5bc838cef91c9071c0b9eb84bba59"
+  },
+  {
+    "path": "fonts/source/feta-flags23.mf",
+    "bytes": 95,
+    "sha256": "678e5d0f4928329e388eb56c5e5a65c796ad5feaa1d3f92a86a99b135aa91d0f"
+  },
+  {
+    "path": "fonts/source/feta-flags26.mf",
+    "bytes": 95,
+    "sha256": "109ea31ea55e08f902b97f91f58685e98a88ea1a422efe4a072c8c61b29f1339"
+  },
+  {
+    "path": "fonts/source/feta-flats.mf",
+    "bytes": 19072,
+    "sha256": "1d897ba8bec78c9d5786b3eb8b61bb3eb61a47ae4104459caadebc04a6265fcb"
+  },
+  {
+    "path": "fonts/source/feta-macros.mf",
+    "bytes": 11410,
+    "sha256": "221cc8f91b35a0701d1a966ea528959086e18fb19e285f49ffed50c65a7247c0"
+  },
+  {
+    "path": "fonts/source/feta-naturals.mf",
+    "bytes": 7145,
+    "sha256": "33ba17c8946ace64d550cb2cd05e3292848e9978a5418423c571edfd3835fb50"
+  },
+  {
+    "path": "fonts/source/feta-noteheads-generic.mf",
+    "bytes": 583,
+    "sha256": "1767b79e28bdc02d66842a4e7d2b9f2a2112d8f48f9f005aa0bb6094453c7319"
+  },
+  {
+    "path": "fonts/source/feta-noteheads.mf",
+    "bytes": 66298,
+    "sha256": "32828dae4027692fe1e5c1dddb6a79f9a318858c15db97d2980cf9531254a21f"
+  },
+  {
+    "path": "fonts/source/feta-noteheads11.mf",
+    "bytes": 99,
+    "sha256": "5f8fc2ae87bd87860e28c7d89b9e2c61f8b21b83ecf19cab6289544231919be1"
+  },
+  {
+    "path": "fonts/source/feta-noteheads13.mf",
+    "bytes": 99,
+    "sha256": "54d8fe4d5e69c41fbe8952c7b0581bb9ea358d8734dda4f16f5c5990bf764bae"
+  },
+  {
+    "path": "fonts/source/feta-noteheads14.mf",
+    "bytes": 99,
+    "sha256": "fa69423de13dd79e925c9d5d5562a207e0768903c0cadd2bb90514df18d893c7"
+  },
+  {
+    "path": "fonts/source/feta-noteheads16.mf",
+    "bytes": 99,
+    "sha256": "939aebce53d0e0f39f44163ae2bc37e510dab1dfb482e93ebb4dcebd04e2f8e3"
+  },
+  {
+    "path": "fonts/source/feta-noteheads18.mf",
+    "bytes": 99,
+    "sha256": "11f4bb4fda4ed2e88dc5e305f5e63348b786e35be692db8b530b9cb9864f980d"
+  },
+  {
+    "path": "fonts/source/feta-noteheads20.mf",
+    "bytes": 96,
+    "sha256": "ffa35d259b5c420372b9b0266367dca632852c1ae6c620aab5a5f824d0cd4992"
+  },
+  {
+    "path": "fonts/source/feta-noteheads23.mf",
+    "bytes": 99,
+    "sha256": "b8f99de70c562d7156812e8510bb9af52d6a8e0c979eaec7634ac66d4a318658"
+  },
+  {
+    "path": "fonts/source/feta-noteheads26.mf",
+    "bytes": 99,
+    "sha256": "5b60956d22db80cd57d58086fc1d8b93a512e80e09ba9d0c1e7aebf2618368aa"
+  },
+  {
+    "path": "fonts/source/feta-numbers.mf",
+    "bytes": 42270,
+    "sha256": "6a1885d5282c66270d3f5584c35e55a4ccbe207ecf109fa023606dc2114044b2"
+  },
+  {
+    "path": "fonts/source/feta-other-generic.mf",
+    "bytes": 800,
+    "sha256": "69199188daf622b229426cae6f5eb048683bb884a61cc23571440210e33a16cc"
+  },
+  {
+    "path": "fonts/source/feta-params.mf",
+    "bytes": 10035,
+    "sha256": "a45e47cdc6f1c9c3722ed1791ef2a7c80c888a0b5f7450eb2e306a94ba9f3d89"
+  },
+  {
+    "path": "fonts/source/feta-parenthesis.mf",
+    "bytes": 1729,
+    "sha256": "32d1ecb7b3afb6ee97fa93eedb7a272614493380386685bee238cc336f2d6594"
+  },
+  {
+    "path": "fonts/source/feta-pedals.mf",
+    "bytes": 8595,
+    "sha256": "89c72feedc5544d40c66b932057045e0cb75005a4c4bbbc32653cad2629a3738"
+  },
+  {
+    "path": "fonts/source/feta-rests.mf",
+    "bytes": 23406,
+    "sha256": "fd9b933aa2c4105f7004aeeb6e8ecf793311d91eac7cf0597465fc2748fe6a73"
+  },
+  {
+    "path": "fonts/source/feta-scripts.mf",
+    "bytes": 51146,
+    "sha256": "07c489df255b091479e4ef290133d81b2cd19903e1bc52bc2785fcd90d792a09"
+  },
+  {
+    "path": "fonts/source/feta-sharps.mf",
+    "bytes": 16026,
+    "sha256": "f86b39a8f04310fee6416189aa2ad4580e2d1279495289cbeab2ff46dfa89291"
+  },
+  {
+    "path": "fonts/source/feta-sori-koron.mf",
+    "bytes": 10100,
+    "sha256": "d91b690ba9653ad43dee8c889da85fd9eb3cb249ec42bcb1ea197f88e66246e9"
+  },
+  {
+    "path": "fonts/source/feta-ties.mf",
+    "bytes": 2130,
+    "sha256": "08c89e0f9ca7698c19a72898156a52dc7289f33fe9d12685d57e70882faa70eb"
+  },
+  {
+    "path": "fonts/source/feta-timesignatures.mf",
+    "bytes": 3321,
+    "sha256": "536e077f54a160ad5aedb283c8343c5d5a8ab5879a864f65e175b41e382cb449"
+  },
+  {
+    "path": "fonts/source/feta-trills.mf",
+    "bytes": 9203,
+    "sha256": "8516529fb7ef9479e3f1bfaadf4fe89567b0617a82978b6a9ea8962f0d2a4ced"
+  },
+  {
+    "path": "fonts/source/feta11.mf",
+    "bytes": 95,
+    "sha256": "1d7e020e1def238d835d0aaf00c7d37b197784a9fb67b04df0698401dc36ded4"
+  },
+  {
+    "path": "fonts/source/feta13.mf",
+    "bytes": 95,
+    "sha256": "c7d1eb35cf824b7e240c2c27b66631679b90c727aa76f4b4ab31d681628172f5"
+  },
+  {
+    "path": "fonts/source/feta14.mf",
+    "bytes": 95,
+    "sha256": "599221c3bc6102f2777bd7240951ec8829460cde83e0fc11fac45b974563f36e"
+  },
+  {
+    "path": "fonts/source/feta16.mf",
+    "bytes": 95,
+    "sha256": "fbf87dfc4638a37bf57cdaf4efa16849fe8401992f460759bab5dc645ae17ca9"
+  },
+  {
+    "path": "fonts/source/feta18.mf",
+    "bytes": 95,
+    "sha256": "b1565cee963b01160cfd9e34267786b421173e14195b3113abb6568ad5b626c2"
+  },
+  {
+    "path": "fonts/source/feta20.mf",
+    "bytes": 123,
+    "sha256": "852dca6e71f03ad10ed78ccc2444966412cc613edf1c3cb46fbf80ca9b2cb299"
+  },
+  {
+    "path": "fonts/source/feta23.mf",
+    "bytes": 95,
+    "sha256": "3d405ed838ca9fc4f3931942e2d7379aabc0308b857d124cde19aceb2fd7c552"
+  },
+  {
+    "path": "fonts/source/feta26.mf",
+    "bytes": 95,
+    "sha256": "3590ee00edeb35709f3153ed91648a6ab12c00f6c70b30d935bfe7fd34ff0752"
+  },
+  {
+    "path": "fonts/source/parmesan-accidentals.mf",
+    "bytes": 13030,
+    "sha256": "ce513366c464deabc57129c7fc8c705564476acdea7642651048db4733ee1215"
+  },
+  {
+    "path": "fonts/source/parmesan-clefs.mf",
+    "bytes": 46752,
+    "sha256": "444a15f702db03c6e6d73de511cb2b4b197395d17b009dbdacdf26d4ada682a4"
+  },
+  {
+    "path": "fonts/source/parmesan-custodes.mf",
+    "bytes": 14067,
+    "sha256": "2ba244e8b27b78dcb9eed502a2ce61e8a0c939fcdcd3d4e3284c80975607bd05"
+  },
+  {
+    "path": "fonts/source/parmesan-dots.mf",
+    "bytes": 1879,
+    "sha256": "98df5ca42b8806f1f2dce395c75ca90d614aec11633608ee2e9db508f773abbb"
+  },
+  {
+    "path": "fonts/source/parmesan-flags.mf",
+    "bytes": 9118,
+    "sha256": "cd4be8222e0c30ddf79d7ebe711798c5ad780a2269a9495fbad0187285f18c4f"
+  },
+  {
+    "path": "fonts/source/parmesan-macros.mf",
+    "bytes": 5827,
+    "sha256": "f2e2ecd677aea46dace68265288338d51ccb7ae297ae4152bb8c6d620a3a51d8"
+  },
+  {
+    "path": "fonts/source/parmesan-noteheads-generic.mf",
+    "bytes": 574,
+    "sha256": "a4de2e6c4827c7b0f6f0b62841135fe62a00382cd46bd0ee4ecd5b658668adff"
+  },
+  {
+    "path": "fonts/source/parmesan-noteheads.mf",
+    "bytes": 59062,
+    "sha256": "9e9412c98004e284c0055e3fb8100b73555b2ff82de13ef966c115b5c8ae55dc"
+  },
+  {
+    "path": "fonts/source/parmesan-noteheads11.mf",
+    "bytes": 103,
+    "sha256": "0270fe986a6a5b98f8fe6adeb2eaa3473672e720329450e9b318a3f1e374a40b"
+  },
+  {
+    "path": "fonts/source/parmesan-noteheads13.mf",
+    "bytes": 103,
+    "sha256": "748fc3434ba4c8565daa04d6992d459c896c5cb75b123f6c5e1780e68a7b04e8"
+  },
+  {
+    "path": "fonts/source/parmesan-noteheads14.mf",
+    "bytes": 103,
+    "sha256": "7640492cbbcb14897dadf6ab2d22df5b480f49dd74a5b01d741cc2f89bf392d1"
+  },
+  {
+    "path": "fonts/source/parmesan-noteheads16.mf",
+    "bytes": 103,
+    "sha256": "20573716c37fd48b076f5b0d81dc242a399fdff02e6c1aab800dd147c4316b32"
+  },
+  {
+    "path": "fonts/source/parmesan-noteheads18.mf",
+    "bytes": 103,
+    "sha256": "9e5a42ce5cd3a4636b7464da7c5be831c962e3ca45989cb4805dd5d8d6044116"
+  },
+  {
+    "path": "fonts/source/parmesan-noteheads20.mf",
+    "bytes": 100,
+    "sha256": "275f79d3cd2392afb979f2abb9ec3abfcd3bcc4f19f72270c8a68d72ea7ac801"
+  },
+  {
+    "path": "fonts/source/parmesan-noteheads23.mf",
+    "bytes": 103,
+    "sha256": "dacb2413c6c29f834b2189ae9699c6671cc3e240feaeb7aa0a0f87eb2be23986"
+  },
+  {
+    "path": "fonts/source/parmesan-noteheads26.mf",
+    "bytes": 103,
+    "sha256": "54d6c5300a4f44546a240c858b9e0552f02662b9e17a7a648ed2b26c9de99ba8"
+  },
+  {
+    "path": "fonts/source/parmesan-other-generic.mf",
+    "bytes": 747,
+    "sha256": "e467f619f42dc3fad93a12380df8b367b6b228bd2374f8f74b08fb13f4503e2b"
+  },
+  {
+    "path": "fonts/source/parmesan-rests.mf",
+    "bytes": 9724,
+    "sha256": "9e56643a082c8abca91317b1544013ac8afd352bb9e3752fd7e5f53b754405dd"
+  },
+  {
+    "path": "fonts/source/parmesan-scripts.mf",
+    "bytes": 7071,
+    "sha256": "2ba2b068aedef5de7a8ff1775cce3aaeff280f235b57a552823cb0aada8b9f28"
+  },
+  {
+    "path": "fonts/source/parmesan-timesignatures.mf",
+    "bytes": 12084,
+    "sha256": "3c81fe8cc5c8e9ca34025c6cf2ec41c5daf1e5963a9e7191647122b9e2847ddb"
+  },
+  {
+    "path": "fonts/source/parmesan11.mf",
+    "bytes": 99,
+    "sha256": "02ed0c56f96bc9a0f93be331b8f7ad1ac9394571b0f82a1416b90532a391b6a2"
+  },
+  {
+    "path": "fonts/source/parmesan13.mf",
+    "bytes": 99,
+    "sha256": "12acb073c65f20d02b778495f10d6859cb5feaa3df81df5f23f327e02f27da71"
+  },
+  {
+    "path": "fonts/source/parmesan14.mf",
+    "bytes": 99,
+    "sha256": "3e5d2241daa10e70b89e52f59735e069ff6e598290fedfef430c6ca9c212e8cb"
+  },
+  {
+    "path": "fonts/source/parmesan16.mf",
+    "bytes": 99,
+    "sha256": "3f42fb29e566dd5f29deaaab98ca8c8ce7068f539cb393e0a8b901dab57c540e"
+  },
+  {
+    "path": "fonts/source/parmesan18.mf",
+    "bytes": 99,
+    "sha256": "b20d82a34869f2badaee8ef6b38d196ca0e12c2794fbb4c1125738c2efc4d2c4"
+  },
+  {
+    "path": "fonts/source/parmesan20.mf",
+    "bytes": 96,
+    "sha256": "5606fe3710b791bed0de3e3570feeee9c22d01323ee6b7a70547d3bc2c8d46ab"
+  },
+  {
+    "path": "fonts/source/parmesan23.mf",
+    "bytes": 99,
+    "sha256": "347a2bb8bf35db8706e071596c7f495e3a73a784dc1456bdfff5486dcfe73b05"
+  },
+  {
+    "path": "fonts/source/parmesan26.mf",
+    "bytes": 99,
+    "sha256": "3f0b5bb3fca704c469b2920bf110c85b71a67ba7ed960ed30b878cacf71fc277"
+  },
+  {
+    "path": "fonts/svg/emmentaler-11.svg",
+    "bytes": 322657,
+    "sha256": "3f505a38168812b0097702ed363109d5cb7e998b8665d744e3fd45b5742b6dcf"
+  },
+  {
+    "path": "fonts/svg/emmentaler-13.svg",
+    "bytes": 322765,
+    "sha256": "ab11a5d067f1e01c01298217919655f0be8813ca3db4845b91d9f6595a6e6699"
+  },
+  {
+    "path": "fonts/svg/emmentaler-14.svg",
+    "bytes": 322530,
+    "sha256": "1a5f7dca6fb8b67ab0da4e85cf93c340b0b92786730f877e4f84a6bf9427cd9e"
+  },
+  {
+    "path": "fonts/svg/emmentaler-16.svg",
+    "bytes": 321256,
+    "sha256": "e47937d50cce6dd793e2b42b009f14d417f35a0aae1122996e3170aee64cad82"
+  },
+  {
+    "path": "fonts/svg/emmentaler-18.svg",
+    "bytes": 320662,
+    "sha256": "211331ce4375b78c25603fb1189a2ec98e7846f036565b3f2d94cc6df9de5033"
+  },
+  {
+    "path": "fonts/svg/emmentaler-20.svg",
+    "bytes": 319975,
+    "sha256": "af786c963f5da4f580a25a0bc8e7da397763d451301aa720005a1927dafff3ae"
+  },
+  {
+    "path": "fonts/svg/emmentaler-23.svg",
+    "bytes": 318670,
+    "sha256": "b75ea85d4a4206036921354287ed5a1e56263f3a1814e36e16f0430aa8b2f7b7"
+  },
+  {
+    "path": "fonts/svg/emmentaler-26.svg",
+    "bytes": 318003,
+    "sha256": "7af0ebd3c5852ebc9d4dbfa63e8021a329c1f205196e3c2c58e921ed8071d115"
+  },
+  {
+    "path": "fonts/svg/emmentaler-brace.svg",
+    "bytes": 286402,
+    "sha256": "c8229da513ac8793d3c680f03511358dc9aacf9b9304c5fc353758229414f677"
+  },
+  {
+    "path": "ly/ancient-init.ly",
+    "bytes": 4458,
+    "sha256": "be51e4150885ce6509c52a231bdc6769667419fe3031fb374b1379dade10f51d"
+  },
+  {
+    "path": "ly/arabic.ly",
+    "bytes": 5053,
+    "sha256": "831469817bff10f453fb46bf696d93406952f867b1722124b0009d9a9006929b"
+  },
+  {
+    "path": "ly/articulate.ly",
+    "bytes": 37731,
+    "sha256": "daf684cce8f9b18d19f127b37e5681ff85a9a890e51556eabd4f5c8d931f851c"
+  },
+  {
+    "path": "ly/bagpipe.ly",
+    "bytes": 12014,
+    "sha256": "b5bfc77b42b43b696023ea69e9e704f72cd801dea94ed6ac49dad0f4b5705670"
+  },
+  {
+    "path": "ly/base-tkit.ly",
+    "bytes": 4232,
+    "sha256": "591bc660b27ebad44880ef97926f2742c2cebe50f5c069b903a172442bf8cd6e"
+  },
+  {
+    "path": "ly/catalan.ly",
+    "bytes": 931,
+    "sha256": "836788994b3e3c44573fe8d71a461d27b81f143171f183bb412ac28f34471af2"
+  },
+  {
+    "path": "ly/chord-modifiers-init.ly",
+    "bytes": 2013,
+    "sha256": "53f76c0ea45230360f6dfeec61931b02c918e950c338a4859ce3fb7670ec42ec"
+  },
+  {
+    "path": "ly/chord-repetition-init.ly",
+    "bytes": 2860,
+    "sha256": "96347bcb997865168ebdc13aac3285c37890abdf8ed019e690e369b0224151ae"
+  },
+  {
+    "path": "ly/context-mods-init.ly",
+    "bytes": 4824,
+    "sha256": "7916651d3f908690685ec5c39cb3640cf7d5db4bd933cfd0a68a06544a68b99a"
+  },
+  {
+    "path": "ly/declarations-init.ly",
+    "bytes": 5118,
+    "sha256": "b1014923f72b0295d8e8a9c20fd415577352804ac9afab412a397f25565b37c7"
+  },
+  {
+    "path": "ly/deutsch.ly",
+    "bytes": 930,
+    "sha256": "d56eb047739382933f8e1042d334142f7942dccc2984af3ffdc251596c209929"
+  },
+  {
+    "path": "ly/drumpitch-init.ly",
+    "bytes": 11394,
+    "sha256": "e75cbcacc6609d1663482db1ed7bc126f74cb10ce9dc3167a8fc4093753e033b"
+  },
+  {
+    "path": "ly/dynamic-scripts-init.ly",
+    "bytes": 1882,
+    "sha256": "45b2a29b83f11a601bb9c686ec52bad62a5c57a3d23e9b9a5747499ae0a2554d"
+  },
+  {
+    "path": "ly/english.ly",
+    "bytes": 931,
+    "sha256": "4b6a122588bc1d34cc3a3312d7961b52920f24a3e2a1f1de4ea4a07b94255f46"
+  },
+  {
+    "path": "ly/engraver-init.ly",
+    "bytes": 55670,
+    "sha256": "b4313513ed29553b51eec1becf8cdcade2dc584aa81843f7214ce071bd7958b7"
+  },
+  {
+    "path": "ly/espanol.ly",
+    "bytes": 931,
+    "sha256": "16ad9bd6215de8aa71eaf95d826d0b43d10c7acda666514a3ebb192ed5caab00"
+  },
+  {
+    "path": "ly/event-listener.ly",
+    "bytes": 8468,
+    "sha256": "3c457739e168780b6ae550924e77ab03f7430362f002d7e3e414088d89d40e99"
+  },
+  {
+    "path": "ly/generate-documentation.ly",
+    "bytes": 181,
+    "sha256": "2698153e5fa61de8706cacbf7761a51897f748fa32e4a233df627419b550a922"
+  },
+  {
+    "path": "ly/grace-init.ly",
+    "bytes": 1580,
+    "sha256": "dcad5ce09780b353a5a66f45d1cc7629b09528e6a4df2f9d4eaee1d43e872f75"
+  },
+  {
+    "path": "ly/graphviz-init.ly",
+    "bytes": 7141,
+    "sha256": "0f81e34a415fc70d732ba6da676c76b051aa6e9897fff0eaf1256f8c5e38e140"
+  },
+  {
+    "path": "ly/gregorian.ly",
+    "bytes": 2683,
+    "sha256": "6ebeeb88aa09fc9ff745a6cc61f296fa4a4eec063ac21d4f05f5bdccd9c14af6"
+  },
+  {
+    "path": "ly/guile-debugger.ly",
+    "bytes": 2006,
+    "sha256": "dbcd601bcd8a8a4b89e3d5778d208d04b71d70a8614360cd7c0f0093d20c7692"
+  },
+  {
+    "path": "ly/hel-arabic.ly",
+    "bytes": 5302,
+    "sha256": "e869b0bc19a8197d1371acfb689eff6fa023c6f5eef6b81b55777b86cfb81c4a"
+  },
+  {
+    "path": "ly/init.ly",
+    "bytes": 3377,
+    "sha256": "6d72f52ed35541a639b37917facd91ca238eaca9ca124938ddc36a779adef199"
+  },
+  {
+    "path": "ly/internal-backend-test.ly",
+    "bytes": 167,
+    "sha256": "1c90839da5dd8a594fec65f95b300d116fe377929bc10ab0f7066f4eea0d8835"
+  },
+  {
+    "path": "ly/italiano.ly",
+    "bytes": 932,
+    "sha256": "ef4dbb872ee6d8998569751815183f3eb48df5d0675c3923d373bd42c85050d7"
+  },
+  {
+    "path": "ly/lilypond-book-preamble.ly",
+    "bytes": 1582,
+    "sha256": "eba7078868435f330c640a8dadf6808559fd87884dd8166c0e618b49ad8af8e8"
+  },
+  {
+    "path": "ly/lyrics-tkit.ly",
+    "bytes": 2561,
+    "sha256": "1a7b805144ae553b0834ef0b7004149b0e2615808dfc9aa52e7aca6b4c3b2edf"
+  },
+  {
+    "path": "ly/makam.ly",
+    "bytes": 5445,
+    "sha256": "dcec417c9616876e91d1e53510641481fc8daac9d5b4b687a23b1c8ec669c9ed"
+  },
+  {
+    "path": "ly/midi-init.ly",
+    "bytes": 1862,
+    "sha256": "7a42ad3a4f1dfa41a195166b04fde601797ecfba93e7359bff81e9e05ae0e61f"
+  },
+  {
+    "path": "ly/music-functions-init.ly",
+    "bytes": 102514,
+    "sha256": "48360cdc5a35a90562504068ab9929370b6a199d8463638273c482ca13d5f7b7"
+  },
+  {
+    "path": "ly/nederlands.ly",
+    "bytes": 924,
+    "sha256": "184d14ab2e8e03933fc54e86b74acbab2fab75bc8e0cccc4baa597e0c32c868f"
+  },
+  {
+    "path": "ly/norsk.ly",
+    "bytes": 931,
+    "sha256": "f38036f803dd51f630e7baabba79983b7c9d5e595da0f3af321c2109b9212e48"
+  },
+  {
+    "path": "ly/paper-defaults-init.ly",
+    "bytes": 5782,
+    "sha256": "bfb68404df577a16da3fb9d4b802d13eccc6f0d33978d1d4b40114448abf16e3"
+  },
+  {
+    "path": "ly/performer-init.ly",
+    "bytes": 8480,
+    "sha256": "8ff2912f86c42ac878a897b7c694fb8454ad47cfd818f4038d9eb28d45b54184"
+  },
+  {
+    "path": "ly/persian.ly",
+    "bytes": 9099,
+    "sha256": "5ea09a40960de463c37a90cdfc3be82bc20f7cf27a9f129a87f621977c642225"
+  },
+  {
+    "path": "ly/piano-tkit.ly",
+    "bytes": 1985,
+    "sha256": "7636be13118d065d9fcc67e544f2741bc71558c62fc16de36cdd0c161c390263"
+  },
+  {
+    "path": "ly/portugues.ly",
+    "bytes": 936,
+    "sha256": "bb837de048f1291b4a7b1fc0f4111fb71d2c078b57e06f28908f6a57a93ebe3f"
+  },
+  {
+    "path": "ly/predefined-fretboards-init.ly",
+    "bytes": 3113,
+    "sha256": "76250e66326dfcc43b626c87059d2a4676e3e1c32d8145f382b96c17cb2006de"
+  },
+  {
+    "path": "ly/predefined-guitar-fretboards.ly",
+    "bytes": 24131,
+    "sha256": "6bb8571937c33f31cb0618acdc75e4a874eaa2950d754ca5984c8499f37197b5"
+  },
+  {
+    "path": "ly/predefined-guitar-ninth-fretboards.ly",
+    "bytes": 3925,
+    "sha256": "45bab00d826227f51f6b896714d4b1ce3a511f25102d01a53299ada39d71fbf3"
+  },
+  {
+    "path": "ly/predefined-mandolin-fretboards.ly",
+    "bytes": 31875,
+    "sha256": "746d836b540f63812e1be40782dd6d559f7332600fe5e98c58414f3a3de1ca85"
+  },
+  {
+    "path": "ly/predefined-ukulele-fretboards.ly",
+    "bytes": 46692,
+    "sha256": "89692cbaf4c9bda786d6ada7849931489726bcb78595bac0e5a6072753317dbe"
+  },
+  {
+    "path": "ly/property-init.ly",
+    "bytes": 34429,
+    "sha256": "b56b8694766f8877e2fbd4f6a03c3b2a066e2a14c63c3df57ae17cf6ade5d241"
+  },
+  {
+    "path": "ly/satb.ly",
+    "bytes": 6199,
+    "sha256": "e88da89c3c05fb1c6dd07f337fdb917a1ee7918ce6faa658ec73c26afea9f2ae"
+  },
+  {
+    "path": "ly/scale-definitions-init.ly",
+    "bytes": 1839,
+    "sha256": "d9a12d66dd62d486b91d8dc05e02c16efad3ded6f3e43bc58ca82dd9c589e26c"
+  },
+  {
+    "path": "ly/scheme-sandbox.ly",
+    "bytes": 2052,
+    "sha256": "e6cfff52d004b16c543a1eb1039902f968274b1d2d27903b3797a1dcb7770dbc"
+  },
+  {
+    "path": "ly/script-init.ly",
+    "bytes": 4482,
+    "sha256": "d3baf706c8b683b40cdb365fa17249160fd77cfa091fbc947e88af2d87c013f7"
+  },
+  {
+    "path": "ly/spanners-init.ly",
+    "bytes": 3532,
+    "sha256": "775e2ab04580ab41a2e6aa6b706fbe6015517616395fcfeb16230010153d142f"
+  },
+  {
+    "path": "ly/ssaattbb.ly",
+    "bytes": 11522,
+    "sha256": "fe7d68462759af85020a5ef5edad1eb5d41f7b21f519bd85751ae50247012c0d"
+  },
+  {
+    "path": "ly/staff-tkit.ly",
+    "bytes": 6380,
+    "sha256": "04e2e3c4b24df79bc8eb91301409164330cd07d484a6211a52c646d18b72c7f9"
+  },
+  {
+    "path": "ly/string-tunings-init.ly",
+    "bytes": 4539,
+    "sha256": "2c67d401317230fd235f7ee3a4e5a244b49488595f30caa36d082857dd94f9b6"
+  },
+  {
+    "path": "ly/suomi.ly",
+    "bytes": 929,
+    "sha256": "efe387b37029c94f6ad55ba8e89aebc615f32f60f7f4527c71e0366173902034"
+  },
+  {
+    "path": "ly/svenska.ly",
+    "bytes": 931,
+    "sha256": "54012f57fd0b48638ed583f38043a5c91abebd9f20d1953f80364bd64ff539ed"
+  },
+  {
+    "path": "ly/swing.ly",
+    "bytes": 13113,
+    "sha256": "a3a1024b23c2d07302a934e5df4947b2fc0fec8311bf916c5e75d8a960c478f6"
+  },
+  {
+    "path": "ly/text-replacements.ly",
+    "bytes": 4386,
+    "sha256": "5254d516c19fd59438f4236466deb4dc25e239051b72540755ee5f46a2e89d89"
+  },
+  {
+    "path": "ly/titling-init.ly",
+    "bytes": 4459,
+    "sha256": "1901f315c3073c5bfa6dffe45fa6ad45535b163abcd66f358d5d853f753103c4"
+  },
+  {
+    "path": "ly/toc-init.ly",
+    "bytes": 9410,
+    "sha256": "86d75f264a0743680280106b8938de0ef8c4ceb4ab321bba442954ee6aac61e9"
+  },
+  {
+    "path": "ly/turkish-makam.ly",
+    "bytes": 25162,
+    "sha256": "bbb16193486bee242c7717fa2d6243ea16492cc0ad24ad1fb01be21cf14223f9"
+  },
+  {
+    "path": "ly/vlaams.ly",
+    "bytes": 930,
+    "sha256": "beda763f28fd52dbb35d466801180bac8de2b6135414f07e75bd6022e5209872"
+  },
+  {
+    "path": "ly/vocal-tkit.ly",
+    "bytes": 3560,
+    "sha256": "44f04d2af97741eb024c2bdfaa0df2fe3b0db677584a35b912845b69e726df2b"
+  },
+  {
+    "path": "ly/voice-tkit.ly",
+    "bytes": 1168,
+    "sha256": "30cc55e326cde6165e2b1687efa051df4c0f6036ddd1bacaf13e5dd42151aa18"
+  },
+  {
+    "path": "ps/encodingdefs.ps",
+    "bytes": 65453,
+    "sha256": "e5ce0c8df06fde3a74587c9736d9537eba245889836e18c0a09a38142114d6b7"
+  },
+  {
+    "path": "ps/lilyponddefs.ps",
+    "bytes": 1387,
+    "sha256": "829ec9d558c9f72e3d230ff987f45c4eaab4c5f3da4734dc381b8fba96c4e0e0"
+  },
+  {
+    "path": "ps/music-drawing-routines.ps",
+    "bytes": 7251,
+    "sha256": "b3ab9f14b4c591e5da73907b46d4ef8747826b309ea23d953a621df6bf7a288d"
+  },
+  {
+    "path": "ps/nocache.ps",
+    "bytes": 3057,
+    "sha256": "c5cdee9b07046d22cbf622d4c9ca2deed124a8132970f45044b86ecbb0967a3e"
+  },
+  {
+    "path": "scm/lily/accreg.scm",
+    "bytes": 18552,
+    "sha256": "ea537e42b290e586f71fb3d0138a0c16f7892df08227591962f7a65ff71db613"
+  },
+  {
+    "path": "scm/lily/auto-beam.scm",
+    "bytes": 8226,
+    "sha256": "aeb0b1f9952ee40bd72fabf1b2d8dd2e4febb1719762d39db46bd07221ee9b34"
+  },
+  {
+    "path": "scm/lily/autochange.scm",
+    "bytes": 4619,
+    "sha256": "53396917f36776a8d2eefe724b7a977f4cf517f0d25d0ea6a9bff567bb928785"
+  },
+  {
+    "path": "scm/lily/backend-library.scm",
+    "bytes": 24696,
+    "sha256": "19b063f0371676f22a7568c9cb0e3b19fb2ccd34e9c4ebd3c87c6058bc4759f1"
+  },
+  {
+    "path": "scm/lily/bar-line.scm",
+    "bytes": 61174,
+    "sha256": "feb2a0d1f81ea1d0f62f178defbcff29a14a43567ee03e49493b6ab285ccfe70"
+  },
+  {
+    "path": "scm/lily/breath.scm",
+    "bytes": 2603,
+    "sha256": "9db5a205bec7f5f1fe19205fab765c34673d29493a29870c2c79486c0e5e7ddd"
+  },
+  {
+    "path": "scm/lily/c++.scm",
+    "bytes": 9576,
+    "sha256": "346de5d71168f4332216f181e1ccb4a46330318000172a2548b873a5726cb90b"
+  },
+  {
+    "path": "scm/lily/chord-entry.scm",
+    "bytes": 11412,
+    "sha256": "ee5a8ad3c003d0c614787f1a7fa82e1f81dc070fa1cea57c80f1bb54c5b1c680"
+  },
+  {
+    "path": "scm/lily/chord-ignatzek-names.scm",
+    "bytes": 11041,
+    "sha256": "98edaadbe69ab31d06679cb378b8bc0769f65a2e1def0a248b2a163c2cd38b67"
+  },
+  {
+    "path": "scm/lily/chord-name.scm",
+    "bytes": 11347,
+    "sha256": "5c25c61d14faf83e63d1caa13c42aa09e1590bd9a524edaa9e8998bf3dc966d6"
+  },
+  {
+    "path": "scm/lily/clip-region.scm",
+    "bytes": 2985,
+    "sha256": "1fafbe52951e03eeab4ac091c00506373e10a771022e59c3b7087988f343e388"
+  },
+  {
+    "path": "scm/lily/color.scm",
+    "bytes": 51594,
+    "sha256": "41109602841bb26361131a2077b573565f65086224711c1352df966435d10056"
+  },
+  {
+    "path": "scm/lily/context.scm",
+    "bytes": 3450,
+    "sha256": "b98ead1cf299d6c8796a16ac9521e4d03a9f00c9fda911e2bd107354f2e6743d"
+  },
+  {
+    "path": "scm/lily/curried-definitions.scm",
+    "bytes": 2765,
+    "sha256": "ce95f6cae2e443af7bfa7116e886858b37d9a75a73d28d30107659c09544f110"
+  },
+  {
+    "path": "scm/lily/define-context-properties.scm",
+    "bytes": 51126,
+    "sha256": "09d4eda9820ea09f4328b2060b316ad215b6906ec6f93c27362f5ef66942af2e"
+  },
+  {
+    "path": "scm/lily/define-event-classes.scm",
+    "bytes": 6491,
+    "sha256": "fd29e1e2209965b3ddbc5b6fe8937c7927f2f38fc6b558d3f6b1ec559c5ea30a"
+  },
+  {
+    "path": "scm/lily/define-grob-interfaces.scm",
+    "bytes": 22070,
+    "sha256": "933a3dae41a27f23954ba6c75cfede37e24d361a3e7b5c87c236f630af22f07a"
+  },
+  {
+    "path": "scm/lily/define-grob-properties.scm",
+    "bytes": 88691,
+    "sha256": "5b1cf520a8ba530497863284f67bee73d9aa563e4178a8b80f02d374381c1c09"
+  },
+  {
+    "path": "scm/lily/define-grobs.scm",
+    "bytes": 195357,
+    "sha256": "20a234f214d02db995166f2059033ac09c822c282f619802180ff0666bbab1fd"
+  },
+  {
+    "path": "scm/lily/define-markup-commands.scm",
+    "bytes": 242816,
+    "sha256": "eb27a4fef88230b7114c15414edc69ec95701c7d353324c0c86de8f0631b14f0"
+  },
+  {
+    "path": "scm/lily/define-music-callbacks.scm",
+    "bytes": 15366,
+    "sha256": "583718dabe3feee7726ec02b16695f4c0e28cc4157ecdbd7750aa2f8c09cf6d9"
+  },
+  {
+    "path": "scm/lily/define-music-display-methods.scm",
+    "bytes": 64061,
+    "sha256": "23d0c811386abd273aa9cf960ccfe3be31887d991055d4c400f458fd8ab9f6a7"
+  },
+  {
+    "path": "scm/lily/define-music-properties.scm",
+    "bytes": 12490,
+    "sha256": "d7f71cf5b02def64be9a753c70da7d03b773428c055cec615c43d8ae1aad9264"
+  },
+  {
+    "path": "scm/lily/define-music-types.scm",
+    "bytes": 35836,
+    "sha256": "76e9271b90cbc5b58695703238638991beba2250b67eddce0f24c33a84317346"
+  },
+  {
+    "path": "scm/lily/define-note-names.scm",
+    "bytes": 63980,
+    "sha256": "07c772c99ebd0f68ec9cfb2f61f65821f3faecb407ee2db7a6dea6de3109487c"
+  },
+  {
+    "path": "scm/lily/define-paper-variables.scm",
+    "bytes": 27862,
+    "sha256": "c9a0e7cbbe83e8e85355ea15e9b751b7b6451cfd8bacc5bb0964ab4c93ab5698"
+  },
+  {
+    "path": "scm/lily/define-stencil-commands.scm",
+    "bytes": 1977,
+    "sha256": "2b1fe4cf40cd017a31bb451a2e2c8604cc38a4d722d021703bd8a74e73cc7a01"
+  },
+  {
+    "path": "scm/lily/define-woodwind-diagrams.scm",
+    "bytes": 37953,
+    "sha256": "eca4a12af2292da3c03e46f6aabfd7af56d4c72debe0de04c555c16c8b688b2b"
+  },
+  {
+    "path": "scm/lily/display-lily.scm",
+    "bytes": 13210,
+    "sha256": "77a76c9fcf02eca2c0e8d67554f6837d424b624c61b03749ee4b7b1fe1b2dabf"
+  },
+  {
+    "path": "scm/lily/display-woodwind-diagrams.scm",
+    "bytes": 91639,
+    "sha256": "8040afc03f50624b2e4c6e2455dc4b30a15a1fa56968353770438c825ea11bca"
+  },
+  {
+    "path": "scm/lily/document-backend.scm",
+    "bytes": 11993,
+    "sha256": "6e1f01f5c795d732af91379f5dc0df5bf54287370c99c924b4f18ef4a16a47b9"
+  },
+  {
+    "path": "scm/lily/document-break-align-symbols.scm",
+    "bytes": 3952,
+    "sha256": "64df606cc64cc7ab3b9504f09e9d4e1febdf7d494a3081e3e5418100f1bfc819"
+  },
+  {
+    "path": "scm/lily/document-colors.scm",
+    "bytes": 4263,
+    "sha256": "e619415208ffa8cbcc8662e35693c7b973d3cee4fd8370f89ae1943f20cd1070"
+  },
+  {
+    "path": "scm/lily/document-context-mods.scm",
+    "bytes": 3318,
+    "sha256": "952bd540f0e1ebce8bc47b8af4e6474d1503c8d1dd63cba41b4751dd44914dad"
+  },
+  {
+    "path": "scm/lily/document-functions.scm",
+    "bytes": 7112,
+    "sha256": "e90142a13bdd149c70c4bb34f6f3608d2852cc88b1222453ac13f8257078acab"
+  },
+  {
+    "path": "scm/lily/document-identifiers.scm",
+    "bytes": 2663,
+    "sha256": "bd190341afa62b144e7641eba9e7db2deba00fd77bbca6e544dce398a36c457f"
+  },
+  {
+    "path": "scm/lily/document-markup.scm",
+    "bytes": 7573,
+    "sha256": "c197c3db32812df108dd9e1734d7b912ace6edbb5b8b73cdcb7d40cb17556390"
+  },
+  {
+    "path": "scm/lily/document-music.scm",
+    "bytes": 5017,
+    "sha256": "37e2f4489193a45e759a5b79bc6a6923aa6bf090eb35734ca3ef6c77e64a1d2a"
+  },
+  {
+    "path": "scm/lily/document-outside-staff-priorities.scm",
+    "bytes": 1174,
+    "sha256": "5b595bdcf0c576176f59b160c512923f102c34d10e24f78f40be38288e21f079"
+  },
+  {
+    "path": "scm/lily/document-paper-sizes.scm",
+    "bytes": 2373,
+    "sha256": "db1ed936c1418412dd04c1acaafd998917b3c0da0d01c223f1d017356b66eb26"
+  },
+  {
+    "path": "scm/lily/document-paper-variables.scm",
+    "bytes": 1548,
+    "sha256": "ce427101f93d660e2b57de44dc06e9fd0d8cc79c9934f616494e7f2308e06238"
+  },
+  {
+    "path": "scm/lily/document-script-priorities.scm",
+    "bytes": 1230,
+    "sha256": "7d388f3cef5c19c65a82e9e22dffce5a9d6641a79b013fcd321c051d5b0888d1"
+  },
+  {
+    "path": "scm/lily/document-translation.scm",
+    "bytes": 11430,
+    "sha256": "f7c4f39030adc9267a580c872bab99752ff15aa2afd9313c2998a7b5555a7252"
+  },
+  {
+    "path": "scm/lily/document-type-predicates.scm",
+    "bytes": 3466,
+    "sha256": "85965ef5f23792a2ac10063a0967bf60bacab7a9bcd85f15f2135637988e8aed"
+  },
+  {
+    "path": "scm/lily/documentation-generate.scm",
+    "bytes": 7988,
+    "sha256": "43117d5dc5d815d3a9bab84bf4f3e2e436d3db739aa3d851151533130e27d7a6"
+  },
+  {
+    "path": "scm/lily/documentation-lib.scm",
+    "bytes": 9231,
+    "sha256": "93831e80e629b66c7947090b9165f4c1499ffafe73cc3ca8cf02833736824f32"
+  },
+  {
+    "path": "scm/lily/file-cache.scm",
+    "bytes": 1127,
+    "sha256": "e9437ba472ad0339d64bf2dc1bf74448f3da95b87588228bfb42521fe7a8d723"
+  },
+  {
+    "path": "scm/lily/flag-styles.scm",
+    "bytes": 15113,
+    "sha256": "20bc55ede15be26283dca70478f840d998702e47ad8f386a89d886691b17bb65"
+  },
+  {
+    "path": "scm/lily/font-encodings.scm",
+    "bytes": 31326,
+    "sha256": "e2e95c6690d21f3e94cb596e0ba4153185decc96982bc196f70638526cb93b75"
+  },
+  {
+    "path": "scm/lily/framework-cairo.scm",
+    "bytes": 1014,
+    "sha256": "d903736c05d6710bda82532493c20cd63c93d43626a1d0cea90fce47e8bd0b24"
+  },
+  {
+    "path": "scm/lily/framework-ps.scm",
+    "bytes": 37252,
+    "sha256": "4861b449e8ce3bb2da0cca7ea5e8b055045ace88b8828209edc5d8a0728ff67b"
+  },
+  {
+    "path": "scm/lily/framework-svg.scm",
+    "bytes": 4549,
+    "sha256": "807e30b09ce8207806e69cced2c3478c89bcce22232dfc3a255c8319dfe17f52"
+  },
+  {
+    "path": "scm/lily/fret-diagrams.scm",
+    "bytes": 55521,
+    "sha256": "1bc036093d582785d3447d746028b431d1e9d82b4d78f272e6ad97c0004639b1"
+  },
+  {
+    "path": "scm/lily/graphviz.scm",
+    "bytes": 2899,
+    "sha256": "faffcb2ac83be00bda84d3d94ebd846c5cc5934aad6403f216f4c87e1c8f2b07"
+  },
+  {
+    "path": "scm/lily/guile-debugger.scm",
+    "bytes": 3664,
+    "sha256": "b6226a80353956d726348c9f40afbec565031cfe9ee92feba626b9edda695850"
+  },
+  {
+    "path": "scm/lily/harp-pedals.scm",
+    "bytes": 8885,
+    "sha256": "808f0dfeb502b23fe0007663b8f19a7df63db94ba6657ea2c7fc8cc8eb54817c"
+  },
+  {
+    "path": "scm/lily/hyphenate-internal-words.scm",
+    "bytes": 2245,
+    "sha256": "9ce9636815e0877eb534d05c15e46c37fe9ffaa3e5b4d27908745ec3100dcad1"
+  },
+  {
+    "path": "scm/lily/layout-beam.scm",
+    "bytes": 3010,
+    "sha256": "14d146cd37f4672e39c2e28dc4605f841be03ddd8a224042110aba1cc765a553"
+  },
+  {
+    "path": "scm/lily/layout-slur.scm",
+    "bytes": 1793,
+    "sha256": "c76a0acb0301198cb08f1ca32b5c241e68a38a245d340750d7479dc8701c27e0"
+  },
+  {
+    "path": "scm/lily/lily-library.scm",
+    "bytes": 68069,
+    "sha256": "ed9a32e70d664c0a152ae475ce347e604a19125516ad884f64c68b5a0e5fbe03"
+  },
+  {
+    "path": "scm/lily/lily-sort.scm",
+    "bytes": 5588,
+    "sha256": "ae07a145daedb9ea53e8188e44fb1fc454d632fe1e07d29f4fdb59fc7d8c50bb"
+  },
+  {
+    "path": "scm/lily/lily.scm",
+    "bytes": 46717,
+    "sha256": "785b098e82bef240792107d767739c7c6ee0daa2e6a381c41fe92a11dd13fb5a"
+  },
+  {
+    "path": "scm/lily/ly-syntax-constructors.scm",
+    "bytes": 16025,
+    "sha256": "7e9ec6d530e1c2a95a1f16d0186b6c809378aa696afbb5b824ddeae4a7b2b151"
+  },
+  {
+    "path": "scm/lily/markup-macros.scm",
+    "bytes": 19883,
+    "sha256": "31f5c9453ade680810dc90942c3dd4683f88ce87d47a2c2a046295bf7441c448"
+  },
+  {
+    "path": "scm/lily/markup.scm",
+    "bytes": 5849,
+    "sha256": "2c5935c4116022399c99d89c4e787d04e11b1d319a3ee5d31b8516630f26d780"
+  },
+  {
+    "path": "scm/lily/midi.scm",
+    "bytes": 8262,
+    "sha256": "81b05ee19464aca0eebeb79121692436952d66172d9fac852658265c1e3f1c1c"
+  },
+  {
+    "path": "scm/lily/modal-transforms.scm",
+    "bytes": 12680,
+    "sha256": "8933702ea0b8715f0f88bb1e83a502831f11b439e0634b638928ca6173b0c981"
+  },
+  {
+    "path": "scm/lily/music-functions.scm",
+    "bytes": 124851,
+    "sha256": "f51c33189fcc404353bd9ada317bd2d80a3ce86112ca3c9be197c8f5303f5b22"
+  },
+  {
+    "path": "scm/lily/operators.scm",
+    "bytes": 2972,
+    "sha256": "9deac8385f889f99e3d13854b98d194e77b15fdc83bea523ef9c019024266e63"
+  },
+  {
+    "path": "scm/lily/output-lib.scm",
+    "bytes": 182734,
+    "sha256": "e43c2f1bb83d9f0f2e8cc68df054f429c68c08d7b5848f296df257e2e5f1584e"
+  },
+  {
+    "path": "scm/lily/output-ps.scm",
+    "bytes": 14984,
+    "sha256": "8a23f6c25b41f030bb06a3286bc024c02c3374f17c2fe6f68d2ffc7805511ecc"
+  },
+  {
+    "path": "scm/lily/output-svg.scm",
+    "bytes": 22879,
+    "sha256": "82b4a568e196239557fba92670dc0d9a685edae129dc0625fc1f1ef65a70e6d2"
+  },
+  {
+    "path": "scm/lily/page.scm",
+    "bytes": 13156,
+    "sha256": "46e1d1ffbe1d6e7b23949092479629a019f98b8f8716cabb50319b874174d4b7"
+  },
+  {
+    "path": "scm/lily/paper-system.scm",
+    "bytes": 12929,
+    "sha256": "030589dc337cd22f20a1dccb09bec1b9cfeb391a45a9ca399f5d1730619b7bee"
+  },
+  {
+    "path": "scm/lily/paper.scm",
+    "bytes": 18012,
+    "sha256": "7a1b64ffa6d622a0025898220e2f5fd6d4488ce52ba2d8f0f2894679dbb79114"
+  },
+  {
+    "path": "scm/lily/parser-clef.scm",
+    "bytes": 10690,
+    "sha256": "a37c760b0c11889c6678117076f9d500dbb3361b8d3864574cd31b247dce7868"
+  },
+  {
+    "path": "scm/lily/parser-ly-from-scheme.scm",
+    "bytes": 9077,
+    "sha256": "65a100f7790c19d17d1f54818c314d83d8c090742054f3283d184f337dc973e8"
+  },
+  {
+    "path": "scm/lily/part-combiner.scm",
+    "bytes": 47261,
+    "sha256": "5348add41efe54b447ee5058a889de020ffb1c3e0eb6c7fa249c7d973b363121"
+  },
+  {
+    "path": "scm/lily/predefined-fretboards.scm",
+    "bytes": 2432,
+    "sha256": "172f24f43d8a671cba71fcad3822929222a0f25e382ddc3a051b94a11c51228d"
+  },
+  {
+    "path": "scm/lily/ps-to-png.scm",
+    "bytes": 7222,
+    "sha256": "3636fa2f4239429bbf817edee1a9bc1469ea310214c2e6bc509d25a2c32f0124"
+  },
+  {
+    "path": "scm/lily/qr-code.scm",
+    "bytes": 31744,
+    "sha256": "ac42f5bd84447740d22314076812d2f1cb83b120bfe3aaa713cb7508b8e87e6c"
+  },
+  {
+    "path": "scm/lily/scheme-engravers.scm",
+    "bytes": 118000,
+    "sha256": "a9980d9ac5b79a171d6f5ef50d46688bd974561d3d37706cfaf6949eaaed584b"
+  },
+  {
+    "path": "scm/lily/scheme-performers.scm",
+    "bytes": 5713,
+    "sha256": "d880807858738e3b164cef4b77243a2857d72dcb5977965d7b6146b132d85e69"
+  },
+  {
+    "path": "scm/lily/script.scm",
+    "bytes": 16819,
+    "sha256": "eb5aee49db6e805831ca85f3751fed1d293ef56ccf73b05c6f526c9689f13e0e"
+  },
+  {
+    "path": "scm/lily/skyline.scm",
+    "bytes": 1100,
+    "sha256": "314f4aa902f5bc88a6d2f1835f44d269909d2a5d74d51e5c5f19226739c0351e"
+  },
+  {
+    "path": "scm/lily/stencil.scm",
+    "bytes": 45878,
+    "sha256": "bb7efa664a9314d8be1e48c8e02fc9c16f6b506557c89f1332f39f845895c501"
+  },
+  {
+    "path": "scm/lily/tablature.scm",
+    "bytes": 15738,
+    "sha256": "93c6e3b403f067d3070acb01cd9482c010e8bb32390fb74001eae0e6c2dd9a56"
+  },
+  {
+    "path": "scm/lily/time-signature-settings.scm",
+    "bytes": 40942,
+    "sha256": "cd703077a44b456e39603ac0b0ec99a76f030ffc1297bc3434f77917ef62dfe3"
+  },
+  {
+    "path": "scm/lily/time-signature.scm",
+    "bytes": 2794,
+    "sha256": "f7c7bb96a58db532e89714eb2e46a8d524a49b8793295d04a013e631ad8d7d0b"
+  },
+  {
+    "path": "scm/lily/titling.scm",
+    "bytes": 4914,
+    "sha256": "2e2932fe13c91c58707bed82998279b0038aa30052def26d60a38d3fc781da91"
+  },
+  {
+    "path": "scm/lily/to-xml.scm",
+    "bytes": 7912,
+    "sha256": "7b4b6949154742cbaa22644f7e11d175d3d3ba6ac0e5043f1b048c5e17feb86d"
+  },
+  {
+    "path": "scm/lily/translation-functions.scm",
+    "bytes": 49946,
+    "sha256": "39417fa4617c9960a53067344e71c0b90a9fce90ae1fe04917fe6b2751912184"
+  }
+]

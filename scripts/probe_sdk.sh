@@ -31,21 +31,28 @@ PY
 set +u
 source ./emsdk_env.sh
 set -u
+# emsdk activates emcc but does not put its internal LLVM/Binaryen bin directory on PATH.
+export PATH="$PWD/upstream/bin:$PATH"
+SDK_NODE="${EMSDK_NODE:?missing SDK Node}"
+test -x "$SDK_NODE"
+test -x "$PWD/upstream/bin/wasm-opt"
 emcc --version
 em++ --version
-wasm-opt --version
-node --version
+"$PWD/upstream/bin/wasm-opt" --version
+"$PWD/upstream/bin/clang" --version
+"$SDK_NODE" --version
 # Verify exact flags needed by the reference link and real execution of both mechanisms.
 em++ "$ROOT/tests/fixtures/sdk-exceptions.cpp" -O2 -g2 -fwasm-exceptions -sSUPPORT_LONGJMP=wasm \
   -sBINARYEN_EXTRA_PASSES=--spill-pointers -sEMULATE_FUNCTION_POINTER_CASTS=1 \
   -sSTACK_SIZE=32MB -sINITIAL_MEMORY=256MB -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=4GB \
   -sENVIRONMENT=node -sEXIT_RUNTIME=1 -o "$WORK/probe.js"
-node "$WORK/probe.js"
+"$SDK_NODE" "$WORK/probe.js"
 # Record selected binaries and generated sysroot/archive bytes, not a claim of full reproducibility.
-python3 - "$EVIDENCE" <<'PY'
+python3 - "$EVIDENCE" "$SDK_NODE" <<'PY'
 import hashlib,json, pathlib,shutil,sys
 out=pathlib.Path(sys.argv[1]); root=pathlib.Path.cwd(); rows=[]
-paths=[pathlib.Path(shutil.which(n)).resolve() for n in ('emcc','em++','wasm-opt','clang','node')]
+paths=[pathlib.Path(shutil.which(n)).resolve() for n in ('emcc','em++','wasm-opt','clang')]
+paths.append(pathlib.Path(sys.argv[2]).resolve())
 paths += [p for p in (root/'downloads').rglob('*') if p.is_file()]
 for p in sorted(set(paths)):
     with p.open('rb') as f: rows.append({'path':str(p.relative_to(root)) if p.is_relative_to(root) else str(p),'sha256':hashlib.file_digest(f,'sha256').hexdigest(),'bytes':p.stat().st_size})

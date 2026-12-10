@@ -1,0 +1,50 @@
+From https://github.com/emscripten-core/emsdk
+ * branch            5eb0bde7585670252e8ba05e9d361627bffd08b5 -> FETCH_HEAD
+Resolving SDK version '6.0.9' to 'sdk-releases-f04ea239d533260dd1db760dd2d668d5f9a88d6b-64bit'
+Installing SDK 'sdk-releases-f04ea239d533260dd1db760dd2d668d5f9a88d6b-64bit'..
+Installing tool 'node-24.19.0-64bit'..
+Downloading: /home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk/downloads/node-v24.19.0-linux-x64.tar.xz from https://storage.googleapis.com/webassembly/emscripten-releases-builds/deps/node-v24.19.0-linux-x64.tar.xz, 31633904 Bytes
+ [----------------------------------------------------------------------------]
+Unpacking '/home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk/downloads/node-v24.19.0-linux-x64.tar.xz' to '/home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk/node/24.19.0_64bit'
+Done installing tool 'node-24.19.0-64bit'.
+Installing tool 'releases-f04ea239d533260dd1db760dd2d668d5f9a88d6b-64bit'..
+Downloading: /home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk/downloads/f04ea239d533260dd1db760dd2d668d5f9a88d6b-wasm-binaries.tar.xz from https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/f04ea239d533260dd1db760dd2d668d5f9a88d6b/wasm-binaries.tar.xz, 298541944 Bytes
+ [----------------------------------------------------------------------------]
+Unpacking '/home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk/downloads/f04ea239d533260dd1db760dd2d668d5f9a88d6b-wasm-binaries.tar.xz' to '/home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk/upstream'
+Done installing tool 'releases-f04ea239d533260dd1db760dd2d668d5f9a88d6b-64bit'.
+Done installing SDK 'sdk-releases-f04ea239d533260dd1db760dd2d668d5f9a88d6b-64bit'.
+Resolving SDK version '6.0.9' to 'sdk-releases-f04ea239d533260dd1db760dd2d668d5f9a88d6b-64bit'
+Setting the following tools as active:
+   node-24.19.0-64bit
+   releases-f04ea239d533260dd1db760dd2d668d5f9a88d6b-64bit
+
+Next steps:
+- To conveniently access emsdk tools from the command line,
+  consider adding the following directories to your PATH:
+    /home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk
+    /home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk/upstream/emscripten
+- This can be done for the current shell by running:
+    source "/home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk/emsdk_env.sh"
+- Configure emsdk in your shell startup scripts by running:
+    echo 'source "/home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk/emsdk_env.sh"' >> $HOME/.bash_profile
+Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+Adding directories to PATH:
+PATH += /home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk
+PATH += /home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk/upstream/emscripten
+
+Setting environment variables:
+PATH = /home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk:/home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+EMSDK = /home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk
+EMSDK_NODE = /home/runner/work/lilypond-wasm/lilypond-wasm/work/sdk-probe/emsdk/node/24.19.0_64bit/bin/node
+shared:INFO: (Emscripten: Running sanity checks)
+emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.9 (4e4223852a0835923411059a3929907d7df1232e)
+Copyright (C) 2026 the Emscripten authors (see AUTHORS.txt)
+This is free and open source software under the MIT license.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.9 (4e4223852a0835923411059a3929907d7df1232e)
+Copyright (C) 2026 the Emscripten authors (see AUTHORS.txt)
+This is free and open source software under the MIT license.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+scripts/probe_sdk.sh: line 36: wasm-opt: command not found

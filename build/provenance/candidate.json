@@ -5,8 +5,11 @@
     "url": "https://gitlab.com/lilypond/lilypond/-/releases/v2.26.0/downloads/lilypond-2.26.0-linux-x86_64.tar.gz",
     "sha256": "cd8a097a9f52cb2b9f4e7914774786f203f4fc61fcd299afcbb63c23fa5c6b24",
     "bytes": 42590078,
-    "pinSource": "observed in run 48556779390; must compare to official package metadata",
-    "metadataUrl": "https://gitlab.com/api/v4/projects/lilypond%2Flilypond/packages/58476196/package_files?per_page=100"
+    "pinSource": "Official GitLab package file 292968091; matched size and SHA-256 on run 48558527035",
+    "metadataUrl": "https://gitlab.com/api/v4/projects/lilypond%2Flilypond/packages/58476196/package_files?per_page=100",
+    "manifestSha256": "aa0ebf862a95f775593f09b0d726438fe86d04048ffcb74d9457231bb3d74cf9",
+    "manifestFiles": 306,
+    "manifestBytes": 10054768
   },
   "sdk": {
     "version": "6.0.9",

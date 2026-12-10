@@ -16,3 +16,10 @@ Original audit evidence recorded candidate notices for 17 of 18 source/wrap arch
 ## Gate
 
 Local regression results in `evidence/00-provenance-local.txt`; new CI result not yet known at authoring. Full phase 00 remains OPEN until SDK/native/notice provenance is resolved or a specifically documented outstanding build-validation dependency is carried into phase 01 with owner approval. Do not equate a flag probe with a full build. No phase 01 started.
+
+## Run 48558527035 — 2026-12-10
+
+- [Actions run](https://github.com/LilyForge/lilypond-wasm/actions/runs/48558527035), commit `9a945548c24ef91d68c5a9b8b7b92143163440cb`: 16 unit tests PASS, native download and official GitLab package metadata PASS. Native manifest (306 files, 10,054,768 bytes) is now committed and hash-checked; verified archive 42,590,078 bytes. Manifest covers native runtime data, not separately compiled Guile modules or final WASM bundle.
+- Reference Wasm contains only `name` custom section: no producers metadata, so original SDK cannot be recovered from this evidence.
+- SDK installation/activation succeeded, Emscripten 6.0.9 (`4e4223852a0835923411059a3929907d7df1232e`), emsdk Node 24.19.0. Job FAIL exit 127: `wasm-opt` absent from shell PATH despite SDK installation. Compiler link/runtime probe NOT RUN. Correction: add exact SDK `upstream/bin` to PATH, explicitly call its LLVM/Binaryen binaries and SDK Node rather than runner Node. Repeat on fresh runner; do not mark SDK compatible yet.
+- Preserved raw evidence in `evidence/00-probe-run1.json` and `evidence/00-probe-run1-sdk.log`; source artifact digest verified (`6610c375b4bab6ab2e59b0703c69fe559a4f24954a0f67e4f6f03a0f1e298900`).
