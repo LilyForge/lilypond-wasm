@@ -43,3 +43,7 @@ See `evidence/01-local.txt` for local checks. There are no candidate timing or s
 ## Handoff / integration
 
 Apply patch against stated base after checking working-tree status; do not overwrite concurrent edits. The patch has not been pushed. Run the new unit tests together with foundation tests, then manually dispatch the bounded Linux workflow. Preserve failed-step logs and fix the first actual build blocker; do not suppress a failed gate. Only after a successful source build, Node/native/browser smoke, and reproducibility assessment promote the engine to phase 02. Do not publish the build before license, mobile, isolation and security gates.
+
+## Integration and first remote validation
+
+The maintainer authorized integration and the first CI run. The available GitHub connection cannot dispatch workflows directly, so the first push adds a narrowly path-scoped trigger (only changes to `.github/workflows/phase01-build.yml` on main), retaining manual dispatch for subsequent runs. The first run uses one clean build, two build jobs and a 120-minute timeout; the optional second build is not enabled. Phase 01 remains open until actual results are recorded. Six local tests were rerun on the final patch, together with independent shell and JavaScript syntax checks, before integration.

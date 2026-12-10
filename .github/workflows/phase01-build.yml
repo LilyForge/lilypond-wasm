@@ -1,5 +1,9 @@
 name: Phase 01 source build
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/phase01-build.yml'
   workflow_dispatch:
     inputs:
       repeat_clean_build:
