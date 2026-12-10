@@ -53,3 +53,6 @@ Actual logs under `docs/reports/evidence/`. Python unit tests, `tsc --strict --n
 
 ### Final test execution record
 Linux x86_64, Python 3.13.5, Git 2.47.3, Node 22.16.0, TypeScript 5.8.3. Nine Python tests PASS (exit 0), TypeScript typecheck PASS (0), shell syntax PASS (0). During development one test initially failed after the PCRE2 hash was added because the test no longer constructed a missing-hash input; corrected the fixture and reran all tests. Metadata PASS; full inventory and environment BLOCKED (exit 2). The actual pinned checkout command exited 128 due to DNS; see `evidence/00-checkout.txt`. Sixteen host commands missing (SDK wrappers included); eleven present but unpinned. No fake compile or performance evidence. Local commit is a transferable draft; no remote commit or publication.
+
+## Follow-up after publication
+The historical no-push statements above describe the original audit session. The foundation was subsequently published on main at `5c5238b5aae0db8ccd925dc90cdd8430909a9316`, with identical tree `438e09fe757c48214939b2767b584d47b30fd99b`. The maintainer then approved GPL-3.0-or-later and Linux CI; see `00-ci-bootstrap.md` for the follow-up, not a phase-01 implementation.

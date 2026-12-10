@@ -33,4 +33,14 @@ See [status](docs/status.md), [architecture](docs/architecture.md), [audit](docs
 - `scripts/`, `tests/`: executable foundation checks.
 - `docs/adr/`, `docs/reports/`: decisions and evidence.
 
-No third-party code or fonts are vendored here. Project license selection needs maintainer confirmation before publishing; downstream port distribution must comply with upstream GPL and dependency/font terms.
+No third-party code or fonts are vendored here. Project-owned code and build scripts are licensed under GPL-3.0-or-later (see LICENSE and licenses/README.md); downstream port distribution must comply with upstream GPL and dependency/font terms. Desktop integration and release compliance remain separate decisions.
+
+## Phase 00 network audit
+
+The [Phase 00 provenance audit](.github/workflows/phase00-audit.yml) runs on Linux on relevant pushes or manual dispatch. It validates pinned upstream Git blobs, downloads and hashes sources and baseline binaries, records candidate license texts and a native archive hash, and runs an upstream SVG smoke test only after integrity checks. It does not rebuild LilyPond or assert phase completion. Evidence is retained for seven days; no engine binaries or font files are uploaded.
+
+```sh
+bash scripts/checkout_baseline.sh
+python3 scripts/audit_baseline.py
+node scripts/smoke_sightread.mjs # only after the audit succeeds
+```
