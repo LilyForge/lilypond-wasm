@@ -10,7 +10,7 @@ python3 scripts/verify_phase00_lock.py
 # Git's safe-directory is needed when the input checkout is mounted read-only across UID boundaries.
 git config --global --add safe.directory /inputs/sightread
 python3 scripts/phase01/inputs.py verify /inputs
-cp /opt/phase01/host-packages.tsv /work/evidence/
+cp /opt/phase01/host-*.tsv /opt/phase01/host-*.txt /work/evidence/
 cp /inputs/host-image.txt /work/evidence/
 # Copy tracked source only, not the upstream binary dist or mutable build caches.
 mkdir -p /work/candidate /work/reference

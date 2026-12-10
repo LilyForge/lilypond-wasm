@@ -7,7 +7,7 @@ Browser-native GNU LilyPond engine for LilyForge: local compilation, mobile-firs
 The candidate pipeline is implemented but no source build is yet verified. Run from a clean Linux/amd64 checkout with Docker, Python 3.11+, curl and Git:
 
 ```sh
-bash scripts/phase01/driver.sh bootstrap       # verified inputs + pinned host image
+bash scripts/phase01/driver.sh bootstrap       # verified inputs + host image acquisition/lock verification
 JOBS=2 bash scripts/phase01/driver.sh build release-1  # clean build, no network
 bash scripts/phase01/driver.sh smoke release-1        # real Node/native compiler tests
 python3 scripts/phase01/serve.py work/phase01-runs/release-1/browser
@@ -20,7 +20,7 @@ Optional automated real-browser smoke (requires matching Chrome and ChromeDriver
 python3 scripts/phase01/browser_test.py work/phase01-runs/release-1/browser work/phase01-runs/release-1/evidence/browser
 ```
 
-For a second clean build, use a distinct name `release-2`, then compare with `python3 scripts/phase01/compare.py work/phase01-runs/release-1 work/phase01-runs/release-2`. `driver.sh clean RUN` removes only the named run. The verified input cache is retained. The candidate output lives under `work/phase01-runs/RUN/candidate`, never under the separate `reference` directory. CI supports manual dispatch and pushes to main changing the workflow, pinned-input downloader or host provisioning files/driver. The workflow separates input fetch, host provisioning and offline build; an exact-key main-branch CI cache stores only the validated host image, never target objects or compiler outputs. Local `driver.sh bootstrap` retains fresh provisioning by default; `fetch` and `provision` can also be run separately. Unrelated source pushes do not launch the costly build. This is not a release workflow. See [phase 01 report](docs/reports/01-build-riproducibile.md) and [ADR](docs/adr/phase01-source-build.md) for gates and limitations.
+For a second clean build, use a distinct name `release-2`, then compare with `python3 scripts/phase01/compare.py work/phase01-runs/release-1 work/phase01-runs/release-2`. `driver.sh clean RUN` removes only the named run. The verified input cache is retained. The candidate output lives under `work/phase01-runs/RUN/candidate`, never under the separate `reference` directory. CI supports manual dispatch and pushes to main changing the workflow, pinned-input downloader or host provisioning files/driver. The workflow separates input fetch, host provisioning and offline build; an exact-key main-branch CI cache stores only the validated host image, never target objects or compiler outputs. Initial host provisioning resolves signed official Ubuntu mirrors and emits `host-lock-candidate.json` plus full package evidence. This first acquisition is not independently reproducible; review the CI candidate before committing `build/provenance/phase01-host-lock.json`. Once committed, provisioning requires the exact locked image (cache restore or existing local image) and rejects differences. Cache is evictable; durable archive retention remains open. `fetch` and `provision` can be run separately. Unrelated source pushes do not launch the costly build. This is not a release workflow. See [phase 01 report](docs/reports/01-build-riproducibile.md) and [ADR](docs/adr/phase01-source-build.md) for gates and limitations.
 
 ## Foundation checks (Python 3.11+, Git, optional TypeScript compiler)
 
