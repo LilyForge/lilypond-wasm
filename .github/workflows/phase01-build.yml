@@ -32,7 +32,10 @@ jobs:
           for f in scripts/phase01/*.sh; do bash -n "$f"; done
           for f in scripts/phase01/*.mjs; do node --check "$f"; done
       - name: Fetch and verify inputs, build pinned host container
-        run: bash scripts/phase01/driver.sh bootstrap
+        run: |
+          mkdir -p work/phase01-runs
+          set -o pipefail
+          bash scripts/phase01/driver.sh bootstrap 2>&1 | tee work/phase01-runs/bootstrap.log
       - name: First clean build, network disabled
         run: bash scripts/phase01/driver.sh build release-1
       - name: Actual Node and native compiler smoke
@@ -51,6 +54,8 @@ jobs:
         with:
           name: phase01-evidence
           path: |
+            work/phase01-runs/bootstrap.log
+            work/phase01-inputs/host-image.txt
             work/phase01-runs/*/build.log
             work/phase01-runs/*/smoke.log
             work/phase01-runs/*/evidence/**/*.log

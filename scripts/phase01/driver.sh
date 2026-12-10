@@ -11,7 +11,11 @@ case "$cmd" in
  bootstrap)
     python3 scripts/verify_phase00_lock.py
     python3 scripts/phase01/inputs.py fetch "$CACHE"
-    docker build --platform linux/amd64 -t "$IMAGE" -f build/phase01/Dockerfile build/phase01
+    # A trust input, not a package dependency or an image layer. Never disable TLS.
+    ca_bundle=${PHASE01_CA_BUNDLE:-/etc/ssl/certs/ca-certificates.crt}
+    [[ -r "$ca_bundle" && -s "$ca_bundle" ]] || { echo "Missing readable CA bundle: $ca_bundle (set PHASE01_CA_BUNDLE)" >&2; exit 2; }
+    DOCKER_BUILDKIT=1 docker build --progress=plain --platform linux/amd64 \
+      --secret "id=phase01_ca,src=$ca_bundle" -t "$IMAGE" -f build/phase01/Dockerfile build/phase01
     docker image inspect "$IMAGE" --format '{{.Id}}' > "$CACHE/host-image.txt"
     ;;
  build)
