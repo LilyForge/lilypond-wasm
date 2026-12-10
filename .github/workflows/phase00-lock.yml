@@ -1,0 +1,26 @@
+name: Phase 00 lock validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase00-lock-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Foundation regression tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Validate phase 00 handoff lock
+        run: python3 scripts/verify_phase00_lock.py
+      - name: Check shell syntax
+        run: bash -n scripts/checkout_baseline.sh scripts/probe_sdk.sh

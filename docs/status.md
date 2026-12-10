@@ -10,7 +10,7 @@ Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. No cust
 | Architecture, ADR, feature matrix | PASS (design only) | `docs/architecture.md`, `docs/adr/`, `docs/features.md` |
 | Environment check script | PASS (script); BLOCKED (local host) | `docs/reports/evidence/00-environment.json`; Linux CI functional |
 | Source license classification | PASS (pre-build inventory) | source review, supplemental source texts, 42 classified native font assets, 61 SDK license candidates; **not** release compliance |
-| Foundation tests | PASS | 17 tests on CI, 20 tests locally including final lock validator |
+| Foundation tests | PASS | 17 tests on prior network CI, 20 tests locally including final lock validator; dedicated lock workflow checks every push to main and PR targeting main ([runs](https://github.com/LilyForge/lilypond-wasm/actions/workflows/phase00-lock.yml)) |
 | Project license | PASS (owner decision) | `LICENSE`, `licenses/README.md` |
 | Network audit and upstream smoke | PASS | actual Sightread SVG/MIDI output, run 48556779390 |
 | Phase-01 handoff | READY | `build/provenance/phase00-lock.json`, `scripts/verify_phase00_lock.py`, `docs/reports/00-provenance-probe.md` |
