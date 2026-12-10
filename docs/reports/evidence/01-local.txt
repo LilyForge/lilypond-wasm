@@ -1,0 +1,23 @@
+Python 3.13.5
+v22.16.0
+git version 2.47.3
+test_adapt_exact (test_phase01.Phase01Tests.test_adapt_exact) ... ok
+test_hash_verification_and_tamper (test_phase01.Phase01Tests.test_hash_verification_and_tamper) ... ok
+test_no_symlink (test_phase01.Phase01Tests.test_no_symlink) ... ok
+test_runtime_manifest (test_phase01.Phase01Tests.test_runtime_manifest) ... ok
+test_static_http_mime (test_phase01.Phase01Tests.test_static_http_mime) ... 127.0.0.1 - - [10/Dec/2026 16:03:10] "GET /test.wasm HTTP/1.1" 200 -
+ok
+test_wasm_mime (test_phase01.Phase01Tests.test_wasm_mime) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.523s
+
+OK
+PASS bash -n scripts/phase01/build.sh
+PASS bash -n scripts/phase01/driver.sh
+PASS bash -n scripts/phase01/smoke.sh
+PASS node --check scripts/phase01/browser.mjs
+PASS node --check scripts/phase01/smoke-core.mjs
+PASS node --check scripts/phase01/smoke-node.mjs
+PASS compileall
+PASS YAML parse (syntax only)

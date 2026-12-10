@@ -1,0 +1,60 @@
+name: Phase 01 source build
+on:
+  workflow_dispatch:
+    inputs:
+      repeat_clean_build:
+        description: Run a second clean source build and compare bytes
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: phase01-source-build
+  cancel-in-progress: false
+jobs:
+  source-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      JOBS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Regressions
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/verify_phase00_lock.py
+          for f in scripts/phase01/*.sh; do bash -n "$f"; done
+          for f in scripts/phase01/*.mjs; do node --check "$f"; done
+      - name: Fetch and verify inputs, build pinned host container
+        run: bash scripts/phase01/driver.sh bootstrap
+      - name: First clean build, network disabled
+        run: bash scripts/phase01/driver.sh build release-1
+      - name: Actual Node and native compiler smoke
+        run: bash scripts/phase01/driver.sh smoke release-1
+      - name: Actual browser smoke (runner Chrome)
+        run: python3 scripts/phase01/browser_test.py work/phase01-runs/release-1/browser work/phase01-runs/release-1/evidence/browser
+      - name: Optional second clean build and smoke
+        if: inputs.repeat_clean_build
+        run: |
+          bash scripts/phase01/driver.sh build release-2
+          bash scripts/phase01/driver.sh smoke release-2
+          python3 scripts/phase01/compare.py work/phase01-runs/release-1 work/phase01-runs/release-2 | tee work/phase01-runs/comparison.json
+      - name: Preserve logs and manifests (no compiler binaries or fonts)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: phase01-evidence
+          path: |
+            work/phase01-runs/*/build.log
+            work/phase01-runs/*/smoke.log
+            work/phase01-runs/*/evidence/**/*.log
+            work/phase01-runs/*/evidence/**/*.txt
+            work/phase01-runs/*/evidence/**/*.tsv
+            work/phase01-runs/*/evidence/**/*.json
+            work/phase01-runs/*/candidate/dist/*manifest.json
+            work/phase01-runs/*/candidate/dist/sbom-initial.json
+            work/phase01-runs/comparison.json
+          if-no-files-found: warn
+          retention-days: 7

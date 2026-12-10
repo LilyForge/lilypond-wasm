@@ -1,6 +1,26 @@
 # LilyForge / lilypond-wasm
 
-Browser-native GNU LilyPond engine for LilyForge: local compilation, mobile-first (iPadOS, then Android), offline after verified asset installation. Desktop LilyForge remains unchanged. This is a phase-00 foundation, **not yet a runnable compiler** or a release.
+Browser-native GNU LilyPond engine for LilyForge: local compilation, mobile-first (iPadOS, then Android), offline after verified asset installation. Desktop LilyForge remains unchanged. Phase 01 supplies a candidate source-build pipeline, **not yet a verified runnable compiler** or a release.
+
+## Phase 01 — candidate source-build pipeline
+
+The candidate pipeline is implemented but no source build is yet verified. Run from a clean Linux/amd64 checkout with Docker, Python 3.11+, curl and Git:
+
+```sh
+bash scripts/phase01/driver.sh bootstrap       # verified inputs + pinned host image
+JOBS=2 bash scripts/phase01/driver.sh build release-1  # clean build, no network
+bash scripts/phase01/driver.sh smoke release-1        # real Node/native compiler tests
+python3 scripts/phase01/serve.py work/phase01-runs/release-1/browser
+# Open http://127.0.0.1:8000/browser.html in a real browser.
+```
+
+Optional automated real-browser smoke (requires matching Chrome and ChromeDriver):
+
+```sh
+python3 scripts/phase01/browser_test.py work/phase01-runs/release-1/browser work/phase01-runs/release-1/evidence/browser
+```
+
+For a second clean build, use a distinct name `release-2`, then compare with `python3 scripts/phase01/compare.py work/phase01-runs/release-1 work/phase01-runs/release-2`. `driver.sh clean RUN` removes only the named run. The verified input cache is retained. The candidate output lives under `work/phase01-runs/RUN/candidate`, never under the separate `reference` directory. CI is manual dispatch, not a release workflow. See [phase 01 report](docs/reports/01-build-riproducibile.md) and [ADR](docs/adr/phase01-source-build.md) for gates and limitations.
 
 ## Foundation checks (Python 3.11+, Git, optional TypeScript compiler)
 
@@ -26,7 +46,7 @@ See [status](docs/status.md), [architecture](docs/architecture.md), [audit](docs
 
 ## Layout
 
-- `build/`: immutable reference metadata and unresolved host pins; phase 01 adds the build.
+- `build/`: immutable reference metadata and the phase-01 candidate host build recipe.
 - `patches/`: provenance policy; no imported patch bodies yet.
 - `packages/compiler/`: draft TS contract; phase 02 implements it.
 - `tests/fixtures/`: original musical fixtures for later real compiler tests.

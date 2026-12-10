@@ -1,0 +1,10 @@
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {resolve,dirname} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {smoke} from './smoke-core.mjs';
+const [engine,fixtures,out]=process.argv.slice(2).map(p=>resolve(p));
+const {compile,loadRuntime,loadWasm}=await import(pathToFileURL(engine+'/src/runtime.mjs').href);
+const [assets,wasmModule]=await Promise.all([loadRuntime(),loadWasm()]);
+const result=await smoke((s,o)=>compile(s,{...o,assets,wasmModule}),name=>readFile(fixtures+'/'+name,'utf8'),async(name,b)=>{const p=out+'/'+name;await mkdir(dirname(p),{recursive:true});await writeFile(p,b)},b=>{if(!/<svg\b/.test(new TextDecoder().decode(b)))throw Error('Missing SVG root')});
+await mkdir(out,{recursive:true});await writeFile(out+'/smoke.json',JSON.stringify({node:process.version,result},null,2));
+console.log('Node real compilation smoke PASS',engine);

@@ -1,6 +1,18 @@
-# Status — 00 foundation / handoff
+# Status — 01 candidate source-build pipeline
 
-Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. No custom LilyPond WASM build or runtime/worker implementation yet. Desktop repository unchanged.
+Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 pipeline implementation supplied; actual source build and runtime/worker remain unverified. Desktop repository unchanged.
+
+## Phase 01
+
+| Criterion | State |
+|---|---|
+| New build/manifest/smoke scripts | IMPLEMENTED; 6 new local unit tests PASS |
+| Source build, host closure and offline build | BLOCKED locally; Linux CI not run |
+| Native / Sightread / candidate smoke and browser | NOT RUN in phase 01 |
+| Reproducibility, debug/profiling and linked SBOM | OPEN |
+| Handoff to phase 02 | BLOCKED |
+
+See `docs/reports/01-build-riproducibile.md` for detailed evidence and limitations. Phase 00 results below are retained as historical evidence.
 
 | Phase-00 criterion | State | Evidence |
 |---|---|---|
@@ -15,4 +27,4 @@ Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. No cust
 | Network audit and upstream smoke | PASS | actual Sightread SVG/MIDI output, run 48556779390 |
 | Phase-01 handoff | READY | `build/provenance/phase00-lock.json`, `scripts/verify_phase00_lock.py`, `docs/reports/00-provenance-probe.md` |
 
-**Phase 00 pre-build audit/handoff: PASS.** This does not certify a reproducible engine build. The original source registry and early reports are historical audit snapshots; the phase-00 lock and current source review supersede their provisional provenance status fields. The original `verify_inventory.py` full build inventory check can still report BLOCKED: container image and host tool closure, actual Guile/GC/LilyPond build, generated sysroot/link/asset SBOM, native/WASM parity, browser/device/security tests and final distribution compliance are not done. These are explicit phase 01 and later gates, not silently waived tests. No phase 01 implementation started, no release.
+**Phase 00 pre-build audit/handoff: PASS.** This does not certify a reproducible engine build. The original source registry and early reports are historical audit snapshots; the phase-00 lock and current source review supersede their provisional provenance status fields. The original `verify_inventory.py` full build inventory check can still report BLOCKED: container image and host tool closure, actual Guile/GC/LilyPond build, generated sysroot/link/asset SBOM, native/WASM parity, browser/device/security tests and final distribution compliance are not done. These are explicit phase 01 and later gates, not silently waived tests. At phase-00 handoff, phase 01 had not yet started; no release.

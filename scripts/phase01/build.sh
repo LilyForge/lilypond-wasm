@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Runs inside the pinned Linux build container, with network disabled.
+set -euo pipefail
+umask 022
+export LC_ALL=C.UTF-8 TZ=UTC SOURCE_DATE_EPOCH=1780000000
+export HOME=/work/home
+mkdir -p "$HOME" /work/evidence /work/host /work/target/src /work/sdk /work/native
+cd /project
+python3 scripts/verify_phase00_lock.py
+# Git's safe-directory is needed when the input checkout is mounted read-only across UID boundaries.
+git config --global --add safe.directory /inputs/sightread
+python3 scripts/phase01/inputs.py verify /inputs
+cp /opt/phase01/host-packages.tsv /work/evidence/
+cp /inputs/host-image.txt /work/evidence/
+# Copy tracked source only, not the upstream binary dist or mutable build caches.
+mkdir -p /work/candidate /work/reference
+( cd /inputs/sightread && git archive HEAD ) | tar -xf - -C /work/candidate
+( cd /inputs/sightread && git archive HEAD ) | tar -xf - -C /work/reference
+mkdir -p /work/reference/dist
+cp /inputs/reference/* /work/reference/dist/
+# Archive bytes have all been verified. Extract target sources separately from host Guile.
+for archive in /inputs/sources/*.tar.gz /inputs/sources/*.tar.xz; do tar -xf "$archive" -C /work/target/src; done
+mkdir -p /work/target/src/glib-2.82.5/subprojects/packagecache
+cp /inputs/sources/pcre2-10.42.tar.bz2 /inputs/sources/pcre2_10.42-2_patch.zip /work/target/src/glib-2.82.5/subprojects/packagecache/
+tar -xf /inputs/sources/guile-3.0.11.tar.gz -C /work/host
+mkdir /work/host/guile-build
+cd /work/host/guile-build
+/work/host/guile-3.0.11/configure --prefix=/work/host/install
+make -j "${JOBS:-2}"
+make install
+export PATH=/work/host/install/bin:$PATH
+guile --version
+# The SDK is unpacked from the exact phase00 archives; no emsdk network installer.
+for archive in /inputs/sdk/*.tar.xz; do
+  case $(basename "$archive") in *wasm-binaries*) dest=/work/sdk/wasm;; node-*) dest=/work/sdk/node;; *) exit 2;; esac
+  mkdir "$dest"; tar -xf "$archive" -C "$dest"
+done
+EMCC=$(find /work/sdk/wasm -name emcc -print -quit)
+CLANG=$(find /work/sdk/wasm -name clang-24 -print -quit)
+WASMOPT=$(find /work/sdk/wasm -name wasm-opt -print -quit)
+NODE=$(find /work/sdk/node -path '*/bin/node' -print -quit)
+[[ -n $EMCC && -n $CLANG && -n $WASMOPT && -n $NODE ]]
+export PATH="$(dirname "$EMCC"):$(dirname "$CLANG"):$(dirname "$WASMOPT"):$(dirname "$NODE"):$PATH"
+export EM_CONFIG=/work/sdk/emscripten.conf EM_CACHE=/work/sdk/cache
+python3 /project/scripts/phase01/sdk_config.py "$EMCC" "$CLANG" "$WASMOPT" "$NODE"
+emcc --version; wasm-opt --version; node --version
+# Verify actual executable identities before building.
+# Unpack the pinned native package; data manifest is verified again after extraction.
+tar -xf /inputs/native/*.tar.gz -C /work/native
+DATADIR=$(find /work/native -type d -path '*/share/lilypond/2.26.0' -print -quit)
+[[ -n $DATADIR ]]
+python3 /project/scripts/phase01/manifest.py native "$DATADIR"
+export LILYPOND_DATADIR_NATIVE="$DATADIR"
+export WASM_WORK_DIR=/work/target WASM_DIST_DIR=/work/candidate/dist
+# Deterministic minimal adaptations to upstream script. No patches to musical semantics.
+python3 /project/scripts/phase01/adapt.py /work/candidate/build/build.sh
+# Capture every upstream step. Any required artifact missing at final link/package is a hard failure.
+cd /work/candidate
+for step in zlib libpng expat freetype harfbuzz libunistring libffi gc guile glib fribidi pixman fontconfig cairo pango lilypond link; do
+  bash build/build.sh "$step" 2>&1 | tee "/work/evidence/$step.log"
+done
+node build/package-runtime.mjs "$DATADIR" 2>&1 | tee /work/evidence/data.log
+node build/package-licenses.mjs 2>&1 | tee /work/evidence/notices.log
+python3 /project/scripts/phase01/manifest.py candidate /work/candidate
+# Installed native generators and target sysroot evidence (not a link-complete SBOM).
+python3 /project/scripts/phase01/manifest.py inventory /work/target/prefix /work/evidence/target-inventory.json
+python3 /project/scripts/phase01/manifest.py inventory /work/host/install /work/evidence/host-inventory.json
+python3 /project/scripts/phase01/manifest.py inventory /work/sdk/cache /work/evidence/sdk-cache-inventory.json
