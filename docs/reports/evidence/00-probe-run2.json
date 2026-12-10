@@ -1,0 +1,40 @@
+{
+  "nativeDownload": {
+    "name": "lilypond-2.26.0-linux-x86_64.tar.gz",
+    "url": "https://gitlab.com/lilypond/lilypond/-/releases/v2.26.0/downloads/lilypond-2.26.0-linux-x86_64.tar.gz",
+    "sha256": "cd8a097a9f52cb2b9f4e7914774786f203f4fc61fcd299afcbb63c23fa5c6b24",
+    "bytes": 42590078,
+    "status": "PASS"
+  },
+  "officialMetadata": {
+    "status": "PASS",
+    "record": {
+      "id": 292968091,
+      "file_name": "lilypond-2.26.0-linux-x86_64.tar.gz",
+      "size": 42590078,
+      "file_sha256": "cd8a097a9f52cb2b9f4e7914774786f203f4fc61fcd299afcbb63c23fa5c6b24",
+      "created_at": "2026-04-19T17:47:26.280Z"
+    }
+  },
+  "upstreamWasm": {
+    "download": {
+      "name": "lilypond.wasm",
+      "url": "https://github.com/sightread/lilypond-wasm/releases/download/v0.1.1/lilypond.wasm",
+      "sha256": "f267b45340454f472ee6c8a6b0e1b27ee53ce75b8326c0bda6c7ff3e55965137",
+      "bytes": 15266329,
+      "status": "PASS"
+    },
+    "sections": [
+      {
+        "name": "name",
+        "bytes": 941972
+      }
+    ]
+  },
+  "nativeManifest": {
+    "files": 306,
+    "bytes": 10054768,
+    "sha256": "aa0ebf862a95f775593f09b0d726438fe86d04048ffcb74d9457231bb3d74cf9"
+  },
+  "status": "COLLECTED"
+}

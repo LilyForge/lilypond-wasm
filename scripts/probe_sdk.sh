@@ -25,6 +25,7 @@ import json,sys
 assert json.load(open('emscripten-releases-tags.json'))['releases'][sys.argv[1]] == sys.argv[2]
 PY
 # Install only the pinned SDK candidate, not latest; the downloaded SDK is not yet a full lock.
+export EMSDK_KEEP_DOWNLOADS=1
 ./emsdk install "${pins[2]}"
 ./emsdk activate "${pins[2]}"
 # emsdk_env.sh is maintained upstream and not guaranteed nounset-clean.
@@ -53,8 +54,18 @@ import hashlib,json, pathlib,shutil,sys
 out=pathlib.Path(sys.argv[1]); root=pathlib.Path.cwd(); rows=[]
 paths=[pathlib.Path(shutil.which(n)).resolve() for n in ('emcc','em++','wasm-opt','clang')]
 paths.append(pathlib.Path(sys.argv[2]).resolve())
-paths += [p for p in (root/'downloads').rglob('*') if p.is_file()]
+downloads = [p for p in (root/'downloads').rglob('*') if p.is_file()]
+expected = {'node-v24.19.0-linux-x64.tar.xz', 'f04ea239d533260dd1db760dd2d668d5f9a88d6b-wasm-binaries.tar.xz'}
+if not expected.issubset({p.name for p in downloads}):
+    raise SystemExit('Missing retained SDK archives: cannot create lock')
+paths += downloads
 for p in sorted(set(paths)):
     with p.open('rb') as f: rows.append({'path':str(p.relative_to(root)) if p.is_relative_to(root) else str(p),'sha256':hashlib.file_digest(f,'sha256').hexdigest(),'bytes':p.stat().st_size})
 (out/'sdk-observed.json').write_text(json.dumps({'status':'FLAG_PROBE_PASS','files':rows},indent=2)+'\n')
+# Inventory SDK license candidates (not a legal-compliance claim).
+notices=[]
+for p in sorted((root/'upstream').rglob('*')):
+    if not p.is_file() or p.is_symlink() or not p.name.lower().startswith(('license','licence','copying','copyright','notice')): continue
+    with p.open('rb') as f: notices.append({'path':str(p.relative_to(root)),'sha256':hashlib.file_digest(f,'sha256').hexdigest(),'bytes':p.stat().st_size})
+(out/'sdk-license-index.json').write_text(json.dumps(notices,indent=2)+'\n')
 PY

@@ -8,6 +8,7 @@ on:
       - 'build/provenance/candidate.json'
       - 'scripts/probe_provenance.py'
       - 'scripts/probe_sdk.sh'
+      - 'scripts/probe_notices.py'
       - 'tests/fixtures/sdk-exceptions.cpp'
       - 'tests/test_provenance.py'
 permissions:
@@ -27,6 +28,8 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Native data manifest and reference Wasm metadata
         run: python3 scripts/probe_provenance.py
+      - name: Supplemental source license evidence
+        run: python3 scripts/probe_notices.py
       - name: Pinned SDK flag probe (no LilyPond rebuild)
         if: ${{ !cancelled() }}
         run: bash scripts/probe_sdk.sh

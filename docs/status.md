@@ -18,4 +18,4 @@ See `docs/reports/00-audit.md`. Gate 00 remains OPEN; do not mark PASS or auto-s
 
 Phase 00 follow-up: `docs/reports/00-ci-bootstrap.md`. Successful audit collection alone does not close provenance or SDK gates.
 
-Phase 00 follow-up probe: `docs/reports/00-provenance-probe.md` — immutable SDK candidate and native manifest/metadata checks prepared. Run 48558527035 authenticated native bytes and produced manifest; SDK installed but probe stopped before compilation because wasm-opt was not on PATH. Corrected probe pending; gate remains OPEN.
+Phase 00 follow-up probe: `docs/reports/00-provenance-probe.md` — immutable SDK candidate and native manifest/metadata checks prepared. Run 48558527035 authenticated native bytes and produced manifest; SDK installed but probe stopped before compilation because wasm-opt was not on PATH. Corrected run 48558985385 PASS (native verification and SDK flag/runtime smoke); full SDK archive digest lock and source notice review pending. Gate remains OPEN.
