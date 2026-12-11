@@ -2,7 +2,7 @@ import gzip, hashlib, importlib, json, struct, sys, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts/phase01'))
-import inputs, adapt, manifest
+import inputs, adapt, manifest, compare
 
 class Phase01Tests(unittest.TestCase):
     def test_hash_verification_and_tamper(self):
@@ -79,6 +79,32 @@ class Phase01Tests(unittest.TestCase):
             for bad in ([['/guile/../x',0,1]],[[names[0],1,1]],[[names[0],0,7]],[[names[0],0,1],[names[0],1,1]],[[names[0],0,1]]):
                 self.make_runtime(p,bad,b'abcdef')
                 with self.assertRaises(ValueError): manifest.runtime_inventory(p)
+    def test_compare_verifies_real_bytes(self):
+        with tempfile.TemporaryDirectory() as d:
+            first, second = Path(d)/'a', Path(d)/'b'
+            def create(root, suffix=b''):
+                dist=root/'candidate/dist'; dist.mkdir(parents=True, exist_ok=True)
+                evidence=root/'evidence'; evidence.mkdir(exist_ok=True)
+                (evidence/'host-image.txt').write_text('sha256:'+'1'*64+'\n')
+                rows=[]
+                for name in sorted(compare.REQUIRED):
+                    data=name.encode()+(suffix if name.endswith('.wasm') else b'')
+                    (dist/name).write_bytes(data)
+                    rows.append({'path':name,'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)})
+                (dist/'manifest.json').write_text(json.dumps({'files':rows}))
+            create(first); create(second)
+            self.assertTrue(compare.compare(first,second)['byteIdentical'])
+            create(second,b'changed')
+            result=compare.compare(first,second)
+            self.assertFalse(result['byteIdentical'])
+            self.assertEqual(set(result['differences']),{'lilypond.wasm'})
+            (second/'candidate/dist/lilypond.wasm').write_bytes(b'tampered')
+            with self.assertRaisesRegex(ValueError,'does not match manifest'):
+                compare.compare(first,second)
+            create(second)
+            (second/'evidence/host-image.txt').write_text('different')
+            with self.assertRaisesRegex(ValueError,'host image differs'):
+                compare.compare(first,second)
     def test_wasm_mime(self):
         import serve
         self.assertEqual(serve.Handler.extensions_map['.wasm'],'application/wasm')

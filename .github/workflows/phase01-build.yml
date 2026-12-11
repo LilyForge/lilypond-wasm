@@ -8,6 +8,7 @@ on:
       - 'build/phase01/**'
       - 'scripts/phase01/driver.sh'
       - 'scripts/phase01/build.sh'
+      - 'scripts/phase01/compare.py'
   workflow_dispatch:
     inputs:
       repeat_clean_build:
@@ -67,11 +68,26 @@ jobs:
         run: bash scripts/phase01/driver.sh smoke release-1
       - name: Actual browser smoke (runner Chrome)
         run: python3 scripts/phase01/browser_test.py work/phase01-runs/release-1/browser work/phase01-runs/release-1/evidence/browser
-      - name: Optional second clean build and smoke
-        if: inputs.repeat_clean_build
+      - name: Bind repeat to validated host image
+        if: github.event_name == 'push' || inputs.repeat_clean_build
         run: |
+          test "$(cat work/phase01-inputs/host-image.txt)" = 'sha256:a86bc769b3ecdadc49297f021d948de76f6a0f6f55270d7324d5976e348119b6'
+          df -h .
+      - name: Second clean source build and smoke
+        if: github.event_name == 'push' || inputs.repeat_clean_build
+        run: |
+          # Retain first dist, all evidence and browser assets, not compilation scratch.
+          rm -rf work/phase01-runs/release-1/{target,host,sdk,native,host-tools,home,reference}
+          df -h .
           bash scripts/phase01/driver.sh build release-2
           bash scripts/phase01/driver.sh smoke release-2
+      - name: Second browser smoke (runner Chrome)
+        if: github.event_name == 'push' || inputs.repeat_clean_build
+        run: python3 scripts/phase01/browser_test.py work/phase01-runs/release-2/browser work/phase01-runs/release-2/evidence/browser
+      - name: Compare actual clean build bytes
+        if: github.event_name == 'push' || inputs.repeat_clean_build
+        run: |
+          set -o pipefail
           python3 scripts/phase01/compare.py work/phase01-runs/release-1 work/phase01-runs/release-2 | tee work/phase01-runs/comparison.json
       - name: Preserve logs and manifests (no compiler binaries or fonts)
         if: always()
