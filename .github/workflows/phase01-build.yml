@@ -7,6 +7,7 @@ on:
       - 'scripts/phase01/inputs.py'
       - 'build/phase01/**'
       - 'scripts/phase01/driver.sh'
+      - 'scripts/phase01/build.sh'
   workflow_dispatch:
     inputs:
       repeat_clean_build:

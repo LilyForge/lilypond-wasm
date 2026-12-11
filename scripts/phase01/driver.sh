@@ -13,6 +13,16 @@ recipe_digest() {
 fetch_inputs() {
   python3 scripts/verify_phase00_lock.py
   python3 scripts/phase01/inputs.py fetch "$CACHE"
+  read -r version digest url < build/phase01/meson.lock
+  mkdir -p "$CACHE/host-tools"
+  local target="$CACHE/host-tools/meson.pyz"
+  if [[ ! -f $target ]]; then
+    curl --disable --fail --location --silent --show-error --proto "=https" --proto-redir "=https" --retry 3 --max-time 180 -o "$target.partial" "$url"
+    printf "%s  %s\n" "$digest" "$target.partial" | sha256sum -c -
+    mv "$target.partial" "$target"
+  fi
+  printf "%s  %s\n" "$digest" "$target" | sha256sum -c -
+  [[ $(python3 "$target" --version) == "$version" ]]
 }
 validate_host() {
   local expected=$1 actual

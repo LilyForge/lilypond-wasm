@@ -4,6 +4,15 @@ set -euo pipefail
 umask 022
 export LC_ALL=C.UTF-8 TZ=UTC SOURCE_DATE_EPOCH=1780000000
 export HOME=/work/home
+# Override the distro Meson only with the separately pinned upstream zipapp.
+read -r meson_version meson_digest meson_url < /project/build/phase01/meson.lock
+printf "%s  %s\n" "$meson_digest" /inputs/host-tools/meson.pyz | sha256sum -c -
+mkdir -p /work/host-tools/bin
+printf '#!/bin/sh\nexec python3 /inputs/host-tools/meson.pyz "$@"\n' > /work/host-tools/bin/meson
+chmod 755 /work/host-tools/bin/meson
+export PATH=/work/host-tools/bin:$PATH
+[[ $(meson --version) == "$meson_version" ]]
+meson --version
 mkdir -p "$HOME" /work/evidence /work/host /work/target/src /work/sdk /work/native
 cd /project
 python3 scripts/verify_phase00_lock.py
