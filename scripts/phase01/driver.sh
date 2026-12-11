@@ -32,6 +32,9 @@ validate_host() {
     --security-opt no-new-privileges "$IMAGE" bash -euo pipefail -c '
       test -s /etc/ssl/certs/ca-certificates.crt
       test -s /opt/phase01/host-packages.tsv
+      test -r /usr/include/FlexLexer.h
+      dpkg-query -S /usr/include/FlexLexer.h
+      printf "#include <FlexLexer.h>\\n" | g++ -x c++ -fsyntax-only -
       dpkg-query -W -f="\${Package}\\t\${Version}\\t\${Architecture}\\n" | LC_ALL=C sort | cmp - /opt/phase01/host-packages.tsv
       for tool in gcc g++ make git curl python3 meson ninja cmake autoconf automake libtoolize pkg-config bison flex patch perl makeinfo gettext gperf xz unzip file pdfinfo; do
         command -v "$tool" >/dev/null

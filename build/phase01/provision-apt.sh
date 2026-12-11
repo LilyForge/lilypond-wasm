@@ -34,7 +34,7 @@ apt_options=(
   -o Acquire::Check-Valid-Until=true
 )
 packages=(build-essential git ca-certificates curl python3 meson ninja-build cmake
-  autoconf automake libtool pkg-config bison flex patch perl texinfo gettext gperf
+  autoconf automake libtool pkg-config bison flex libfl-dev patch perl texinfo gettext gperf
   libgc-dev libgmp-dev libunistring-dev libffi-dev libreadline-dev libltdl-dev
   xz-utils unzip file poppler-utils)
 retry() {
@@ -74,6 +74,10 @@ for deb in "${debs[@]}"; do
 done | LC_ALL=C sort > /opt/phase01/host-debs.tsv
 apt-get "${apt_options[@]}" -y --no-download install --no-install-recommends "${packages[@]}"
 test -s /etc/ssl/certs/ca-certificates.crt
+# Upstream LilyPond checks this exact header path; flex alone is insufficient.
+test -r /usr/include/FlexLexer.h
+dpkg-query -S /usr/include/FlexLexer.h
+printf '#include <FlexLexer.h>\n' | g++ -x c++ -fsyntax-only -
 inventory > /opt/phase01/host-packages.tsv
 # Every final package must be inherited from the immutable base or have an
 # authenticated downloaded .deb with exactly the installed version/architecture.
