@@ -52,8 +52,13 @@ class Phase01Tests(unittest.TestCase):
         self.assertEqual(inputs.safe_url('https://user:pass@cdn.example.org/file?token=secret#frag'),'https://cdn.example.org/file')
     def test_adapt_exact(self):
         line='meson_devel_build glib "$SRC/glib-2.82.5"'
-        self.assertEqual(adapt.adapt(line),line+' --wrap-mode=nodownload')
-        for bad in ('',line+line):
+        flex='local tools="$HERE/stubs/bin" flex_include="" make_command="make"'
+        source=line+'\n'+flex
+        result=adapt.adapt(source)
+        self.assertIn(line+' --wrap-mode=nodownload',result)
+        self.assertIn('flex_include="${PHASE01_FLEX_INCLUDE:?missing isolated FlexLexer include}"',result)
+        self.assertNotIn(flex,result)
+        for bad in ('',line+line,source+'\n'+flex,line):
             with self.assertRaises(ValueError): adapt.adapt(bad)
     def make_runtime(self,path,entries,contents):
         m=json.dumps({'version':1,'lilypond':'2.26.0','entries':entries}).encode()

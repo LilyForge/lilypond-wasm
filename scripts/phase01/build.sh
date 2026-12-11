@@ -45,14 +45,6 @@ cp /inputs/reference/* /work/reference/dist/
 for archive in /inputs/sources/*.tar.gz /inputs/sources/*.tar.xz; do tar -xf "$archive" -C /work/target/src; done
 mkdir -p /work/target/src/glib-2.82.5/subprojects/packagecache
 cp /inputs/sources/pcre2-10.42.tar.bz2 /inputs/sources/pcre2_10.42-2_patch.zip /work/target/src/glib-2.82.5/subprojects/packagecache/
-tar -xf /inputs/sources/guile-3.0.11.tar.gz -C /work/host
-mkdir /work/host/guile-build
-cd /work/host/guile-build
-/work/host/guile-3.0.11/configure --prefix=/work/host/install
-make -j "${JOBS:-2}"
-make install
-export PATH=/work/host/install/bin:$PATH
-guile --version
 # The SDK is unpacked from the exact phase00 archives; no emsdk network installer.
 for archive in /inputs/sdk/*.tar.xz; do
   case $(basename "$archive") in *wasm-binaries*) dest=/work/sdk/wasm;; node-*) dest=/work/sdk/node;; *) exit 2;; esac
@@ -67,6 +59,40 @@ export PATH="$(dirname "$EMCC"):$(dirname "$CLANG"):$(dirname "$WASMOPT"):$(dirn
 export EM_CONFIG=/work/sdk/emscripten.conf EM_CACHE=/work/sdk/cache
 python3 /project/scripts/phase01/sdk_config.py "$EMCC" "$CLANG" "$WASMOPT" "$NODE"
 emcc --version; wasm-opt --version; node --version
+# Reproduce LilyPond's real C++ configure probe with the WASM compiler.
+# Only this architecture-independent generated lexer interface is copied.
+export PHASE01_FLEX_INCLUDE=/work/host-tools/flex-include
+mkdir -p "$PHASE01_FLEX_INCLUDE"
+install -m 644 /usr/include/FlexLexer.h "$PHASE01_FLEX_INCLUDE/FlexLexer.h"
+cmp /usr/include/FlexLexer.h "$PHASE01_FLEX_INCLUDE/FlexLexer.h"
+sha256sum "$PHASE01_FLEX_INCLUDE/FlexLexer.h" > /work/evidence/flex-header-sha256.txt
+cat > /work/host-tools/flex-probe.cc <<'EOF'
+#include <FlexLexer.h>
+class yy_flex_lexer : public yyFlexLexer {
+public:
+  yy_flex_lexer() { yypop_buffer_state(); }
+};
+int main() { return 0; }
+EOF
+em++ -I"$PHASE01_FLEX_INCLUDE" -fwasm-exceptions -sSUPPORT_LONGJMP=wasm \
+  -c /work/host-tools/flex-probe.cc -o /work/host-tools/flex-probe.o 2>&1 | tee /work/evidence/flex-wasm-probe.log
+# Preserve the actual Autoconf diagnostics even if the build stops.
+save_config_log() {
+  local status=$?
+  if [[ -f /work/target/build/lilypond/config.log ]]; then
+    cp /work/target/build/lilypond/config.log /work/evidence/lilypond-config.log || true
+  fi
+  return "$status"
+}
+trap save_config_log EXIT
+tar -xf /inputs/sources/guile-3.0.11.tar.gz -C /work/host
+mkdir /work/host/guile-build
+cd /work/host/guile-build
+/work/host/guile-3.0.11/configure --prefix=/work/host/install
+make -j "${JOBS:-2}"
+make install
+export PATH=/work/host/install/bin:$PATH
+guile --version
 # Verify actual executable identities before building.
 # Unpack the pinned native package; data manifest is verified again after extraction.
 tar -xf /inputs/native/*.tar.gz -C /work/native
