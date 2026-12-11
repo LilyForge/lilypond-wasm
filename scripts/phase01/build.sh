@@ -7,13 +7,27 @@ export HOME=/work/home
 # Override the distro Meson only with the separately pinned upstream zipapp.
 read -r meson_version meson_digest meson_url < /project/build/phase01/meson.lock
 printf "%s  %s\n" "$meson_digest" /inputs/host-tools/meson.pyz | sha256sum -c -
-mkdir -p /work/host-tools/bin
-printf '#!/bin/sh\nexec python3 /inputs/host-tools/meson.pyz "$@"\n' > /work/host-tools/bin/meson
-chmod 755 /work/host-tools/bin/meson
+# Meson records its own zipapp path in Ninja's internal install commands.
+# Copy into writable work storage, preserve bytes, and make it executable.
+mkdir -p /work/host-tools/bin "$HOME" /work/evidence /work/host /work/target/src /work/sdk /work/native
+install -m 755 /inputs/host-tools/meson.pyz /work/host-tools/bin/meson.pyz
+printf "%s  %s\n" "$meson_digest" /work/host-tools/bin/meson.pyz | sha256sum -c -
+ln -s meson.pyz /work/host-tools/bin/meson
 export PATH=/work/host-tools/bin:$PATH
+[[ $(/work/host-tools/bin/meson.pyz --version) == "$meson_version" ]]
 [[ $(meson --version) == "$meson_version" ]]
 meson --version
-mkdir -p "$HOME" /work/evidence /work/host /work/target/src /work/sdk /work/native
+# Fail early on the actual Ninja self-invocation path, before compiling Guile.
+(
+  set -euo pipefail
+  probe=/work/host-tools/meson-probe
+  mkdir -p "$probe/src"
+  printf "project('phase01-meson-probe')\ninstall_data('probe.txt', install_dir: 'share')\n" > "$probe/src/meson.build"
+  printf 'phase01 meson install probe\n' > "$probe/src/probe.txt"
+  meson setup "$probe/build" "$probe/src" --prefix "$probe/install" --wrap-mode=nodownload
+  ninja -C "$probe/build" install
+  cmp "$probe/src/probe.txt" "$probe/install/share/probe.txt"
+) 2>&1 | tee /work/evidence/meson-install-probe.log
 cd /project
 python3 scripts/verify_phase00_lock.py
 # Git's safe-directory is needed when the input checkout is mounted read-only across UID boundaries.
