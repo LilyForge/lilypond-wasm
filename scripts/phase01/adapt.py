@@ -14,5 +14,16 @@ def adapt(text):
     if text.count(old)!=1: raise ValueError('upstream FlexLexer discovery changed')
     return text.replace(old, 'local tools="$HERE/stubs/bin" flex_include="${PHASE01_FLEX_INCLUDE:?missing isolated FlexLexer include}" make_command="make"')
 
+def adapt_scrubber(text):
+    # The upstream scrubber must preserve byte length (including Wasm offsets).
+    # Our fixed container paths are shorter than its default replacement.
+    old = "const clean = Buffer.from('/build/lilypond-wasm'.padEnd(needle.length, '_'))"
+    new = ("const canonical = needle.length >= 19 ? '/build/lilypond-wasm' : '/build/wasm'\n"
+           "    const clean = Buffer.from(canonical.padEnd(needle.length, '_'))")
+    if text.count(old)!=1: raise ValueError('upstream path scrubber changed')
+    return text.replace(old,new)
+
 if __name__=='__main__':
     path=Path(sys.argv[1]);path.write_text(adapt(path.read_text()))
+    if len(sys.argv)==3:
+        scrub=Path(sys.argv[2]);scrub.write_text(adapt_scrubber(scrub.read_text()))

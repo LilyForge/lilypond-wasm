@@ -60,6 +60,13 @@ class Phase01Tests(unittest.TestCase):
         self.assertNotIn(flex,result)
         for bad in ('',line+line,source+'\n'+flex,line):
             with self.assertRaises(ValueError): adapt.adapt(bad)
+    def test_adapt_scrubber_exact(self):
+        old = "const clean = Buffer.from('/build/lilypond-wasm'.padEnd(needle.length, '_'))"
+        result = adapt.adapt_scrubber(old)
+        self.assertIn("'/build/wasm'", result)
+        self.assertIn("canonical.padEnd(needle.length, '_')", result)
+        for bad in ('', old+old):
+            with self.assertRaises(ValueError): adapt.adapt_scrubber(bad)
     def make_runtime(self,path,entries,contents):
         m=json.dumps({'version':1,'lilypond':'2.26.0','entries':entries}).encode()
         path.write_bytes(gzip.compress(struct.pack('<I',len(m))+m+contents))

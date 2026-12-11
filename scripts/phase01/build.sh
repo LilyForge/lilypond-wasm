@@ -59,6 +59,26 @@ export PATH="$(dirname "$EMCC"):$(dirname "$CLANG"):$(dirname "$WASMOPT"):$(dirn
 export EM_CONFIG=/work/sdk/emscripten.conf EM_CACHE=/work/sdk/cache
 python3 /project/scripts/phase01/sdk_config.py "$EMCC" "$CLANG" "$WASMOPT" "$NODE"
 emcc --version; wasm-opt --version; node --version
+# Apply both guarded recipe adaptations and test the actual upstream scrubber
+# before the expensive build. Fixed-size custom section remains valid Wasm.
+python3 /project/scripts/phase01/adapt.py /work/candidate/build/build.sh /work/candidate/build/scrub-build-paths.mjs
+node --input-type=module <<'JS' 2>&1 | tee /work/evidence/scrub-probe.log
+import assert from 'node:assert/strict'
+import { scrubBuildPaths } from '/work/candidate/build/scrub-build-paths.mjs'
+const prefixes = ['/work/target', '/work/candidate']
+const payload = Buffer.from(prefixes.join('\0'))
+const custom = Buffer.concat([Buffer.from([1, 120]), payload])
+const before = Buffer.concat([Buffer.from([0,97,115,109,1,0,0,0,0,custom.length]), custom])
+assert(WebAssembly.validate(before))
+const result = scrubBuildPaths(before, prefixes)
+assert.equal(result.replacements, 2)
+assert.equal(result.bytes.length, before.length)
+assert(WebAssembly.validate(result.bytes))
+for (const prefix of prefixes) assert(!result.bytes.includes(prefix))
+assert(result.bytes.includes('/build/wasm'))
+assert.throws(() => scrubBuildPaths(before, ['/x']), /too short/)
+console.log('Wasm path scrubber probe passed')
+JS
 # Reproduce LilyPond's real C++ configure probe with the WASM compiler.
 # Only this architecture-independent generated lexer interface is copied.
 export PHASE01_FLEX_INCLUDE=/work/host-tools/flex-include
@@ -101,13 +121,13 @@ DATADIR=$(find /work/native -type d -path '*/share/lilypond/2.26.0' -print -quit
 python3 /project/scripts/phase01/manifest.py native "$DATADIR"
 export LILYPOND_DATADIR_NATIVE="$DATADIR"
 export WASM_WORK_DIR=/work/target WASM_DIST_DIR=/work/candidate/dist
-# Deterministic minimal adaptations to upstream script. No patches to musical semantics.
-python3 /project/scripts/phase01/adapt.py /work/candidate/build/build.sh
 # Capture every upstream step. Any required artifact missing at final link/package is a hard failure.
 cd /work/candidate
 for step in zlib libpng expat freetype harfbuzz libunistring libffi gc guile glib fribidi pixman fontconfig cairo pango lilypond link; do
   bash build/build.sh "$step" 2>&1 | tee "/work/evidence/$step.log"
 done
+# Verify the linked module after path scrubbing, before executing it.
+node --input-type=module -e 'import { readFileSync } from "node:fs"; import assert from "node:assert/strict"; const wasm=readFileSync(process.argv[1]); assert(WebAssembly.validate(wasm), "invalid linked Wasm"); for (const prefix of ["/work/candidate","/work/target"]) assert(!wasm.includes(prefix), "unscrubbed path: "+prefix); console.log("Validated linked and scrubbed Wasm:", wasm.length, "bytes")' "$WASM_DIST_DIR/lilypond.wasm" 2>&1 | tee /work/evidence/wasm-validation.log
 node build/package-runtime.mjs "$DATADIR" 2>&1 | tee /work/evidence/data.log
 node build/package-licenses.mjs 2>&1 | tee /work/evidence/notices.log
 python3 /project/scripts/phase01/manifest.py candidate /work/candidate

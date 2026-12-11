@@ -8,7 +8,7 @@ Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 0
 |---|---|
 | New build/manifest/smoke scripts | IMPLEMENTED; 29 foundation + phase 01 tests PASS on CI |
 | Pinned source/SDK/native/reference input closure | PASS — all 24 inputs verified again in run 48652095974 |
-| Source build, host closure and offline build | PARTIAL PASS — run 48737737817 verified host Flex header but cross configure failed both lexer checks; isolated header and actual em++ probe pending CI |
+| Source build, host closure and offline build | PARTIAL PASS — run 48745636830 passed Flex cross-configure and reached successful final em++ link; upstream path scrubber rejected short container paths; fixed-length scrubber adaptation and Wasm validation pending CI |
 | Native / Sightread / candidate smoke and browser | NOT RUN in phase 01 |
 | Reproducibility, debug/profiling and linked SBOM | OPEN |
 | Handoff to phase 02 | BLOCKED |
