@@ -1,0 +1,72 @@
+name: Phase 02 worker
+on:
+  push:
+    branches: [main]
+    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', '.github/workflows/phase02-worker.yml']
+  pull_request:
+    branches: [main]
+    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', '.github/workflows/phase02-worker.yml']
+  workflow_dispatch:
+    inputs:
+      real_engine:
+        description: Build candidate from pinned sources and test worker in Chrome
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  protocol:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/verify_phase00_lock.py
+          node --test tests/phase02/*.test.mjs
+          npx --yes --package typescript@5.8.3 tsc --strict --noEmit --target ES2022 --module nodenext --lib ES2022,DOM packages/compiler/contract.ts packages/compiler/index.d.mts tests/phase02/consumer.mts
+          for f in packages/compiler/*.mjs scripts/phase02/*.mjs; do node --check "$f"; done
+          bash -n scripts/phase02/stage.sh
+  actual-worker:
+    needs: protocol
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.real_engine))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      JOBS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: bash scripts/phase01/driver.sh fetch
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        id: host-cache
+        with:
+          path: work/phase01-host-cache
+          key: phase01-host-main-amd64-v2-${{ hashFiles('build/phase01/Dockerfile', 'build/phase01/provision-apt.sh') }}
+      - name: Require existing host cache
+        run: test '${{ steps.host-cache.outputs.cache-hit }}' = true
+      - name: Validate pinned host image
+        env:
+          PHASE01_RESTORE_HOST_CACHE: 'true'
+        run: |
+          bash scripts/phase01/driver.sh provision
+          test "$(cat work/phase01-inputs/host-image.txt)" = 'sha256:a86bc769b3ecdadc49297f021d948de76f6a0f6f55270d7324d5976e348119b6'
+      - run: bash scripts/phase01/driver.sh build worker-1
+      - run: bash scripts/phase01/driver.sh smoke worker-1
+      - run: |
+          bash scripts/phase02/stage.sh work/phase01-runs/worker-1/candidate work/phase02-browser
+          python3 scripts/phase01/browser_test.py work/phase02-browser work/phase02-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase02-evidence
+          path: |
+            work/phase02-evidence/**
+            work/phase01-runs/worker-1/build.log
+            work/phase01-runs/worker-1/smoke.log
+            work/phase01-runs/worker-1/candidate/dist/manifest.json
+          if-no-files-found: warn
+          retention-days: 7

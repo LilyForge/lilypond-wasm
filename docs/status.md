@@ -1,17 +1,28 @@
-# Status — 01 candidate source-build pipeline
+# Status — 02 Worker API candidate
 
-Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; reproducibility and remaining gates pending. Desktop repository unchanged.
+Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; same-host repeatability passed on run 48767604094; independent host reconstruction and remaining gates pending. Desktop repository unchanged.
+
+## Phase 02
+
+| Criterion | State |
+|---|---|
+| Protocol 1, ESM API, types, lifecycle | IMPLEMENTED; 6 local unit tests and consumer type check PASS |
+| Actual engine in Worker, heartbeat, cancel/timeout/restart | NOT RUN — candidate browser gate open |
+| Security, offline, memory recovery, physical mobile | NOT RUN; later gates |
+| Handoff to phase 03 | BLOCKED pending actual browser validation |
+
+See `docs/reports/02-api-e-worker.md`. Integration authorized; real-worker CI triggered by the integration push. Gate remains open until results are recorded.
 
 ## Phase 01
 
 | Criterion | State |
 |---|---|
-| New build/manifest/smoke scripts | IMPLEMENTED; 30 foundation + phase 01 tests PASS on run 48755054581; additional comparison regression pending |
+| New build/manifest/smoke scripts | IMPLEMENTED; foundation and phase 01 regression step PASS on run 48767604094 |
 | Pinned source/SDK/native/reference input closure | PASS — all 24 phase 00 inputs and pinned Meson verified in run 48755054581 |
-| Source build, host closure and offline build | PASS (single clean build) — run 48755054581 built, linked, scrubbed and packaged engine offline; candidate host image recorded, independently reconstructible host lock still open |
+| Source build, host closure and offline build | PASS (two clean builds) — run 48767604094; independently reconstructible host lock still open |
 | Native / Sightread / candidate smoke and browser | PASS — run 48755054581 actual Node candidate/reference, native and Chrome smoke |
-| Reproducibility, debug/profiling and linked SBOM | OPEN — two-clean-build CI enabled, actual byte/digest comparison pending; debug/profiling and linked SBOM pending |
-| Handoff to phase 02 | BLOCKED |
+| Reproducibility, debug/profiling and linked SBOM | PASS same-host byte comparison on run 48767604094; independent host reconstruction, debug/profiling and linked SBOM OPEN |
+| Handoff to phase 02 | Candidate API work started; residual build limitations retained |
 
 See `docs/reports/01-build-riproducibile.md` for detailed evidence and limitations. Phase 00 results below are retained as historical evidence.
 

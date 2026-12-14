@@ -1,10 +1,24 @@
 # LilyForge / lilypond-wasm
 
-Browser-native GNU LilyPond engine for LilyForge: local compilation, mobile-first (iPadOS, then Android), offline after verified asset installation. Desktop LilyForge remains unchanged. Phase 01 supplies a candidate source-build pipeline, **not yet a verified runnable compiler** or a release.
+Browser-native GNU LilyPond engine for LilyForge: local compilation, mobile-first (iPadOS, then Android), offline after verified asset installation. Desktop LilyForge remains unchanged. Phase 01 candidate builds and smoke tests passed in CI; phase 02 supplies a browser Worker API candidate. No release.
+
+## Phase 02 — browser Worker API candidate
+
+The API uses a dedicated module Worker, fresh engine instances, versioned messages, and hard cancellation. See [phase 02 report](docs/reports/02-api-e-worker.md) for limitations.
+
+```js
+import { createCompiler } from './packages/compiler/index.mjs';
+const compiler = createCompiler({ distURL: new URL('./dist/', import.meta.url) });
+await compiler.preload();
+const result = await compiler.compile({entry:'score.ly', files:[{path:'score.ly',bytes:new TextEncoder().encode("{ c'4 }")}],formats:['svg'],timeoutMs:60000,pointAndClick:false});
+compiler.dispose();
+```
+
+Run `node --test tests/phase02/*.test.mjs`. After building phase 01, run `bash scripts/phase02/stage.sh work/phase01-runs/release-1/candidate work/phase02-browser`, then `python3 scripts/phase01/browser_test.py work/phase02-browser work/phase02-evidence`. To use the demo, serve the staged directory and open `/browser.html#demo`. Real-engine gate remains open; no mobile/security/offline certification.
 
 ## Phase 01 — candidate source-build pipeline
 
-The candidate pipeline is implemented but no source build is yet verified. Run from a clean Linux/amd64 checkout with Docker, Python 3.11+, curl and Git:
+Two clean candidate builds and their smoke tests passed on run 48767604094 (same host image). Run from a clean Linux/amd64 checkout with Docker, Python 3.11+, curl and Git:
 
 ```sh
 bash scripts/phase01/driver.sh bootstrap       # verified inputs + host image acquisition/lock verification
@@ -32,7 +46,7 @@ bash -n scripts/checkout_baseline.sh
 tsc --strict --noEmit --target ES2022 --lib ES2022,DOM packages/compiler/contract.ts
 ```
 
-`check_env.py` and `verify_inventory.py` return 2 for incomplete prerequisites/provenance, 1 for invalid inventory or bad archive bytes (`verify_inventory.py`), 0 only for the corresponding complete check. No command silently installs packages. The type declaration is a draft, not a published API.
+`check_env.py` and `verify_inventory.py` return 2 for incomplete prerequisites/provenance, 1 for invalid inventory or bad archive bytes (`verify_inventory.py`), 0 only for the corresponding complete check. No command silently installs packages. The phase 02 API is a candidate, not a published release.
 
 On a network-enabled host, fetch the immutable reference (not an engine build):
 
@@ -48,7 +62,7 @@ See [status](docs/status.md), [architecture](docs/architecture.md), [audit](docs
 
 - `build/`: immutable reference metadata and the phase-01 candidate host build recipe.
 - `patches/`: provenance policy; no imported patch bodies yet.
-- `packages/compiler/`: draft TS contract; phase 02 implements it.
+- `packages/compiler/`: phase 02 browser ESM Worker API and TypeScript contract.
 - `tests/fixtures/`: original musical fixtures for later real compiler tests.
 - `scripts/`, `tests/`: executable foundation checks.
 - `docs/adr/`, `docs/reports/`: decisions and evidence.
