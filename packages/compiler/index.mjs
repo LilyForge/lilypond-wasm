@@ -1,15 +1,16 @@
 import {CompilerError,protocolVersion,lilypondVersion,formats,limits,normalizeRequest,envelope,diagnostics} from './protocol.mjs';
+import {makeSync} from './snapshot.mjs';
 export {CompilerError,protocolVersion};
 export function createCompiler(config){
   const dist=new URL(config.distURL,globalThis.location?.href);
   if(!['http:','https:'].includes(dist.protocol)||dist.origin!==globalThis.location?.origin||!dist.pathname.endsWith('/')||dist.search||dist.hash||dist.username||dist.password)throw new CompilerError('input','Expected same-origin dist directory URL ending in /');
   const preloadTimeout=config.preloadTimeoutMs??120000;
   if(!Number.isInteger(preloadTimeout)||preloadTimeout<1||preloadTimeout>300000)throw new CompilerError('input','Invalid preload timeout');
-  let worker=null,generation=0,sequence=0,active=null,loading=null,ready=false,disposed=false;
+  let worker=null,generation=0,sequence=0,active=null,loading=null,ready=false,disposed=false,snapshot=null;
   const error=(kind,message)=>new CompilerError(kind,message);
-  function drop(){generation++;if(worker){worker.terminate();worker=null;}ready=false;}
+  function drop(){snapshot=null;generation++;if(worker){worker.terminate();worker=null;}ready=false;}
   function finishLoad(err){if(!loading)return;const p=loading;loading=null;clearTimeout(p.timer);p.cleanup();if(err)p.reject(err);else{ready=true;p.resolve();}}
-  function finishJob(status,kind,message,result){if(!active)return;const a=active;active=null;clearTimeout(a.timer);a.cleanup();const logs=result?.logs??(message?[message]:[]);a.resolve({jobId:a.request.jobId,revision:a.request.revision,lilypondVersion,status,errorKind:kind,exitCode:result?.exitCode,logs,diagnostics:diagnostics(logs),artifacts:result?.artifacts??[],elapsedMs:performance.now()-a.start});}
+  function finishJob(status,kind,message,result){if(!active)return;const a=active;active=null;clearTimeout(a.timer);a.cleanup();const logs=result?.logs??(message?[message]:[]);a.resolve({jobId:a.request.jobId,revision:a.request.revision,lilypondVersion,status,errorKind:kind,exitCode:result?.exitCode,logs,diagnostics:diagnostics(logs),artifacts:result?.artifacts??[],...(a.metrics&&result?.snapshotToken===a.sequence?{synchronization:a.metrics}:{}),elapsedMs:performance.now()-a.start});}
   function reset(kind,message){drop();finishLoad(error(kind,message));finishJob(kind==='cancelled'?'cancelled':kind==='timeout'?'timed-out':'runtime-error',kind,message);}
   function spawn(){
     const w=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'});worker=w;const g=++generation;
@@ -23,7 +24,12 @@ export function createCompiler(config){
       if(m.type==='fatal'){reset(m.kind??'worker-crash',String(m.message));return;}
       if(m.type==='result'&&active&&m.jobId===active.request.jobId&&m.sequence===active.sequence){
         if(!Array.isArray(m.logs)||!Array.isArray(m.artifacts)||!['succeeded','succeeded-with-warnings','failed','runtime-error'].includes(m.status)){reset('incompatibility','Malformed result');return;}
-        if(m.status==='runtime-error')drop();finishJob(m.status,m.errorKind,undefined,m);return;
+        if(m.status==='runtime-error')drop();
+        else if(active.request.projectId!==undefined){
+          if(m.snapshotToken!==active.sequence){reset('incompatibility','Snapshot acknowledgement mismatch');return;}
+          snapshot={projectId:active.request.projectId,token:active.sequence,files:active.request.files};
+        }else snapshot=null;
+        finishJob(m.status,m.errorKind,undefined,m);return;
       }
       // A stale job result cannot settle the current request.
     };
@@ -51,7 +57,11 @@ export function createCompiler(config){
       const abort=()=>{if(active===a)reset('cancelled','Job cancelled');};
       active=a;a.timer=setTimeout(()=>{if(active===a)reset('timeout','Compilation deadline exceeded');},r.timeoutMs);
       if(signal?.aborted){abort();return;}signal?.addEventListener('abort',abort,{once:true});
-      preload().then(()=>{if(active!==a||disposed)return;try{worker.postMessage(envelope(generation,'compile',{request:r,sequence:a.sequence}),r.files.map(f=>f.bytes.buffer));}catch(e){reset('worker-crash',String(e));}},e=>{if(active===a)reset(e.kind??'io',String(e));});
+      preload().then(()=>{if(active!==a||disposed)return;try{if(r.projectId!==undefined){
+      const {sync,metrics}=makeSync(snapshot,r,a.sequence);a.metrics=metrics;
+      const {files,...metadata}=r;
+      worker.postMessage(envelope(generation,'compile',{request:metadata,sequence:a.sequence,sync}),sync.changed.map(f=>f.bytes.buffer));
+    }else{snapshot=null;worker.postMessage(envelope(generation,'compile',{request:r,sequence:a.sequence}),r.files.map(f=>f.bytes.buffer));}}catch(e){reset('worker-crash',String(e));}},e=>{if(active===a)reset(e.kind??'io',String(e));});
     });
   }
   return Object.freeze({preload,compile,cancel(jobId){if(!active||jobId!==undefined&&jobId!==active.request.jobId)return false;reset('cancelled','Job cancelled');return true;},dispose(){if(disposed)return;disposed=true;reset('cancelled','Compiler disposed');},getCapabilities(){return {protocolVersion,lilypondVersion,formats,...limits};}});

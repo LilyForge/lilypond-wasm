@@ -2,6 +2,19 @@
 
 Browser-native GNU LilyPond engine for LilyForge: local compilation, mobile-first (iPadOS, then Android), offline after verified asset installation. Desktop LilyForge remains unchanged. Phase 01 candidate builds and smoke tests passed in CI; phase 02 supplies a browser Worker API candidate. No release.
 
+## Phase 03 — multifile project synchronization candidate
+
+Opt into differential synchronization by passing `projectId` and `revision` with the existing complete `files` snapshot. The caller retains authoritative content; the worker receives only changed bytes for a consecutive job of the same project, plus deletion metadata. The first job, project switch or worker reset replays the full snapshot. This is not incremental engraving. Results include `synchronization` payload counters on acknowledged jobs. Paths are case-sensitive POSIX NFC; binary files use Uint8Array. Custom font selection and full security validation remain open.
+
+```sh
+node --test tests/phase02/*.test.mjs tests/phase03/*.test.mjs
+bash scripts/phase02/stage.sh work/phase01-runs/release-1/candidate work/phase03-browser
+cp scripts/phase03/browser.mjs work/phase03-browser/browser.mjs
+python3 scripts/phase01/browser_test.py work/phase03-browser work/phase03-evidence
+```
+
+See [phase 03 report](docs/reports/03-vfs-progetti-multifile.md). Gate pending.
+
 ## Phase 02 — browser Worker API candidate
 
 The API uses a dedicated module Worker, fresh engine instances, versioned messages, and hard cancellation. See [phase 02 report](docs/reports/02-api-e-worker.md) for limitations.
@@ -14,7 +27,7 @@ const result = await compiler.compile({entry:'score.ly', files:[{path:'score.ly'
 compiler.dispose();
 ```
 
-Run `node --test tests/phase02/*.test.mjs`. After building phase 01, run `bash scripts/phase02/stage.sh work/phase01-runs/release-1/candidate work/phase02-browser`, then `python3 scripts/phase01/browser_test.py work/phase02-browser work/phase02-evidence`. To use the demo, serve the staged directory and open `/browser.html#demo`. Real-engine gate remains open; no mobile/security/offline certification.
+Run `node --test tests/phase02/*.test.mjs`. After building phase 01, run `bash scripts/phase02/stage.sh work/phase01-runs/release-1/candidate work/phase02-browser`, then `python3 scripts/phase01/browser_test.py work/phase02-browser work/phase02-evidence`. To use the demo, serve the staged directory and open `/browser.html#demo`. Real-engine gate passed on run 49374304140; no mobile/security/offline certification.
 
 ## Phase 01 — candidate source-build pipeline
 

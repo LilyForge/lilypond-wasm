@@ -5,6 +5,8 @@ export interface ProjectFile { readonly path: string; readonly bytes: Uint8Array
 export interface CompileRequest {
   readonly jobId?: string;
   readonly revision?: string;
+  /** Optional project identity: enables full/diff synchronization; revision required. */
+  readonly projectId?: string;
   readonly entry: string;
   readonly files: readonly ProjectFile[];
   readonly formats: readonly OutputFormat[];
@@ -34,6 +36,8 @@ export interface CompileResult {
   readonly logs: readonly string[];
   readonly diagnostics: readonly Diagnostic[];
   readonly artifacts: readonly Artifact[];
+  /** Payload bytes only, excluding structured-clone metadata; absent on legacy jobs. */
+  readonly synchronization?: {readonly mode:'full'|'diff'; readonly inputBytes:number; readonly transferredBytes:number; readonly changedFiles:number; readonly removedFiles:number};
   readonly elapsedMs: number;
 }
 export interface AssetEntry { readonly path: string; readonly sha256: string; readonly bytes: number }

@@ -1,6 +1,7 @@
 import {protocolVersion,lilypondVersion,envelope,normalizeRequest} from './protocol.mjs';
 import {loadEngine,runJob} from './engine.mjs';
-let generation,engine,state='idle';
+import {applySync} from './snapshot.mjs';
+let generation,engine,state='idle',snapshot=null;
 const send=(type,fields={},transfer=[])=>self.postMessage(envelope(generation,type,fields),transfer);
 self.onmessage=async({data:m})=>{
   if(m?.type==='init'&&state==='idle'){
@@ -8,6 +9,9 @@ self.onmessage=async({data:m})=>{
   }
   if(m?.version!==protocolVersion||m.generation!==generation||m.type!=='compile'||state!=='ready'){send('fatal',{kind:'incompatibility',message:'Unexpected protocol message'});return;}
   state='running';const jobId=m.request?.jobId,sequence=m.sequence;
-  try{const r=normalizeRequest(m.request,jobId,false);const result=await runJob(engine,r);state='ready';send('result',{jobId,sequence,...result},result.artifacts.map(a=>a.bytes.buffer));}
+  try{let r;
+    if(m.sync){const applied=applySync(snapshot,m.request,m.sync,sequence);r=applied.request;snapshot=applied.snapshot;}
+    else{snapshot=null;r=normalizeRequest(m.request,jobId,false);if(r.projectId!==undefined)throw Error('Missing snapshot');}
+    const result=await runJob(engine,r);state='ready';send('result',{jobId,sequence,...(m.sync?{snapshotToken:sequence}:{}),...result},result.artifacts.map(a=>a.bytes.buffer));}
   catch(e){state='failed';send('result',{jobId,sequence,status:'runtime-error',errorKind:e.kind??'worker-crash',logs:[String(e).slice(0,4096)],artifacts:[]});}
 };

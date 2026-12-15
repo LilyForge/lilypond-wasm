@@ -1,17 +1,28 @@
-# Status — 02 Worker API candidate
+# Status — 03 VFS and snapshot candidate
 
 Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; same-host repeatability passed on run 48767604094; independent host reconstruction and remaining gates pending. Desktop repository unchanged.
+
+## Phase 03
+
+| Criterion | State |
+|---|---|
+| Snapshot, diff, delete, rename, limits, controller recovery | IMPLEMENTED; CI validation pending |
+| Real multifile, runtime integrity, isolation and synchronization byte counts | NOT RUN — candidate browser gate open |
+| Native equivalence for new fixtures, custom font selection, multipage, network isolation | NOT RUN / open |
+| Handoff to phase 04 | BLOCKED pending phase 03 evidence |
+
+See `docs/reports/03-vfs-progetti-multifile.md`.
 
 ## Phase 02
 
 | Criterion | State |
 |---|---|
 | Protocol 1, ESM API, types, lifecycle | IMPLEMENTED; 6 local unit tests and consumer type check PASS |
-| Actual engine in Worker, heartbeat, cancel/timeout/restart | NOT RUN — candidate browser gate open |
+| Actual engine in Worker, heartbeat, cancel/timeout/restart | PASS — run 49374304140 (protocol and actual-worker jobs) |
 | Security, offline, memory recovery, physical mobile | NOT RUN; later gates |
-| Handoff to phase 03 | BLOCKED pending actual browser validation |
+| Handoff to phase 03 | PASS — actual browser validation on run 49374304140 |
 
-See `docs/reports/02-api-e-worker.md`. Integration authorized; real-worker CI triggered by the integration push. Gate remains open until results are recorded.
+See `docs/reports/02-api-e-worker.md`. Integration authorized; real-worker CI succeeded on run 49374304140. Later security/offline/device gates remain open.
 
 ## Phase 01
 

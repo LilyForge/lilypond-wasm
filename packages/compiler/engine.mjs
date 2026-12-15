@@ -1,4 +1,5 @@
 import {CompilerError,limits,relativePath} from './protocol.mjs';
+import {protectRuntime} from './vfs.mjs';
 const err=(kind,message)=>new CompilerError(kind,message);
 const MAX_ASSET=128*1024*1024, MAX_UNPACKED=256*1024*1024;
 async function readBounded(response,max,progress=()=>{}){
@@ -48,6 +49,7 @@ export async function runJob(engine,r){
       const write=(path,bytes)=>{m.FS.mkdirTree(path.slice(0,path.lastIndexOf('/'))||'/');m.FS.writeFile(path,bytes);};
       for(const [path,bytes] of engine.assets)write(path,bytes);for(const f of r.files)write('/input/'+f.path,f.bytes);
       for(const path of ['/output','/tmp/fontconfig','/lilypond/lib','/home/wasm'])m.FS.mkdirTree(path);
+      protectRuntime(m.FS);
       Object.assign(m.ENV,{LILYPOND_DATADIR:'/lilypond',LILYPOND_LIBDIR:'/lilypond/lib',GUILE_LOAD_PATH:'/guile/share/3.0',GUILE_LOAD_COMPILED_PATH:'/guile/ccache',GUILE_AUTO_COMPILE:'0',FONTCONFIG_FILE:'/fonts.conf',HOME:'/home/wasm',TMPDIR:'/tmp',LANG:'C.UTF-8'});m.FS.chdir('/input');
     }]}),failed]);
     const args=[r.pointAndClick?'-dpoint-and-click':'-dno-point-and-click','-o','/output/score'];for(const p of r.includePaths)args.push('-I','/input/'+p);
@@ -56,7 +58,7 @@ export async function runJob(engine,r){
     if(overflow)throw err('resource','Compiler log limit exceeded (result discarded)');
     if(code!==0){exitCode=code;return {status:'failed',errorKind:'compile',exitCode,logs,artifacts:[]};}
     // No directory walking outside the dedicated output root; symlinks rejected.
-    for(const name of mod.FS.readdir('/output')){
+    for(const name of mod.FS.readdir('/output').sort()){
       if(name==='.'||name==='..')continue;relativePath(name);const path='/output/'+name,stat=mod.FS.lstat(path);if(!mod.FS.isFile(stat.mode))throw err('io','Unexpected non-regular output');
       const kind=formatOf(name);if(!kind||!r.formats.includes(kind)||seen.has(name))continue;
       if(outBytes+stat.size>limits.maxOutputBytes||artifacts.length>=limits.maxOutputs)throw err('resource','Output limit exceeded');

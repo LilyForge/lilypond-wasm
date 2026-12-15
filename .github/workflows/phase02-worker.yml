@@ -1,11 +1,11 @@
-name: Phase 02 worker
+name: Phase 02/03 worker and VFS
 on:
   push:
     branches: [main]
-    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', '.github/workflows/phase02-worker.yml']
+    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', '.github/workflows/phase02-worker.yml']
   pull_request:
     branches: [main]
-    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', '.github/workflows/phase02-worker.yml']
+    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', '.github/workflows/phase02-worker.yml']
   workflow_dispatch:
     inputs:
       real_engine:
@@ -25,9 +25,9 @@ jobs:
       - run: |
           python3 -m unittest discover -s tests -v
           python3 scripts/verify_phase00_lock.py
-          node --test tests/phase02/*.test.mjs
+          node --test tests/phase02/*.test.mjs tests/phase03/*.test.mjs
           npx --yes --package typescript@5.8.3 tsc --strict --noEmit --target ES2022 --module nodenext --lib ES2022,DOM packages/compiler/contract.ts packages/compiler/index.d.mts tests/phase02/consumer.mts
-          for f in packages/compiler/*.mjs scripts/phase02/*.mjs; do node --check "$f"; done
+          for f in packages/compiler/*.mjs scripts/phase02/*.mjs scripts/phase03/*.mjs; do node --check "$f"; done
           bash -n scripts/phase02/stage.sh
   actual-worker:
     needs: protocol
@@ -59,12 +59,18 @@ jobs:
       - run: |
           bash scripts/phase02/stage.sh work/phase01-runs/worker-1/candidate work/phase02-browser
           python3 scripts/phase01/browser_test.py work/phase02-browser work/phase02-evidence
+      - name: Real engine project snapshots and isolation
+        run: |
+          bash scripts/phase02/stage.sh work/phase01-runs/worker-1/candidate work/phase03-browser
+          cp scripts/phase03/browser.mjs work/phase03-browser/browser.mjs
+          python3 scripts/phase01/browser_test.py work/phase03-browser work/phase03-evidence
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: phase02-evidence
           path: |
             work/phase02-evidence/**
+            work/phase03-evidence/**
             work/phase01-runs/worker-1/build.log
             work/phase01-runs/worker-1/smoke.log
             work/phase01-runs/worker-1/candidate/dist/manifest.json

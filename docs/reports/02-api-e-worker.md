@@ -30,3 +30,7 @@ Direct integration applies the exact patch hunks to the stated remote base, pres
 ## Direct integration
 
 The maintainer requested direct repository work. Re-ran six lifecycle tests and strict TypeScript 5.8.3 consumer check locally: PASS. Applied source hunks to the unchanged remote base, preserved the full README and status history, and enabled the bounded real-engine CI job on relevant main pushes after the protocol checks. TypeScript 5.8.3 is pinned for the CI consumer check. No desktop edits, no release, no compiler artifact publication. CI result remains pending at integration.
+
+## Subsequent CI evidence
+
+Run [49374304140](https://github.com/LilyForge/lilypond-wasm/actions/runs/49374304140) on `ebd7a4ec0a702b8b4fb8ae05cc394e9cfd97de5a`: protocol and actual-worker jobs, pinned host verification, candidate build, smoke, and real Chrome integration all completed successfully. Phase 02 handoff PASS. Host reconstruction, network isolation, physical mobile and later gates remain open.
