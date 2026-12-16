@@ -28,7 +28,7 @@ jobs:
           node --test tests/phase02/*.test.mjs tests/phase03/*.test.mjs
           npx --yes --package typescript@5.8.3 tsc --strict --noEmit --target ES2022 --module nodenext --lib ES2022,DOM packages/compiler/contract.ts packages/compiler/index.d.mts tests/phase02/consumer.mts
           for f in packages/compiler/*.mjs scripts/phase02/*.mjs scripts/phase03/*.mjs; do node --check "$f"; done
-          bash -n scripts/phase02/stage.sh
+          bash -n scripts/phase02/stage.sh scripts/phase03/native.sh
   actual-worker:
     needs: protocol
     if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.real_engine))
@@ -59,10 +59,20 @@ jobs:
       - run: |
           bash scripts/phase02/stage.sh work/phase01-runs/worker-1/candidate work/phase02-browser
           python3 scripts/phase01/browser_test.py work/phase02-browser work/phase02-evidence
+      - name: Native reference for dynamic and root-relative includes
+        run: |
+          image=$(cat work/phase01-inputs/host-image.txt)
+          docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+            --cap-drop ALL --security-opt no-new-privileges -e HOME=/work/home \
+            -v "$PWD:/project:ro" -v "$PWD/work/phase01-runs/worker-1:/work:rw" \
+            "$image" bash /project/scripts/phase03/native.sh
       - name: Real engine project snapshots and isolation
         run: |
           bash scripts/phase02/stage.sh work/phase01-runs/worker-1/candidate work/phase03-browser
           cp scripts/phase03/browser.mjs work/phase03-browser/browser.mjs
+          mkdir -p work/phase03-browser/fixtures
+          cp -a tests/phase03/fixtures/dynamic work/phase03-browser/fixtures/
+          cp work/phase01-runs/worker-1/evidence/phase03-native/score.midi work/phase03-browser/fixtures/dynamic/native.midi
           python3 scripts/phase01/browser_test.py work/phase03-browser work/phase03-evidence
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -71,6 +81,7 @@ jobs:
           path: |
             work/phase02-evidence/**
             work/phase03-evidence/**
+            work/phase01-runs/worker-1/evidence/phase03-native/**
             work/phase01-runs/worker-1/build.log
             work/phase01-runs/worker-1/smoke.log
             work/phase01-runs/worker-1/candidate/dist/manifest.json

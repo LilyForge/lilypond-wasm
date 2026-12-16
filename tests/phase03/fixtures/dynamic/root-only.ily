@@ -1,0 +1,1 @@
+rootMusic = { c'4 }

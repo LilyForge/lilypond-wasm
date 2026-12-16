@@ -6,8 +6,8 @@ Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 0
 
 | Criterion | State |
 |---|---|
-| Snapshot, diff, delete, rename, limits, controller recovery | IMPLEMENTED; CI validation pending |
-| Real multifile, runtime integrity, isolation and synchronization byte counts | NOT RUN — candidate browser gate open |
+| Snapshot, diff, delete, rename, limits, controller recovery | PASS protocol tests — run 49487450145; real cancellation/replay pending |
+| Real multifile, runtime integrity, isolation and synchronization byte counts | PARTIAL PASS — run 49487450145: multifile, delete, switch, runtime write protection and 262271→15 payload bytes; dynamic include FAIL, correction pending CI |
 | Native equivalence for new fixtures, custom font selection, multipage, network isolation | NOT RUN / open |
 | Handoff to phase 04 | BLOCKED pending phase 03 evidence |
 

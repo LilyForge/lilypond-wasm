@@ -52,7 +52,10 @@ export async function runJob(engine,r){
       protectRuntime(m.FS);
       Object.assign(m.ENV,{LILYPOND_DATADIR:'/lilypond',LILYPOND_LIBDIR:'/lilypond/lib',GUILE_LOAD_PATH:'/guile/share/3.0',GUILE_LOAD_COMPILED_PATH:'/guile/ccache',GUILE_AUTO_COMPILE:'0',FONTCONFIG_FILE:'/fonts.conf',HOME:'/home/wasm',TMPDIR:'/tmp',LANG:'C.UTF-8'});m.FS.chdir('/input');
     }]}),failed]);
-    const args=[r.pointAndClick?'-dpoint-and-click':'-dno-point-and-click','-o','/output/score'];for(const p of r.includePaths)args.push('-I','/input/'+p);
+    // LilyPond 2.26 File_path::find loses the leading slash for a one-component
+    // absolute directory (/input). Keep an explicit absolute root with a final
+    // dot component. This is the original working directory, before user -I paths.
+    const args=[r.pointAndClick?'-dpoint-and-click':'-dno-point-and-click','-o','/output/score','-I','/input/.'];for(const p of r.includePaths)args.push('-I','/input/'+p);
     args.push(...(format==='pdf'?['-dbackend=cairo','--pdf']:['-dbackend=svg','--svg',...(format==='midi'?['-dno-print-pages']:[])]),'/input/'+r.entry);
     try{const c=mod.callMain(args);if(typeof c==='number')code=c;}catch(e){if(e?.name!=='ExitStatus')throw e;code=e.status;}
     if(overflow)throw err('resource','Compiler log limit exceeded (result discarded)');

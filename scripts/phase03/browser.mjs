@@ -11,6 +11,16 @@ const success=r=>ok(r.status.startsWith('succeeded'),r.logs.join('\n'));
 const midi=r=>r.artifacts.find(a=>a.format==='midi').bytes;
 const equal=(a,b)=>a.length===b.length&&a.every((n,i)=>n===b[i]);
 try{
+  // The same fixture is compiled with the pinned native executable in CI.
+  const fixtureNames=['scores/main.ly','root-only.ily','dynamic.ily'];
+  const dynamicFiles=await Promise.all(fixtureNames.map(async path=>{
+    const response=await fetch(new URL('./fixtures/dynamic/'+path,import.meta.url));
+    ok(response.ok,'Missing fixture: '+path);
+    return f(path,new Uint8Array(await response.arrayBuffer()));
+  }));
+  const nativeResponse=await fetch(new URL('./fixtures/dynamic/native.midi',import.meta.url));
+  ok(nativeResponse.ok,'Missing native reference MIDI');
+  const nativeMidi=new Uint8Array(await nativeResponse.arrayBuffer());
   await c.preload();
   const a=await c.compile(req('1',files()));success(a);ok(a.synchronization.mode==='full','first full');
   const b=await c.compile(req('2',files('d')));success(b);ok(b.synchronization.mode==='diff'&&b.synchronization.changedFiles===1&&b.synchronization.transferredBytes<100,'delta');ok(!equal(midi(a),midi(b)),'changed note not seen');
@@ -25,9 +35,9 @@ try{
     "{ c'4 }";
   const isolated=await c.compile(req('6',[f('main.ly',source)],{projectId:'gamma',formats:['svg']}));success(isolated);ok(isolated.artifacts.every(x=>x.format==='svg'),'stale artifact');
   results.push({test:'isolated-fs-readonly-runtime',status:isolated.status});
-  const dynamic=v+'#(ly:parser-include-string (format #f "~ainclude ~s" (integer->char 92) "dynamic.ily"))\n{ \\music }';
-  const dyn=await c.compile(req('7',[f('main.ly',dynamic),f('dynamic.ily',"music = { f'4 }")],{projectId:'gamma',includePaths:[],formats:['svg']}));success(dyn);
-  results.push({test:'dynamic-include',status:dyn.status});
+  const dyn=await c.compile(req('7',dynamicFiles,{entry:'scores/main.ly',projectId:'gamma',includePaths:[],formats:['svg','midi']}));success(dyn);
+  ok(equal(midi(dyn),nativeMidi),'Dynamic and root-relative include MIDI differs from native reference');
+  results.push({test:'dynamic-include-and-root-fallback',status:dyn.status,nativeMidiEqual:true,outputs:dyn.artifacts.map(x=>x.path)});
   const pending=c.compile(req('8',[f('main.ly',v+'#(let loop () (loop))\n{ c\'4 }')],{projectId:'gamma',formats:['svg']}));
   await new Promise(resolve=>setTimeout(resolve,1000));ok(c.cancel(),'cancel failed');ok((await pending).status==='cancelled','wrong cancel');
   const reset=await c.compile(req('9',files('f')));success(reset);ok(reset.synchronization.mode==='full','reset did not replay full');
