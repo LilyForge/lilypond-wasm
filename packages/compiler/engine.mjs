@@ -41,15 +41,26 @@ export async function loadEngine(distURL,progress,observe=()=>{}){
 }
 const mime={svg:'image/svg+xml',pdf:'application/pdf',midi:'audio/midi'};
 const formatOf=name=>/\.svg$/i.test(name)?'svg':/\.pdf$/i.test(name)?'pdf':/\.midi?$/i.test(name)?'midi':null;
-export async function runJob(engine,r,observe=()=>{}){
+// Resolve by Wasm descriptors, not Emscripten's optional/minified JS heap exports.
+export function linearMemoryOf(module,instance,imports){
+  const memories=new Set();
+  for(const d of WebAssembly.Module.exports(module))if(d.kind==='memory')memories.add(instance.exports[d.name]);
+  for(const d of WebAssembly.Module.imports(module))if(d.kind==='memory')memories.add(imports[d.module]?.[d.name]);
+  if(memories.size!==1)return null;
+  const [memory]=memories;return memory instanceof WebAssembly.Memory?memory:null;
+}
+export async function runJob(engine,r,observe){
   const logs=[],artifacts=[],seen=new Set();let logBytes=0,outBytes=0,overflow=false,exitCode=0;const encoder=new TextEncoder();
   const log=text=>{text=String(text);if(overflow)return;logBytes+=encoder.encode(text).byteLength+1;if(logBytes>limits.maxLogBytes||logs.length>=16384){overflow=true;return;}logs.push(text);};
   // Separate passes preserve LilyPond native SVG rather than requesting Cairo SVG.
   const passes=r.formats.filter(f=>f!=='midi');if(!passes.length)passes.push('midi');
   for(const format of passes){
-    let code=0,rejectInstantiation,outputRoot;const failed=new Promise((_,reject)=>{rejectInstantiation=reject;});
+    let code=0,rejectInstantiation,outputRoot,linearMemory;const failed=new Promise((_,reject)=>{rejectInstantiation=reject;});
     const startInstantiate=performance.now();let fsMs=0;
-    const mod=await Promise.race([engine.factory({instantiateWasm(imports,receive){WebAssembly.instantiate(engine.wasmModule,imports).then(receive).catch(rejectInstantiation);return {};},print:log,printErr:log,onExit:c=>{code=c;},preRun:[m=>{
+    const mod=await Promise.race([engine.factory({instantiateWasm(imports,receive){WebAssembly.instantiate(engine.wasmModule,imports).then(instance=>{
+      if(observe)linearMemory=linearMemoryOf(engine.wasmModule,instance,imports);
+      receive(instance);
+    }).catch(rejectInstantiation);return {};},print:log,printErr:log,onExit:c=>{code=c;},preRun:[m=>{
       const startFS=performance.now();const write=(path,bytes)=>{m.FS.mkdirTree(path.slice(0,path.lastIndexOf('/'))||'/');m.FS.writeFile(path,bytes);};
       for(const [path,bytes] of engine.assets)write(path,bytes);for(const f of r.files)write('/input/'+f.path,f.bytes);
       for(const path of ['/output','/tmp/fontconfig','/lilypond/lib','/home/wasm'])m.FS.mkdirTree(path);
@@ -62,9 +73,9 @@ export async function runJob(engine,r,observe=()=>{}){
     // dot component. This is the original working directory, before user -I paths.
     const args=[r.pointAndClick?'-dpoint-and-click':'-dno-point-and-click','-o','/output/score','-I','/input/.'];for(const p of r.includePaths)args.push('-I','/input/'+p);
     args.push(...(format==='pdf'?['-dbackend=cairo','--pdf']:['-dbackend=svg','--svg',...(format==='midi'?['-dno-print-pages']:[])]),'/input/'+r.entry);
-    const startMain=performance.now();const initialLinearBytes=mod.HEAPU8?.buffer.byteLength??null;
+    const startMain=performance.now();const initialLinearBytes=linearMemory?.buffer.byteLength??null;
     try{const c=mod.callMain(args);if(typeof c==='number')code=c;}catch(e){if(e?.name!=='ExitStatus')throw e;code=e.status;}
-    const afterMain=performance.now();const finalLinearBytes=mod.HEAPU8?.buffer.byteLength??null;
+    const afterMain=performance.now();const finalLinearBytes=linearMemory?.buffer.byteLength??null;
     if(overflow)throw err('resource','Compiler log limit exceeded (result discarded)');
     if(code!==0){exitCode=code;return {status:'failed',errorKind:'compile',exitCode,logs,artifacts:[]};}
     // Reject replacement of the mount itself as well as symlink/non-regular leaves.
@@ -76,7 +87,7 @@ export async function runJob(engine,r,observe=()=>{}){
       if(outBytes+stat.size>limits.maxOutputBytes||artifacts.length>=limits.maxOutputs)throw err('resource','Output limit exceeded');
       const bytes=new Uint8Array(mod.FS.readFile(path));outBytes+=bytes.byteLength;if(outBytes>limits.maxOutputBytes)throw err('resource','Output limit exceeded');seen.add(name);artifacts.push({path:name,format:kind,mime:mime[kind],bytes});
     }
-    observe('pass',{format,instantiateAndSetupMs:startMain-startInstantiate,fsSetupMs:fsMs,mainMs:afterMain-startMain,extractMs:performance.now()-afterMain,initialLinearBytes,finalLinearBytes});
+    observe?.('pass',{format,instantiateAndSetupMs:startMain-startInstantiate,fsSetupMs:fsMs,mainMs:afterMain-startMain,extractMs:performance.now()-afterMain,initialLinearBytes,finalLinearBytes});
   }
   if(r.formats.some(f=>!artifacts.some(a=>a.format===f)))return {status:'failed',errorKind:'compile',exitCode,logs:[...logs,'error: requested output missing (MIDI requires a \\midi block)'],artifacts:[]};
   return {status:logs.some(x=>/\bwarning:/i.test(x))?'succeeded-with-warnings':'succeeded',exitCode,logs,artifacts};

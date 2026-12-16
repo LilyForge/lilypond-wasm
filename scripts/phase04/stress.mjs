@@ -18,16 +18,10 @@ async function check(r){
   return digest(midi.bytes);
 }
 try{
-  // Production public API, one persistent worker, 1000 distinct sequential jobs.
+  // Establish independent output fingerprints via the production public API.
   c=createCompiler({distURL:new URL('./dist/',import.meta.url)});await c.preload();
   const expected=[await check(await c.compile(request(0))),await check(await c.compile(request(1)))];
   if(expected[0]===expected[1])throw Error('Alternating musical fixtures identical');
-  for(let i=0;i<1000;i++){
-    const t=now(),r=await c.compile(request(i)), hash=await check(r);
-    if(hash!==expected[i%2])throw Error('State contamination at job '+i);
-    trials.push({job:i,elapsedMs:r.elapsedMs,hostCheckMs:now()-t,midiSha256:hash});
-    if(i%10===0){target.textContent=JSON.stringify({status:'RUNNING',completed:i+1,trials});}
-  }
   c.dispose();c=null;
   // Separate instrumented internal path, same engine; sample linear memory per fresh instance.
   worker=new Worker(new URL('./profile-worker.mjs',import.meta.url),{type:'module'});
@@ -35,8 +29,24 @@ try{
   for(let i=0;i<30;i++){
     const r=await rpc({type:'compile',request:request(i)});const hash=await check(r);
     if(hash!==expected[i%2])throw Error('Profile output differs');
-    if(r.samples.some(s=>s.phase==='pass'&&(!Number.isSafeInteger(s.initialLinearBytes)||!Number.isSafeInteger(s.finalLinearBytes)||s.finalLinearBytes<s.initialLinearBytes)))throw Error('Linear memory unavailable or unexpected shrinking');
     profile.push({scenario:'warm',trial:i,elapsedMs:r.elapsedMs,samples:r.samples});
+    const passes=r.samples.filter(s=>s.phase==='pass');
+    const pageSize=65536;
+    const valid=n=>Number.isSafeInteger(n)&&n>0&&n%pageSize===0;
+    if(passes.length!==1||passes.some(s=>!valid(s.initialLinearBytes)||!valid(s.finalLinearBytes)||s.finalLinearBytes<s.initialLinearBytes))
+      throw Error('Linear memory unavailable or unexpected shrinking: '+JSON.stringify(passes));
   }
-  target.textContent=JSON.stringify({status:'PASS',browser:navigator.userAgent,trials,summary:summary(trials.map(t=>t.elapsedMs)),profile,memoryScope:'HEAPU8 backing linear memory at callMain boundaries; final size is peak for nonshrinking unshared linear memory during successful callMain, not RSS or total JS heap. No retained memory or GC attribution.'});target.dataset.status='PASS';
+  worker.terminate();worker=null;
+  // Use a new public worker after profiling, with two checked warmups and no
+  // concurrent profiling worker, before retaining all 1,000 sequential jobs.
+  c=createCompiler({distURL:new URL('./dist/',import.meta.url)});await c.preload();
+  for(let i=0;i<2;i++)if(await check(await c.compile(request(i)))!==expected[i])throw Error('Stress warmup output differs');
+  for(let i=0;i<1000;i++){
+    const t=now(),r=await c.compile(request(i)), hash=await check(r);
+    if(hash!==expected[i%2])throw Error('State contamination at job '+i);
+    trials.push({job:i,elapsedMs:r.elapsedMs,hostCheckMs:now()-t,midiSha256:hash});
+    if(i%10===0){target.textContent=JSON.stringify({status:'RUNNING',completed:i+1,trials});}
+  }
+  c.dispose();c=null;
+  target.textContent=JSON.stringify({status:'PASS',browser:navigator.userAgent,trials,summary:summary(trials.map(t=>t.elapsedMs)),profile,memoryScope:'Actual WebAssembly.Memory.buffer.byteLength at callMain boundaries; final size is peak for nonshrinking unshared linear memory during successful callMain, not RSS or total JS heap. No retained memory or GC attribution.'});target.dataset.status='PASS';
 }catch(e){target.textContent=JSON.stringify({status:'FAIL',error:String(e?.stack||e),trials,profile});target.dataset.status='FAIL';}finally{c?.dispose();worker?.terminate();}
