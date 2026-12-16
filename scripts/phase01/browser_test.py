@@ -11,14 +11,14 @@ def call(base,path,method='GET',body=None):
     with urllib.request.urlopen(req,timeout=240) as r: return json.load(r)['value']
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('root',type=Path);p.add_argument('evidence',type=Path);p.add_argument('--offline-after-preload',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('root',type=Path);p.add_argument('evidence',type=Path);p.add_argument('--offline-after-preload',action='store_true');p.add_argument('--timeout',type=int,default=300);p.add_argument('--query',default='');p.add_argument('--cache',action='store_true');a=p.parse_args()
     driver=shutil.which('chromedriver'); browser=shutil.which('google-chrome') or shutil.which('chromium')
     if not driver or not browser: raise SystemExit('BLOCKED: install matched Chromium/Chrome and ChromeDriver')
     a.evidence.mkdir(parents=True,exist_ok=True)
     dp,sp=port(),port();base=f'http://127.0.0.1:{dp}'; sid=None
     with (a.evidence/'chromedriver.log').open('w') as log:
         proc=subprocess.Popen([driver,f'--port={dp}'],stdout=log,stderr=subprocess.STDOUT)
-        server=subprocess.Popen([sys.executable,str(Path(__file__).with_name('serve.py')),str(a.root),'--port',str(sp)])
+        server=subprocess.Popen([sys.executable,str(Path(__file__).with_name('serve.py')),str(a.root),'--port',str(sp),*(['--cache'] if a.cache else [])])
         try:
             for i in range(50):
                 try: call(base,'/status');break
@@ -34,8 +34,8 @@ def main():
             version=call(base,'/session','POST',{'capabilities':{'alwaysMatch':{'browserName':'chrome','goog:chromeOptions':{'binary':browser,'args':['--headless=new','--disable-dev-shm-usage']}}}})
             sid=version['sessionId']; path='/session/'+sid
             call(base,path+'/timeouts','POST',{'pageLoad':240000,'script':240000})
-            call(base,path+'/url','POST',{'url':f'http://127.0.0.1:{sp}/browser.html'})
-            deadline=time.monotonic()+300; offline=False
+            call(base,path+'/url','POST',{'url':f'http://127.0.0.1:{sp}/browser.html'+('?' + a.query if a.query else '')})
+            deadline=time.monotonic()+a.timeout; offline=False
             while time.monotonic()<deadline:
                 result=call(base,path+'/execute/sync','POST',{'script':'const e=document.getElementById("result");return {status:e?.dataset.status,text:e?.textContent,network:e?.dataset.network};','args':[]})
                 if a.offline_after_preload and not offline and result.get('network')=='ready':
@@ -48,6 +48,7 @@ def main():
                     if a.offline_after_preload and not offline: raise RuntimeError('Offline handshake not exercised')
                     print('Actual browser smoke PASS');return
                 time.sleep(1)
+            (a.evidence/'timeout.json').write_text(json.dumps(result,indent=2))
             raise RuntimeError('Browser smoke timed out')
         finally:
             if sid:

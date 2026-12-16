@@ -3,7 +3,7 @@
 Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; same-host repeatability passed on run 48767604094; independent host reconstruction and remaining gates pending. Desktop repository unchanged.
 
 ## Phase 04
-Run 49837115042: 111 individual output/diagnostic checks, all MIDI comparisons and Chrome benchmark PASS; 40 strict SVG/PDF differences (24 reference, 16 candidate) FAIL. Exact observed deviations fingerprinted with engine/corpus/host identity. The next CI tests for any change against that baseline without normalizing away geometry; strict parity still FAIL. Same-browser SVG raster evidence added; pending real run. No optimization or release claims. See `docs/reports/04-compatibilita-e-benchmark.md`. Full browser comparison, cold cache protocol, memory profiling, stress and point-and-click remain open.
+Run 49837115042: 111 individual output/diagnostic checks, all MIDI comparisons and Chrome benchmark PASS; 40 strict SVG/PDF differences (24 reference, 16 candidate) FAIL. Exact observed deviations fingerprinted with engine/corpus/host identity. The next CI tests for any change against that baseline without normalizing away geometry; strict parity still FAIL. Run 49843763471: exact recorded-deviation regression and same-browser SVG raster measurement PASS, strict parity FAIL. Matched browser corpus, representative warm/cold benchmarks, point-and-click URI, 1000-job stress and internal linear memory profiling implemented; new real execution pending. No optimization or release claims. See `docs/reports/04-compatibilita-e-benchmark.md`. Full browser comparison, cold cache protocol, memory profiling, stress and point-and-click remain open.
 
 ## Phase 03
 

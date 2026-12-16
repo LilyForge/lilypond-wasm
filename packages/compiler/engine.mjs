@@ -10,7 +10,7 @@ async function readBounded(response,max,progress=()=>{}){
 }
 const hex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
 async function get(url,max,progress){return readBounded(await fetch(url,{credentials:'same-origin',redirect:'error'}),max,progress);}
-export async function loadEngine(distURL,progress){
+export async function loadEngine(distURL,progress,observe=()=>{}){
   if(!globalThis.crypto?.subtle||!globalThis.DecompressionStream||!globalThis.WebAssembly)throw err('incompatibility','Secure context, Wasm and gzip decompression required');
   const base=new URL(distURL);const manifest=JSON.parse(new TextDecoder().decode(await get(new URL('manifest.json',base),65536)));
   if(manifest.schemaVersion!==1||manifest.lilypond!=='2.26.0'||!Array.isArray(manifest.files)||manifest.files.length!==3)throw err('incompatibility','Unexpected candidate manifest');
@@ -20,8 +20,9 @@ export async function loadEngine(distURL,progress){
     progress({asset:name,loaded:0,total:r.bytes});const b=await get(new URL(name,base),r.bytes,loaded=>progress({asset:name,loaded,total:r.bytes}));
     if(b.length!==r.bytes||hex(await crypto.subtle.digest('SHA-256',b))!==r.sha256)throw err('io',`Asset integrity mismatch: ${name}`);return b;
   };
-  const wasm=await read('lilypond.wasm');const wasmModule=await WebAssembly.compile(wasm);
-  const packed=await read('runtime.data.bin');const expected=manifest.files.find(x=>x.path==='runtime.data.bin').unpackedBytes;
+  const startWasm=performance.now();const wasm=await read('lilypond.wasm');const afterWasmRead=performance.now();const wasmModule=await WebAssembly.compile(wasm);
+  observe('wasm',{readVerifyMs:afterWasmRead-startWasm,compileMs:performance.now()-afterWasmRead,bytes:wasm.length});
+  const startRuntime=performance.now();const packed=await read('runtime.data.bin');const afterRuntimeRead=performance.now();const expected=manifest.files.find(x=>x.path==='runtime.data.bin').unpackedBytes;
   if(!Number.isSafeInteger(expected)||expected<4||expected>MAX_UNPACKED)throw err('resource','Invalid unpacked size');
   const raw=await readBounded(new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))),expected);
   if(raw.length!==expected)throw err('io','Unpacked size mismatch');
@@ -32,33 +33,38 @@ export async function loadEngine(distURL,progress){
   if(end!==data.length)throw err('io','Trailing runtime bytes');
   // ES module must retain its original URL (CSP/relative references). The trusted static
   // origin must serve immutable glue; this digest check is not a cryptographic import lock.
-  await read('lilypond.mjs');const factory=(await import(new URL('lilypond.mjs',base).href)).default;
+  observe('runtime',{readVerifyMs:afterRuntimeRead-startRuntime,unpackValidateMs:performance.now()-afterRuntimeRead,packedBytes:packed.length,expandedBytes:raw.length});
+  const startGlue=performance.now();await read('lilypond.mjs');const factory=(await import(new URL('lilypond.mjs',base).href)).default;
   if(typeof factory!=='function')throw err('incompatibility','Missing engine factory');
+  observe('glue',{readVerifyImportMs:performance.now()-startGlue});
   return {factory,wasmModule,assets};
 }
 const mime={svg:'image/svg+xml',pdf:'application/pdf',midi:'audio/midi'};
 const formatOf=name=>/\.svg$/i.test(name)?'svg':/\.pdf$/i.test(name)?'pdf':/\.midi?$/i.test(name)?'midi':null;
-export async function runJob(engine,r){
+export async function runJob(engine,r,observe=()=>{}){
   const logs=[],artifacts=[],seen=new Set();let logBytes=0,outBytes=0,overflow=false,exitCode=0;const encoder=new TextEncoder();
   const log=text=>{text=String(text);if(overflow)return;logBytes+=encoder.encode(text).byteLength+1;if(logBytes>limits.maxLogBytes||logs.length>=16384){overflow=true;return;}logs.push(text);};
   // Separate passes preserve LilyPond native SVG rather than requesting Cairo SVG.
   const passes=r.formats.filter(f=>f!=='midi');if(!passes.length)passes.push('midi');
   for(const format of passes){
     let code=0,rejectInstantiation,outputRoot;const failed=new Promise((_,reject)=>{rejectInstantiation=reject;});
+    const startInstantiate=performance.now();let fsMs=0;
     const mod=await Promise.race([engine.factory({instantiateWasm(imports,receive){WebAssembly.instantiate(engine.wasmModule,imports).then(receive).catch(rejectInstantiation);return {};},print:log,printErr:log,onExit:c=>{code=c;},preRun:[m=>{
-      const write=(path,bytes)=>{m.FS.mkdirTree(path.slice(0,path.lastIndexOf('/'))||'/');m.FS.writeFile(path,bytes);};
+      const startFS=performance.now();const write=(path,bytes)=>{m.FS.mkdirTree(path.slice(0,path.lastIndexOf('/'))||'/');m.FS.writeFile(path,bytes);};
       for(const [path,bytes] of engine.assets)write(path,bytes);for(const f of r.files)write('/input/'+f.path,f.bytes);
       for(const path of ['/output','/tmp/fontconfig','/lilypond/lib','/home/wasm'])m.FS.mkdirTree(path);
       outputRoot=m.FS.lookupPath('/output',{follow:false}).node;
       protectRuntime(m.FS);
-      Object.assign(m.ENV,{LILYPOND_DATADIR:'/lilypond',LILYPOND_LIBDIR:'/lilypond/lib',GUILE_LOAD_PATH:'/guile/share/3.0',GUILE_LOAD_COMPILED_PATH:'/guile/ccache',GUILE_AUTO_COMPILE:'0',FONTCONFIG_FILE:'/fonts.conf',HOME:'/home/wasm',TMPDIR:'/tmp',LANG:'C.UTF-8'});m.FS.chdir('/input');
+      Object.assign(m.ENV,{LILYPOND_DATADIR:'/lilypond',LILYPOND_LIBDIR:'/lilypond/lib',GUILE_LOAD_PATH:'/guile/share/3.0',GUILE_LOAD_COMPILED_PATH:'/guile/ccache',GUILE_AUTO_COMPILE:'0',FONTCONFIG_FILE:'/fonts.conf',HOME:'/home/wasm',TMPDIR:'/tmp',LANG:'C.UTF-8'});m.FS.chdir('/input');fsMs=performance.now()-startFS;
     }]}),failed]);
     // LilyPond 2.26 File_path::find loses the leading slash for a one-component
     // absolute directory (/input). Keep an explicit absolute root with a final
     // dot component. This is the original working directory, before user -I paths.
     const args=[r.pointAndClick?'-dpoint-and-click':'-dno-point-and-click','-o','/output/score','-I','/input/.'];for(const p of r.includePaths)args.push('-I','/input/'+p);
     args.push(...(format==='pdf'?['-dbackend=cairo','--pdf']:['-dbackend=svg','--svg',...(format==='midi'?['-dno-print-pages']:[])]),'/input/'+r.entry);
+    const startMain=performance.now();const initialLinearBytes=mod.HEAPU8?.buffer.byteLength??null;
     try{const c=mod.callMain(args);if(typeof c==='number')code=c;}catch(e){if(e?.name!=='ExitStatus')throw e;code=e.status;}
+    const afterMain=performance.now();const finalLinearBytes=mod.HEAPU8?.buffer.byteLength??null;
     if(overflow)throw err('resource','Compiler log limit exceeded (result discarded)');
     if(code!==0){exitCode=code;return {status:'failed',errorKind:'compile',exitCode,logs,artifacts:[]};}
     // Reject replacement of the mount itself as well as symlink/non-regular leaves.
@@ -70,6 +76,7 @@ export async function runJob(engine,r){
       if(outBytes+stat.size>limits.maxOutputBytes||artifacts.length>=limits.maxOutputs)throw err('resource','Output limit exceeded');
       const bytes=new Uint8Array(mod.FS.readFile(path));outBytes+=bytes.byteLength;if(outBytes>limits.maxOutputBytes)throw err('resource','Output limit exceeded');seen.add(name);artifacts.push({path:name,format:kind,mime:mime[kind],bytes});
     }
+    observe('pass',{format,instantiateAndSetupMs:startMain-startInstantiate,fsSetupMs:fsMs,mainMs:afterMain-startMain,extractMs:performance.now()-afterMain,initialLinearBytes,finalLinearBytes});
   }
   if(r.formats.some(f=>!artifacts.some(a=>a.format===f)))return {status:'failed',errorKind:'compile',exitCode,logs:[...logs,'error: requested output missing (MIDI requires a \\midi block)'],artifacts:[]};
   return {status:logs.some(x=>/\bwarning:/i.test(x))?'succeeded-with-warnings':'succeeded',exitCode,logs,artifacts};

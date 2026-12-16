@@ -2,10 +2,10 @@ name: Phase 02/03/04 worker, VFS and equivalence
 on:
   push:
     branches: [main]
-    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', 'scripts/phase04/**', 'tests/phase04/**', 'tests/test_phase04_compare.py', 'benchmarks/results/**', 'scripts/phase01/browser_test.py', 'scripts/ci/**', 'tests/test_engine_cache.py', 'build/**', 'patches/**', 'licenses/**', 'scripts/phase01/build.sh', 'scripts/phase01/driver.sh', 'scripts/phase01/inputs.py', 'scripts/phase01/adapt.py', 'scripts/phase01/sdk_config.py', 'scripts/phase01/manifest.py', 'scripts/phase01/compare.py', 'scripts/verify_phase00_lock.py', 'scripts/verify_inventory.py', '.github/workflows/phase02-worker.yml']
+    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', 'scripts/phase04/**', 'tests/phase04/**', 'tests/test_phase04_compare.py', 'benchmarks/results/**', 'scripts/phase01/browser_test.py', 'scripts/phase01/serve.py', 'scripts/ci/**', 'tests/test_engine_cache.py', 'build/**', 'patches/**', 'licenses/**', 'scripts/phase01/build.sh', 'scripts/phase01/driver.sh', 'scripts/phase01/inputs.py', 'scripts/phase01/adapt.py', 'scripts/phase01/sdk_config.py', 'scripts/phase01/manifest.py', 'scripts/phase01/compare.py', 'scripts/verify_phase00_lock.py', 'scripts/verify_inventory.py', '.github/workflows/phase02-worker.yml']
   pull_request:
     branches: [main]
-    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', 'scripts/phase04/**', 'tests/phase04/**', 'tests/test_phase04_compare.py', 'benchmarks/results/**', 'scripts/phase01/browser_test.py', 'scripts/ci/**', 'tests/test_engine_cache.py', 'build/**', 'patches/**', 'licenses/**', 'scripts/phase01/build.sh', 'scripts/phase01/driver.sh', 'scripts/phase01/inputs.py', 'scripts/phase01/adapt.py', 'scripts/phase01/sdk_config.py', 'scripts/phase01/manifest.py', 'scripts/phase01/compare.py', 'scripts/verify_phase00_lock.py', 'scripts/verify_inventory.py', '.github/workflows/phase02-worker.yml']
+    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', 'scripts/phase04/**', 'tests/phase04/**', 'tests/test_phase04_compare.py', 'benchmarks/results/**', 'scripts/phase01/browser_test.py', 'scripts/phase01/serve.py', 'scripts/ci/**', 'tests/test_engine_cache.py', 'build/**', 'patches/**', 'licenses/**', 'scripts/phase01/build.sh', 'scripts/phase01/driver.sh', 'scripts/phase01/inputs.py', 'scripts/phase01/adapt.py', 'scripts/phase01/sdk_config.py', 'scripts/phase01/manifest.py', 'scripts/phase01/compare.py', 'scripts/verify_phase00_lock.py', 'scripts/verify_inventory.py', '.github/workflows/phase02-worker.yml']
   workflow_dispatch:
     inputs:
       real_engine:
@@ -161,6 +161,23 @@ jobs:
             -v "$PWD:/project:ro" -v "$PWD/work/phase01-runs/worker-1:/work:rw" \
             "$image" python3 /project/scripts/phase04/compare.py /project/tests/phase04 /work/evidence/phase04 \
             --reviewed-baseline /project/benchmarks/results/49837115042/reviewed-deviations.json
+      - name: Phase 04 matched browser corpus and warm benchmark
+        run: |
+          bash scripts/phase02/stage.sh work/phase01-runs/worker-1/candidate work/phase04-matched
+          cp scripts/phase04/{comparative.mjs,measure.mjs} work/phase04-matched/
+          cp work/phase04-matched/comparative.mjs work/phase04-matched/browser.mjs
+          mkdir work/phase04-matched/reference
+          cp -a work/phase01-runs/worker-1/reference/{src,dist} work/phase04-matched/reference/
+          cp -a tests/phase04 work/phase04-matched/corpus
+          python3 scripts/phase01/browser_test.py work/phase04-matched work/phase04-matched-evidence --timeout 2400
+          bash scripts/phase04/startup.sh work/phase04-matched work/phase04-startup-evidence
+          python3 scripts/phase04/transport.py work/phase01-runs/worker-1 work/phase04-matched-evidence/transport.json
+      - name: Phase 04 sequential stress and linear memory
+        run: |
+          bash scripts/phase02/stage.sh work/phase01-runs/worker-1/candidate work/phase04-stress
+          cp scripts/phase04/{stress.mjs,profile-worker.mjs,measure.mjs} work/phase04-stress/
+          cp work/phase04-stress/stress.mjs work/phase04-stress/browser.mjs
+          python3 scripts/phase01/browser_test.py work/phase04-stress work/phase04-stress-evidence --timeout 2400
       - name: Save tested exact-key runtime cache (trusted main only)
         if: success() && env.FORCE_CLEAN != 'true' && steps.engine-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
@@ -177,6 +194,9 @@ jobs:
             work/phase03-resource-evidence/**
             work/phase04-browser-evidence/**
             work/phase04-raster-evidence/**
+            work/phase04-matched-evidence/**
+            work/phase04-startup-evidence/**
+            work/phase04-stress-evidence/**
             work/phase01-runs/worker-1/evidence/phase04/**
             work/phase01-runs/worker-1/evidence/phase03-native/**
             work/phase01-runs/worker-build/build.log
