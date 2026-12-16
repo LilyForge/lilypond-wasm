@@ -2,7 +2,7 @@ import {createCompiler} from './packages/compiler/index.mjs';
 import {summary} from './measure.mjs';
 const target=document.getElementById('result'), trials=[], profile=[];
 const enc=new TextEncoder(), dec=new TextDecoder(), now=()=>performance.now();
-const source=n=>'\\version "2.26.0"\n\\score { { '+(n%2?"d'":"c'")+'4 e\\\' f\\\' g\\\' } \\layout {} \\midi {} }';
+const source=n=>'\\version "2.26.0"\n\\score { { '+(n%2?"d'":"c'")+"4 e' f' g' } \\layout {} \\midi {} }";
 const request=n=>({entry:'main.ly',files:[{path:'main.ly',bytes:enc.encode(source(n))}],formats:['svg','midi'],includePaths:[],timeoutMs:60000,pointAndClick:false});
 let c,worker;
 const rpc=m=>new Promise((resolve,reject)=>{
