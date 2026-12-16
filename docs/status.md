@@ -11,7 +11,7 @@ Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 0
 | Native equivalence for new fixtures, custom font selection, multipage, network isolation | PASS — run 49803532582, native 3-page font/image/bookpart oracle and actual Chrome warm-offline test |
 | Handoff to phase 04 | PASS within phase 03 scope; phase 04 not started pending CI cache validation |
 
-See `docs/reports/03-vfs-progetti-multifile.md`. Phase 03 clean-build evidence retained. See `docs/adr/ci-runtime-cache.md` for the separate CI optimization; cold hydration and actual cross-run cache hit still pending.
+See `docs/reports/03-vfs-progetti-multifile.md`. Phase 03 clean-build evidence retained. See `docs/adr/ci-runtime-cache.md` for the separate CI optimization; cold build, hydration and cache save PASS on run 49813288955; actual cross-run cache hit still pending.
 
 ## Phase 02
 

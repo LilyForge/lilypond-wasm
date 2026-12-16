@@ -42,6 +42,33 @@ class EngineCacheTests(unittest.TestCase):
             self.commit(root)
             self.assertNotEqual(a,cache.digest_inputs(root,IMAGE,'2'))
 
+    def test_fixture_harness_and_mode_invalidation(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            self.git(root,'init','-q')
+            for name in ('build/recipe','patches/patch.diff','licenses/NOTICE',
+                         'scripts/phase01/build.sh','scripts/phase01/browser_test.py',
+                         'tests/phase03/fixture.ly'):
+                path=root/name
+                path.parent.mkdir(parents=True,exist_ok=True)
+                path.write_text('original')
+            self.commit(root)
+            key=cache.digest_inputs(root,IMAGE,'2')
+            for name in ('scripts/phase01/browser_test.py','tests/phase03/fixture.ly'):
+                (root/name).write_text('updated')
+            self.commit(root)
+            self.assertEqual(key,cache.digest_inputs(root,IMAGE,'2'))
+            self.git(root,'update-index','--chmod=+x','scripts/phase01/build.sh')
+            self.git(root,'-c','user.name=CI','-c','user.email=ci@example.invalid',
+                     'commit','-qm','recipe mode change')
+            # Match the checked-out mode before testing the clean-tree key.
+            (root/'scripts/phase01/build.sh').chmod(0o755)
+            mode_key=cache.digest_inputs(root,IMAGE,'2')
+            self.assertNotEqual(key,mode_key)
+            (root/'patches/patch.diff').unlink()
+            self.commit(root)
+            self.assertNotEqual(mode_key,cache.digest_inputs(root,IMAGE,'2'))
+
     def test_cache_integrity_inventory_and_provenance(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);run=root/'run';dest=root/'cache'
