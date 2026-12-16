@@ -57,3 +57,54 @@ Both protocol and actual-worker jobs passed. Engine cache hit, strict 40-deviati
 - `tests/phase02/linear-memory.test.mjs`: genuine small Wasm modules test named/minified export, buffer growth, imported memory including re-export, and absent memory. Local Node v24.24.0: `node --test tests/phase02/linear-memory.test.mjs` PASS 3/3; `node --check packages/compiler/engine.mjs` and `node --check scripts/phase04/stress.mjs` PASS. Full real-engine CI after the correction NOT RUN yet.
 
 The metric is allocated linear-memory bytes at callMain boundaries (final size is the peak for nonshrinking memory during that call), not RSS, used heap, retained memory, or GC. No lowered thresholds or skipped stress iterations. Phase 05 handoff remains BLOCKED until measurement, baseline archival and graphical difference review are complete.
+
+## Run 49892642492 — complete CI PASS, archived measured baseline
+
+[CI](https://github.com/LilyForge/lilypond-wasm/actions/runs/49892642492), tested commit `b1e54f47bda1dd2ace2a20292a5bdcdbf0bb3ee2`. Protocol and actual-worker jobs PASS, exact engine cache hit, engine build skipped. Full original artifact `17046195688`, 2,766,737 bytes, SHA-256 `e98a29ffc2c962d500623b93686905bf9a401e8f5c018ae413ac9bf28e890957`, now archived unchanged at `benchmarks/archives/49892642492/phase02-evidence.zip`. All 434 entries preserved (raw outputs, logs, fingerprints, environment and browser trials, including earlier regressions). The original ZIP digest matches the GitHub-published digest and `unzip -t` passed. `benchmarks/review_archive.py` reproduces the derived `review.json` and `trials.csv` from that archive; two independent local executions were byte-identical (`cmp` PASS; Python syntax check PASS). Historical evidence lives outside the CI path filter for `benchmarks/results/**`; no engine, comparator, or test threshold changed. The previous regression fingerprint remains the approved input for the exact regression gate.
+
+### Comparable browser benchmark
+
+Chrome 158.0.8127.88 headless, Linux Ubuntu 24.04.5, 4 logical CPUs AMD EPYC 9V45, approximately 16 GB RAM (runner metadata; physical power/thermal state not captured), Node 24.19.0 for separate low-level tests; native LilyPond 2.26.0. These timings are one common desktop runner, not mobile and not comparable to earlier runs with different hardware as a controlled speedup.
+
+| Scenario | Candidate p50 / p95 (ms) | Sightread p50 / p95 (ms) |
+|---|---:|---:|
+| Monody warm (30 per engine) | 571.2 / 618.1 | 565.5 / 602.5 |
+| Quartet warm (30 per engine) | 622.1 / 675.6 | 611.0 / 637.3 |
+| Monody first SVG ready, warm (image decode included) | 579.9 / 628.0 | 574.0 / 611.9 |
+| Quartet first SVG ready, warm | 630.9 / 685.5 | 619.8 / 646.8 |
+
+Startup (five independent profiles each; p50 ms): fresh profile preload candidate 352.0, reference 309.8; first compile candidate 1293.0, reference 1265.9; fresh worker in cache-enabled profile preload candidate 309.3, reference 275.8; first compile 1237.5 and 1248.0. This is a cache-enabled scenario, **not proof** of an HTTP cache hit, zero-byte transfer, or external network download speed. All raw startup p50/p95 distributions (nearest rank) are in the derived review. Browser corpus: 74 per-engine/fixture/format rows (63 success, 9 warning success, 2 expected failures). Four included-file point-and-click URI locations validated; PDF/editor navigation remains untested.
+
+| Asset totals (three main payloads; decimal MB) | Candidate | Sightread |
+|---|---:|---:|
+| Raw | 31.410 | 31.370 |
+| Gzip level 9 estimate | 20.679 | 20.624 |
+| Brotli level 11 estimate | 19.284 | 19.230 |
+
+Transport estimates are offline compressions, not measured HTTP transfers; wrapper/manifest overhead excluded. Candidate's 15 MB compressed hypothesis is missed on both estimates. The 500 ms representative warm monody hypothesis is missed; 1 s warm first-page-ready proxy is met at p50 and p95 on both fixtures.
+
+The 1,000 alternating public API jobs all completed; p50 493.1 ms, p95 546.7 ms, min/max 431.2/621.4 ms, total elapsed 495111.1 ms. The 30 internal profiling compilations all reported exactly 268435456 bytes (256 MiB) allocated linear memory before and after callMain. No measured growth inside those 30 calls; this neither measures retained worker memory across jobs nor demonstrates absence of a leak. The 150 MB hypothesis is missed for allocated linear memory. Internal profiling p50: instantiation/setup 44.7 ms (FS setup included 41.9 ms), callMain 426.1 ms (includes Guile initialization), extraction 0.1 ms. First internal trial is included, not discarded. No RSS, GC, used heap or separate Guile timing inferred.
+
+### Graphical deviation review (diagnostic, not acceptance)
+
+All 111 individual native/reference/candidate checks PASS and all MIDI comparisons PASS; strict parity remains FAIL (12 candidate SVG + 4 candidate PDF; 12 Sightread SVG + 12 Sightread PDF). Observed strict-difference fingerprint `0b1220069eb0562550c781b12a714fabb3b8284b7925c9f176ed5d0570ac8a05` exactly reproduces the recorded baseline with matching engine/corpus/host identity. No compatibility difference hidden or newly waived.
+
+- **SVG glyph/text identity:** on all 21 paired candidate/native pages, exact path-data multisets, text-label multisets and root attributes agree. Sightread has unmatched path data on all 21 pages (text-label multisets match). This does not guarantee identical glyph positions, line/rectangle geometry, inherited styling or drawing order.
+- **SVG layout and typography, significant:** candidate path data with ordered ancestor transform strings differs on six pages: monody, rhythm, contemporary, Unicode and both book pages. Text position transforms differ on all 21 pages. Example: contemporary *sul pont.* vertical translation 8.7533 native vs 8.3120 candidate; Unicode title horizontal translation 48.5347 vs 49.3371; common tagline horizontal translation 50.4638 vs 51.2491. These are inspection findings, not a proven causal font diagnosis. Text is preserved, but positioning must be investigated (font/metrics/layout), particularly rhythm, Unicode and contemporary notation. The includes and warning candidate raster differences are confined to the footer bounding box on their only page, a lower-priority visual discrepancy.
+- **SVG raster:** 144-dpi same-Chrome canvas with common browser fallback fonts, 21 pages each. Total absolute grayscale difference / native ink, weighted by page ink: candidate 1.840%, Sightread 2.351%. Candidate worst per-page ratios are contemporary 109.426%, Unicode 96.447%, rhythm 92.218%; on sparse pages moved glyphs can produce a ratio above 100%, so these are neither percent of pixels nor percent musical error. These gaps are substantial and cannot be dismissed by the lower weighted aggregate (large orchestra pages dominate). The derived review lists each page and its changed bounding box.
+- **PDF:** candidate chamber, orchestra and Scheme differ only in exact 72-dpi raster digest; contemporary differs only in extracted text whitespace. Same artifact names, page geometry and font signature, text equal after removing whitespace for this *diagnostic* check. Sightread all twelve PDF raster signatures differ; contemporary also extraction whitespace. PDF comparison remains strict; previous independent 144-dpi local PDF diagnostic remains separate from the SVG canvas numbers.
+
+Suggested investigation priorities: isolate font metric/fallback and text layout changes (especially contemporary, rhythm, Unicode), then inspect transform/spacing propagation and exact SVG drawing order; re-run the strict comparison on actual candidate changes, and if differences change require explicit review rather than silently updating the golden. Do not equate exact path contours with full engraving equivalence.
+
+| Criterion | Gate state after run 49892642492 |
+|---|---|
+| Corpus, native/Node/real browser outputs, MIDI, protocol/VFS regressions | PASS in measured scope |
+| Recorded-deviation regression, raster measurement | PASS (measurement/regression, not strict parity) |
+| Strict graphical parity | FAIL; review documented above; typography/layout investigation pending |
+| Representative warm, startup, first-SVG-ready, internal timings | PASS as measurements; warm simple target missed |
+| Asset sizing and HTTP cache/transfer evidence | PASS offline sizes; actual HTTP cache-hit and wire bytes NOT MEASURED |
+| 1,000 sequential desktop jobs and allocated linear-memory profiling | PASS; 150 MB target missed; retained heap/GC/process attribution not measured |
+| Immutable full data and reproducible derived summary | PASS (complete artifact archived and verified) |
+| Phase 05 handoff | BLOCKED pending measured transfer evidence and resolution or explicit review decision on strict graphical deviations |
+
+No engine optimization undertaken in this archival commit. Phase 04 benchmarks are a preserved baseline, not a declaration of full musical/graphical equivalence or mobile readiness.

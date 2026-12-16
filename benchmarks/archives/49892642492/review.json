@@ -1,0 +1,1455 @@
+{
+  "archiveSha256": "e98a29ffc2c962d500623b93686905bf9a401e8f5c018ae413ac9bf28e890957",
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "browserCorpusStatusCounts": {
+    "failed": 2,
+    "succeeded": 63,
+    "succeeded-with-warnings": 9
+  },
+  "checkStatusCounts": {
+    "PASS": 111
+  },
+  "deviceMemoryGiB": 16,
+  "diagnosticScope": "Counters compare exact path data, ordered ancestor transform strings, and text labels, but not visual order, clipping, style, or other geometry. Raster gray difference/native ink is not percentage of pixels or musical fidelity. PDF whitespace comparison is diagnostic only. This script does not change or replace the strict gate.",
+  "differenceCounts": {
+    "candidate/pdf": 4,
+    "candidate/svg": 12,
+    "reference/pdf": 12,
+    "reference/svg": 12
+  },
+  "engines": {
+    "candidate": {
+      "assetBytes": {
+        "brotliBytes": 19284149,
+        "gzipBytes": 20679269,
+        "rawBytes": 31410396
+      },
+      "pdfDifferences": [
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "chamber",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "orchestra",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "text"
+          ],
+          "fixture": "contemporary",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "scheme",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        }
+      ],
+      "startup": {
+        "cached-new-worker": {
+          "elapsedMs": {
+            "max": 318.0999999999767,
+            "min": 295.4000000000233,
+            "n": 5,
+            "p50": 309.29999999993015,
+            "p95": 318.0999999999767
+          },
+          "hostReadyMs": null
+        },
+        "cached-new-worker-first-compile": {
+          "elapsedMs": {
+            "max": 1289,
+            "min": 1205,
+            "n": 5,
+            "p50": 1237.5,
+            "p95": 1289
+          },
+          "hostReadyMs": {
+            "max": 1294.1999999999534,
+            "min": 1209.5999999999767,
+            "n": 5,
+            "p50": 1243.2000000000698,
+            "p95": 1294.1999999999534
+          }
+        },
+        "cold-profile": {
+          "elapsedMs": {
+            "max": 354.4000000000233,
+            "min": 334.70000000006985,
+            "n": 5,
+            "p50": 352,
+            "p95": 354.4000000000233
+          },
+          "hostReadyMs": null
+        },
+        "cold-profile-first-compile": {
+          "elapsedMs": {
+            "max": 1339,
+            "min": 1238.5999999999767,
+            "n": 5,
+            "p50": 1293,
+            "p95": 1339
+          },
+          "hostReadyMs": {
+            "max": 1347.6999999999534,
+            "min": 1245.3999999999069,
+            "n": 5,
+            "p50": 1299.8000000000466,
+            "p95": 1347.6999999999534
+          }
+        }
+      },
+      "svgPages": [
+        {
+          "absoluteGrayDifference": 235719,
+          "changedBoundingBox": [
+            170,
+            102,
+            662,
+            1627
+          ],
+          "differentPixels": 5073,
+          "engine": "candidate",
+          "fixture": "monody",
+          "height": 1684,
+          "nativeInk": 1098870,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 18,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.2145103606432062,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 928,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 220496,
+          "changedBoundingBox": [
+            258,
+            91,
+            662,
+            1627
+          ],
+          "differentPixels": 1527,
+          "engine": "candidate",
+          "fixture": "piano",
+          "height": 1684,
+          "nativeInk": 1332934,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.16542154375235382,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 921,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 220524,
+          "changedBoundingBox": [
+            257,
+            99,
+            662,
+            1627
+          ],
+          "differentPixels": 1555,
+          "engine": "candidate",
+          "fixture": "quartet",
+          "height": 1684,
+          "nativeInk": 2781840,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.0792727115865758,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 921,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 456945,
+          "changedBoundingBox": [
+            64,
+            95,
+            662,
+            1627
+          ],
+          "differentPixels": 3281,
+          "engine": "candidate",
+          "fixture": "chamber",
+          "height": 1684,
+          "nativeInk": 2808705,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.16268885482811474,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 10,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 1899,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 913945,
+          "changedBoundingBox": [
+            47,
+            131,
+            1105,
+            1398
+          ],
+          "differentPixels": 7585,
+          "engine": "candidate",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 42428538,
+          "page": "score-1.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.021540808217337115,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 20,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 3800,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 19618,
+          "changedBoundingBox": [
+            74,
+            58,
+            1105,
+            1396
+          ],
+          "differentPixels": 1181,
+          "engine": "candidate",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 44526047,
+          "page": "score-2.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.0004405960403356714,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 84,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 24450,
+          "changedBoundingBox": [
+            74,
+            58,
+            1105,
+            1396
+          ],
+          "differentPixels": 1190,
+          "engine": "candidate",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 44526041,
+          "page": "score-3.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.0005491168639942635,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 107,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 14716,
+          "changedBoundingBox": [
+            74,
+            58,
+            1105,
+            1398
+          ],
+          "differentPixels": 1705,
+          "engine": "candidate",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 50475065,
+          "page": "score-4.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.0002915498969639762,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 62,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 41245,
+          "changedBoundingBox": [
+            64,
+            58,
+            1105,
+            1398
+          ],
+          "differentPixels": 1853,
+          "engine": "candidate",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 50481735,
+          "page": "score-5.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.0008170281786075696,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 170,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 31070,
+          "changedBoundingBox": [
+            64,
+            58,
+            1105,
+            1398
+          ],
+          "differentPixels": 1833,
+          "engine": "candidate",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 50482963,
+          "page": "score-6.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.000615455158604696,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 127,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 35362,
+          "changedBoundingBox": [
+            64,
+            58,
+            1105,
+            1398
+          ],
+          "differentPixels": 1817,
+          "engine": "candidate",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 50478974,
+          "page": "score-7.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.000700529293642141,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 152,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 34027,
+          "changedBoundingBox": [
+            64,
+            58,
+            1105,
+            1398
+          ],
+          "differentPixels": 1849,
+          "engine": "candidate",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 50485533,
+          "page": "score-8.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.000673995063100552,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 149,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 259729,
+          "changedBoundingBox": [
+            63,
+            58,
+            1105,
+            1627
+          ],
+          "differentPixels": 3372,
+          "engine": "candidate",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 50620915,
+          "page": "score-9.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.005130863399051558,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 6,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 1083,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 1722751,
+          "changedBoundingBox": [
+            170,
+            73,
+            662,
+            1627
+          ],
+          "differentPixels": 13055,
+          "engine": "candidate",
+          "fixture": "rhythm",
+          "height": 1684,
+          "nativeInk": 1868131,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 42,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.92217890501255,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 10,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 7002,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 1347946,
+          "changedBoundingBox": [
+            170,
+            69,
+            662,
+            1627
+          ],
+          "differentPixels": 10992,
+          "engine": "candidate",
+          "fixture": "contemporary",
+          "height": 1684,
+          "nativeInk": 1231838,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 34,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 1.094255900532375,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 4997,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 1228216,
+          "changedBoundingBox": [
+            170,
+            98,
+            669,
+            1627
+          ],
+          "differentPixels": 8982,
+          "engine": "candidate",
+          "fixture": "unicode",
+          "height": 1684,
+          "nativeInk": 1273461,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 12,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.9644708397037679,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 12,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 5680,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 272024,
+          "changedBoundingBox": [
+            170,
+            98,
+            629,
+            200
+          ],
+          "differentPixels": 3613,
+          "engine": "candidate",
+          "fixture": "book",
+          "height": 1684,
+          "nativeInk": 778019,
+          "page": "score-1.svg",
+          "pathAndAncestorTransformUnmatched": 12,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.34963670553032766,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 1743,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 557901,
+          "changedBoundingBox": [
+            85,
+            58,
+            662,
+            1627
+          ],
+          "differentPixels": 5315,
+          "engine": "candidate",
+          "fixture": "book",
+          "height": 1684,
+          "nativeInk": 949540,
+          "page": "score-2.svg",
+          "pathAndAncestorTransformUnmatched": 12,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.5875487077953535,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 6,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 2935,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 220482,
+          "changedBoundingBox": [
+            503,
+            1608,
+            662,
+            1627
+          ],
+          "differentPixels": 1513,
+          "engine": "candidate",
+          "fixture": "includes",
+          "height": 1684,
+          "nativeInk": 722972,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.30496616743110383,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 921,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 220519,
+          "changedBoundingBox": [
+            267,
+            96,
+            662,
+            1627
+          ],
+          "differentPixels": 1550,
+          "engine": "candidate",
+          "fixture": "scheme",
+          "height": 1684,
+          "nativeInk": 1149413,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.19185358091477997,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 921,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 220482,
+          "changedBoundingBox": [
+            503,
+            1608,
+            662,
+            1627
+          ],
+          "differentPixels": 1513,
+          "engine": "candidate",
+          "fixture": "warning",
+          "height": 1684,
+          "nativeInk": 541938,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 0,
+          "pathDataUnmatched": 0,
+          "relativeToNativeInk": 0.4068398968147648,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 921,
+          "width": 1191
+        }
+      ],
+      "svgRasterWeightedGrayDifferenceToNativeInk": 0.018397710010533086,
+      "warm": {
+        "monody": {
+          "decodeMs": {
+            "max": 10.200000000011642,
+            "min": 3.7999999999883585,
+            "n": 30,
+            "p50": 8.200000000011642,
+            "p95": 10.200000000011642
+          },
+          "elapsedMs": {
+            "max": 622,
+            "min": 537.2000000000116,
+            "n": 30,
+            "p50": 571.2000000000116,
+            "p95": 618.0999999999767
+          },
+          "hostReadyMs": {
+            "max": 632,
+            "min": 544.5,
+            "n": 30,
+            "p50": 579.9000000000233,
+            "p95": 628
+          }
+        },
+        "quartet": {
+          "decodeMs": {
+            "max": 12.29999999993015,
+            "min": 5,
+            "n": 30,
+            "p50": 9.199999999953434,
+            "p95": 11.5
+          },
+          "elapsedMs": {
+            "max": 699.0999999999767,
+            "min": 595.1000000000349,
+            "n": 30,
+            "p50": 622.0999999999767,
+            "p95": 675.6000000000349
+          },
+          "hostReadyMs": {
+            "max": 708.5999999999767,
+            "min": 602.7999999999884,
+            "n": 30,
+            "p50": 630.9000000000233,
+            "p95": 685.5
+          }
+        }
+      }
+    },
+    "reference": {
+      "assetBytes": {
+        "brotliBytes": 19230010,
+        "gzipBytes": 20623629,
+        "rawBytes": 31370072
+      },
+      "pdfDifferences": [
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "monody",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "piano",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "quartet",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "chamber",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "orchestra",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "rhythm",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi",
+            "text"
+          ],
+          "fixture": "contemporary",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "unicode",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "book",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "includes",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "scheme",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        },
+        {
+          "changedSignatureFields": [
+            "raster72dpi"
+          ],
+          "fixture": "warning",
+          "sameArtifactNames": true,
+          "textEqualIgnoringWhitespace": true
+        }
+      ],
+      "startup": {
+        "cached-new-worker": {
+          "elapsedMs": {
+            "max": 304.30000000004657,
+            "min": 269.89999999990687,
+            "n": 5,
+            "p50": 275.79999999993015,
+            "p95": 304.30000000004657
+          },
+          "hostReadyMs": null
+        },
+        "cached-new-worker-first-compile": {
+          "elapsedMs": {
+            "max": 1267.2000000000698,
+            "min": 1224.5999999999767,
+            "n": 5,
+            "p50": 1248,
+            "p95": 1267.2000000000698
+          },
+          "hostReadyMs": {
+            "max": 1270.4000000000233,
+            "min": 1227.9000000000233,
+            "n": 5,
+            "p50": 1251.4000000000233,
+            "p95": 1270.4000000000233
+          }
+        },
+        "cold-profile": {
+          "elapsedMs": {
+            "max": 322.5999999999767,
+            "min": 298.69999999995343,
+            "n": 5,
+            "p50": 309.80000000004657,
+            "p95": 322.5999999999767
+          },
+          "hostReadyMs": null
+        },
+        "cold-profile-first-compile": {
+          "elapsedMs": {
+            "max": 1269.3000000000466,
+            "min": 1255.8000000000466,
+            "n": 5,
+            "p50": 1265.8999999999069,
+            "p95": 1269.3000000000466
+          },
+          "hostReadyMs": {
+            "max": 1273.8000000000466,
+            "min": 1260.6000000000931,
+            "n": 5,
+            "p50": 1270.5,
+            "p95": 1273.8000000000466
+          }
+        }
+      },
+      "svgPages": [
+        {
+          "absoluteGrayDifference": 241775,
+          "changedBoundingBox": [
+            170,
+            88,
+            662,
+            1627
+          ],
+          "differentPixels": 5576,
+          "engine": "reference",
+          "fixture": "monody",
+          "height": 1684,
+          "nativeInk": 1098870,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 20,
+          "pathDataUnmatched": 20,
+          "relativeToNativeInk": 0.220021476607788,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 956,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 233809,
+          "changedBoundingBox": [
+            158,
+            78,
+            662,
+            1627
+          ],
+          "differentPixels": 2585,
+          "engine": "reference",
+          "fixture": "piano",
+          "height": 1684,
+          "nativeInk": 1332934,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 24,
+          "pathDataUnmatched": 24,
+          "relativeToNativeInk": 0.17540928508088172,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 973,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 233898,
+          "changedBoundingBox": [
+            178,
+            78,
+            662,
+            1627
+          ],
+          "differentPixels": 2824,
+          "engine": "reference",
+          "fixture": "quartet",
+          "height": 1684,
+          "nativeInk": 2781840,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 38,
+          "pathDataUnmatched": 38,
+          "relativeToNativeInk": 0.0840803209386593,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 966,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 467600,
+          "changedBoundingBox": [
+            64,
+            78,
+            662,
+            1627
+          ],
+          "differentPixels": 4260,
+          "engine": "reference",
+          "fixture": "chamber",
+          "height": 1684,
+          "nativeInk": 2808705,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 38,
+          "pathDataUnmatched": 38,
+          "relativeToNativeInk": 0.1664824180538718,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 10,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 1937,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 1111345,
+          "changedBoundingBox": [
+            47,
+            117,
+            1105,
+            1398
+          ],
+          "differentPixels": 22903,
+          "engine": "reference",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 42428538,
+          "page": "score-1.svg",
+          "pathAndAncestorTransformUnmatched": 676,
+          "pathDataUnmatched": 676,
+          "relativeToNativeInk": 0.026193337135491213,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 20,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 4635,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 209127,
+          "changedBoundingBox": [
+            74,
+            58,
+            1105,
+            1396
+          ],
+          "differentPixels": 15681,
+          "engine": "reference",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 44526047,
+          "page": "score-2.svg",
+          "pathAndAncestorTransformUnmatched": 656,
+          "pathDataUnmatched": 656,
+          "relativeToNativeInk": 0.00469673402626557,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 841,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 213959,
+          "changedBoundingBox": [
+            74,
+            58,
+            1105,
+            1396
+          ],
+          "differentPixels": 15690,
+          "engine": "reference",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 44526041,
+          "page": "score-3.svg",
+          "pathAndAncestorTransformUnmatched": 656,
+          "pathDataUnmatched": 656,
+          "relativeToNativeInk": 0.004805255423449842,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 864,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 292655,
+          "changedBoundingBox": [
+            74,
+            58,
+            1105,
+            1398
+          ],
+          "differentPixels": 22691,
+          "engine": "reference",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 50475065,
+          "page": "score-4.svg",
+          "pathAndAncestorTransformUnmatched": 976,
+          "pathDataUnmatched": 976,
+          "relativeToNativeInk": 0.005798011354715442,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 1177,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 319184,
+          "changedBoundingBox": [
+            64,
+            58,
+            1105,
+            1398
+          ],
+          "differentPixels": 22839,
+          "engine": "reference",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 50481735,
+          "page": "score-5.svg",
+          "pathAndAncestorTransformUnmatched": 976,
+          "pathDataUnmatched": 976,
+          "relativeToNativeInk": 0.0063227620841478606,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 1285,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 309009,
+          "changedBoundingBox": [
+            64,
+            58,
+            1105,
+            1398
+          ],
+          "differentPixels": 22819,
+          "engine": "reference",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 50482963,
+          "page": "score-6.svg",
+          "pathAndAncestorTransformUnmatched": 976,
+          "pathDataUnmatched": 976,
+          "relativeToNativeInk": 0.006121055136957789,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 1242,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 313301,
+          "changedBoundingBox": [
+            64,
+            58,
+            1105,
+            1398
+          ],
+          "differentPixels": 22803,
+          "engine": "reference",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 50478974,
+          "page": "score-7.svg",
+          "pathAndAncestorTransformUnmatched": 976,
+          "pathDataUnmatched": 976,
+          "relativeToNativeInk": 0.0062065643410264245,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 1267,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 311966,
+          "changedBoundingBox": [
+            64,
+            58,
+            1105,
+            1398
+          ],
+          "differentPixels": 22835,
+          "engine": "reference",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 50485533,
+          "page": "score-8.svg",
+          "pathAndAncestorTransformUnmatched": 976,
+          "pathDataUnmatched": 976,
+          "relativeToNativeInk": 0.0061793147751852,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 1264,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 537668,
+          "changedBoundingBox": [
+            63,
+            58,
+            1105,
+            1627
+          ],
+          "differentPixels": 24358,
+          "engine": "reference",
+          "fixture": "orchestra",
+          "height": 1684,
+          "nativeInk": 50620915,
+          "page": "score-9.svg",
+          "pathAndAncestorTransformUnmatched": 976,
+          "pathDataUnmatched": 976,
+          "relativeToNativeInk": 0.010621459529129412,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 6,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 2198,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 1725784,
+          "changedBoundingBox": [
+            170,
+            73,
+            662,
+            1627
+          ],
+          "differentPixels": 13114,
+          "engine": "reference",
+          "fixture": "rhythm",
+          "height": 1684,
+          "nativeInk": 1868131,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 44,
+          "pathDataUnmatched": 40,
+          "relativeToNativeInk": 0.9238024528258457,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 10,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 7014,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 1348185,
+          "changedBoundingBox": [
+            170,
+            69,
+            662,
+            1627
+          ],
+          "differentPixels": 10989,
+          "engine": "reference",
+          "fixture": "contemporary",
+          "height": 1684,
+          "nativeInk": 1231838,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 34,
+          "pathDataUnmatched": 28,
+          "relativeToNativeInk": 1.0944499195511097,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 4,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 4989,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 1228223,
+          "changedBoundingBox": [
+            170,
+            98,
+            669,
+            1627
+          ],
+          "differentPixels": 8979,
+          "engine": "reference",
+          "fixture": "unicode",
+          "height": 1684,
+          "nativeInk": 1273461,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 12,
+          "pathDataUnmatched": 12,
+          "relativeToNativeInk": 0.9644763365348448,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 12,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 5677,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 272720,
+          "changedBoundingBox": [
+            170,
+            98,
+            629,
+            200
+          ],
+          "differentPixels": 3654,
+          "engine": "reference",
+          "fixture": "book",
+          "height": 1684,
+          "nativeInk": 778019,
+          "page": "score-1.svg",
+          "pathAndAncestorTransformUnmatched": 12,
+          "pathDataUnmatched": 12,
+          "relativeToNativeInk": 0.35053128522568217,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 1740,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 559316,
+          "changedBoundingBox": [
+            85,
+            58,
+            662,
+            1627
+          ],
+          "differentPixels": 5383,
+          "engine": "reference",
+          "fixture": "book",
+          "height": 1684,
+          "nativeInk": 949540,
+          "page": "score-2.svg",
+          "pathAndAncestorTransformUnmatched": 12,
+          "pathDataUnmatched": 12,
+          "relativeToNativeInk": 0.5890389030477916,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 6,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 2938,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 225175,
+          "changedBoundingBox": [
+            178,
+            78,
+            662,
+            1627
+          ],
+          "differentPixels": 1940,
+          "engine": "reference",
+          "fixture": "includes",
+          "height": 1684,
+          "nativeInk": 722972,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 12,
+          "pathDataUnmatched": 12,
+          "relativeToNativeInk": 0.3114574285034552,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 939,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 227742,
+          "changedBoundingBox": [
+            178,
+            78,
+            662,
+            1627
+          ],
+          "differentPixels": 2126,
+          "engine": "reference",
+          "fixture": "scheme",
+          "height": 1684,
+          "nativeInk": 1149413,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 20,
+          "pathDataUnmatched": 20,
+          "relativeToNativeInk": 0.198137658091565,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 947,
+          "width": 1191
+        },
+        {
+          "absoluteGrayDifference": 223835,
+          "changedBoundingBox": [
+            178,
+            78,
+            662,
+            1627
+          ],
+          "differentPixels": 1856,
+          "engine": "reference",
+          "fixture": "warning",
+          "height": 1684,
+          "nativeInk": 541938,
+          "page": "score.svg",
+          "pathAndAncestorTransformUnmatched": 6,
+          "pathDataUnmatched": 6,
+          "relativeToNativeInk": 0.41302695142248746,
+          "rootAttributesEqual": true,
+          "textAndAncestorTransformUnmatched": 2,
+          "textUnmatched": 0,
+          "thresholdDifferentPixels": 933,
+          "width": 1191
+        }
+      ],
+      "svgRasterWeightedGrayDifferenceToNativeInk": 0.023514975070961674,
+      "warm": {
+        "monody": {
+          "decodeMs": {
+            "max": 17.20000000001164,
+            "min": 2.900000000023283,
+            "n": 30,
+            "p50": 9,
+            "p95": 12.400000000023283
+          },
+          "elapsedMs": {
+            "max": 619.2000000000116,
+            "min": 532.2000000000116,
+            "n": 30,
+            "p50": 565.5,
+            "p95": 602.5
+          },
+          "hostReadyMs": {
+            "max": 630.2000000000116,
+            "min": 535.1000000000349,
+            "n": 30,
+            "p50": 574,
+            "p95": 611.8999999999651
+          }
+        },
+        "quartet": {
+          "decodeMs": {
+            "max": 11.399999999965075,
+            "min": 8,
+            "n": 30,
+            "p50": 9.099999999976717,
+            "p95": 10.800000000046566
+          },
+          "elapsedMs": {
+            "max": 659.8000000000466,
+            "min": 578.6000000000349,
+            "n": 30,
+            "p50": 611,
+            "p95": 637.3000000000466
+          },
+          "hostReadyMs": {
+            "max": 668.4000000000233,
+            "min": 587.6000000000349,
+            "n": 30,
+            "p50": 619.7999999999302,
+            "p95": 646.8000000000466
+          }
+        }
+      }
+    }
+  },
+  "hardwareConcurrency": 4,
+  "pointAndClick": {
+    "links": [
+      {
+        "character": 11,
+        "column": 10,
+        "file": "notes.ily",
+        "line": 1,
+        "uri": "textedit:///input/notes.ily:1:10:11"
+      },
+      {
+        "character": 15,
+        "column": 14,
+        "file": "notes.ily",
+        "line": 1,
+        "uri": "textedit:///input/notes.ily:1:14:15"
+      },
+      {
+        "character": 18,
+        "column": 17,
+        "file": "notes.ily",
+        "line": 1,
+        "uri": "textedit:///input/notes.ily:1:17:18"
+      },
+      {
+        "character": 21,
+        "column": 20,
+        "file": "notes.ily",
+        "line": 1,
+        "uri": "textedit:///input/notes.ily:1:20:21"
+      }
+    ],
+    "scope": "URI and included source line; editor navigation and PDF links not tested"
+  },
+  "regressionGate": {
+    "differenceCount": 40,
+    "expectedContext": {
+      "corpusHashesSha256": "f7c8753334d5e7af63cc8c2bf946ed77ab777b8a79c114d09e574903da337bf4",
+      "engineHashesSha256": "f7dcec921cf9038c2270c3ea5372ed08e14e8d2efa64177c97c973d45ef8f3bc",
+      "hostImageId": "sha256:a86bc769b3ecdadc49297f021d948de76f6a0f6f55270d7324d5976e348119b6"
+    },
+    "expectedDifferenceDigest": "0b1220069eb0562550c781b12a714fabb3b8284b7925c9f176ed5d0570ac8a05",
+    "observedContext": {
+      "corpusHashesSha256": "f7c8753334d5e7af63cc8c2bf946ed77ab777b8a79c114d09e574903da337bf4",
+      "engineHashesSha256": "f7dcec921cf9038c2270c3ea5372ed08e14e8d2efa64177c97c973d45ef8f3bc",
+      "hostImageId": "sha256:a86bc769b3ecdadc49297f021d948de76f6a0f6f55270d7324d5976e348119b6"
+    },
+    "observedDifferenceDigest": "0b1220069eb0562550c781b12a714fabb3b8284b7925c9f176ed5d0570ac8a05",
+    "reason": "Exact recorded graphical deviations reproduced; strict parity remains FAIL",
+    "sourceRunId": "49837115042",
+    "status": "PASS"
+  },
+  "stress": {
+    "finalLinearBytes": {
+      "max": 268435456,
+      "min": 268435456,
+      "n": 30,
+      "p50": 268435456,
+      "p95": 268435456
+    },
+    "initialLinearBytes": {
+      "max": 268435456,
+      "min": 268435456,
+      "n": 30,
+      "p50": 268435456,
+      "p95": 268435456
+    },
+    "profileCount": 30,
+    "profileTimingMs": {
+      "extractMs": {
+        "max": 0.2999999999301508,
+        "min": 0,
+        "n": 30,
+        "p50": 0.09999999997671694,
+        "p95": 0.19999999995343387
+      },
+      "fsSetupMs": {
+        "max": 127.19999999995343,
+        "min": 37.89999999990687,
+        "n": 30,
+        "p50": 41.90000000002328,
+        "p95": 118
+      },
+      "instantiateAndSetupMs": {
+        "max": 129.69999999995343,
+        "min": 40.09999999997672,
+        "n": 30,
+        "p50": 44.699999999953434,
+        "p95": 120.79999999993015
+      },
+      "mainMs": {
+        "max": 1078,
+        "min": 397.0999999999767,
+        "n": 30,
+        "p50": 426.0999999999767,
+        "p95": 482.4000000000233
+      }
+    },
+    "scope": "Actual WebAssembly.Memory.buffer.byteLength at callMain boundaries; final size is peak for nonshrinking unshared linear memory during successful callMain, not RSS or total JS heap. No retained memory or GC attribution.",
+    "status": "PASS",
+    "summary": {
+      "max": 621.4000000000233,
+      "min": 431.19999999995343,
+      "n": 1000,
+      "p50": 493.10000000009313,
+      "p95": 546.6999999999534
+    },
+    "totalElapsedMs": 495111.0999999987
+  },
+  "strictParity": "FAIL"
+}
