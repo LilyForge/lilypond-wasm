@@ -1,4 +1,4 @@
-# Status — 03 VFS and snapshot candidate
+# Status — phase 03 validated; CI runtime-cache candidate
 
 Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; same-host repeatability passed on run 48767604094; independent host reconstruction and remaining gates pending. Desktop repository unchanged.
 
@@ -6,12 +6,12 @@ Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 0
 
 | Criterion | State |
 |---|---|
-| Snapshot, diff, delete, rename, limits, controller recovery | PASS protocol + real cancellation/full replay — run 49791064154; new regression CI pending |
-| Real multifile, runtime integrity, isolation and synchronization byte counts | PASS — run 49791064154: multifile, delete, switch, runtime protection, dynamic includes and native MIDI equivalence; expanded mount/symlink tests pending |
-| Native equivalence for new fixtures, custom font selection, multipage, network isolation | Implemented native resource oracle and expanded browser gate — NOT RUN until new CI evidence |
-| Handoff to phase 04 | BLOCKED pending phase 03 evidence |
+| Snapshot, diff, delete, rename, limits, controller recovery | PASS protocol + real cancellation/full replay — runs 49791064154, 49803532582 |
+| Real multifile, runtime integrity, isolation and synchronization byte counts | PASS — runs 49791064154 and 49803532582: multifile, delete, switch, runtime protection, dynamic includes, native MIDI equivalence, mount/symlink tests |
+| Native equivalence for new fixtures, custom font selection, multipage, network isolation | PASS — run 49803532582, native 3-page font/image/bookpart oracle and actual Chrome warm-offline test |
+| Handoff to phase 04 | PASS within phase 03 scope; phase 04 not started pending CI cache validation |
 
-See `docs/reports/03-vfs-progetti-multifile.md`.
+See `docs/reports/03-vfs-progetti-multifile.md`. Phase 03 clean-build evidence retained. See `docs/adr/ci-runtime-cache.md` for the separate CI optimization; cold hydration and actual cross-run cache hit still pending.
 
 ## Phase 02
 

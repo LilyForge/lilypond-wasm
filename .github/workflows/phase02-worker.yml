@@ -2,18 +2,25 @@ name: Phase 02/03 worker and VFS
 on:
   push:
     branches: [main]
-    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', 'scripts/phase01/browser_test.py', '.github/workflows/phase02-worker.yml']
+    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', 'scripts/phase01/browser_test.py', 'scripts/ci/**', 'tests/test_engine_cache.py', 'build/**', 'patches/**', 'licenses/**', 'scripts/phase01/build.sh', 'scripts/phase01/driver.sh', 'scripts/phase01/inputs.py', 'scripts/phase01/adapt.py', 'scripts/phase01/sdk_config.py', 'scripts/phase01/manifest.py', 'scripts/phase01/compare.py', 'scripts/verify_phase00_lock.py', 'scripts/verify_inventory.py', '.github/workflows/phase02-worker.yml']
   pull_request:
     branches: [main]
-    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', 'scripts/phase01/browser_test.py', '.github/workflows/phase02-worker.yml']
+    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', 'scripts/phase01/browser_test.py', 'scripts/ci/**', 'tests/test_engine_cache.py', 'build/**', 'patches/**', 'licenses/**', 'scripts/phase01/build.sh', 'scripts/phase01/driver.sh', 'scripts/phase01/inputs.py', 'scripts/phase01/adapt.py', 'scripts/phase01/sdk_config.py', 'scripts/phase01/manifest.py', 'scripts/phase01/compare.py', 'scripts/verify_phase00_lock.py', 'scripts/verify_inventory.py', '.github/workflows/phase02-worker.yml']
   workflow_dispatch:
     inputs:
       real_engine:
-        description: Build candidate from pinned sources and test worker in Chrome
+        description: Test the actual source-built candidate in Chrome
         type: boolean
         default: true
+      force_clean_build:
+        description: Bypass engine cache and rebuild from pinned sources
+        type: boolean
+        default: false
 permissions:
   contents: read
+concurrency:
+  group: phase02-worker-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   protocol:
     runs-on: ubuntu-24.04
@@ -38,6 +45,8 @@ jobs:
     timeout-minutes: 120
     env:
       JOBS: '2'
+      ENGINE_CACHE: work/phase01-engine-cache
+      FORCE_CLEAN: ${{ github.event_name == 'workflow_dispatch' && inputs.force_clean_build }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -56,7 +65,47 @@ jobs:
         run: |
           bash scripts/phase01/driver.sh provision
           test "$(cat work/phase01-inputs/host-image.txt)" = 'sha256:a86bc769b3ecdadc49297f021d948de76f6a0f6f55270d7324d5976e348119b6'
-      - run: bash scripts/phase01/driver.sh build worker-1
+      - name: Compute exact source-engine cache key
+        id: engine-key
+        run: |
+          image=$(cat work/phase01-inputs/host-image.txt)
+          key=$(python3 scripts/ci/engine_cache.py key --image "$image" --jobs "$JOBS")
+          [[ "$key" =~ ^[a-f0-9]{64}$ ]]
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+      - name: Restore exact engine cache (trusted main only)
+        id: engine-cache
+        if: env.FORCE_CLEAN != 'true'
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: work/phase01-engine-cache
+          key: phase01-runtime-main-amd64-v1-${{ steps.engine-key.outputs.key }}
+      - name: Build source engine on miss or forced clean
+        if: steps.engine-cache.outputs.cache-hit != 'true'
+        run: |
+          bash scripts/phase01/driver.sh build worker-build
+          python3 scripts/ci/engine_cache.py pack --run work/phase01-runs/worker-build \
+            --cache "$ENGINE_CACHE" --key "${{ steps.engine-key.outputs.key }}" \
+            --image "$(cat work/phase01-inputs/host-image.txt)" --jobs "$JOBS" \
+            --commit "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+          # Retain clean build evidence, not the heavy scratch tree.
+          rm -rf work/phase01-runs/worker-build/{target,host,sdk,native,host-tools,home,reference,candidate}
+      - name: Verify and hydrate engine in pinned offline container
+        env:
+          CACHE_HIT: ${{ steps.engine-cache.outputs.cache-hit }}
+          CACHE_KEY: ${{ steps.engine-key.outputs.key }}
+        run: |
+          image=$(cat work/phase01-inputs/host-image.txt)
+          mode=cold
+          if [[ "$FORCE_CLEAN" == true ]]; then mode=forced; elif [[ "$CACHE_HIT" == true ]]; then mode=hit; fi
+          python3 scripts/ci/engine_cache.py verify --cache "$ENGINE_CACHE" --key "$CACHE_KEY" --image "$image" --jobs "$JOBS"
+          mkdir work/phase01-runs/worker-1
+          docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+            --cap-drop ALL --security-opt no-new-privileges -e HOME=/tmp \
+            -v "$PWD:/project:ro" -v "$PWD/work/phase01-inputs:/inputs:ro" \
+            -v "$PWD/$ENGINE_CACHE:/engine-cache:ro" -v "$PWD/work/phase01-runs/worker-1:/work:rw" \
+            "$image" python3 /project/scripts/ci/engine_cache.py hydrate \
+            --cache /engine-cache --run /work --inputs /inputs --key "$CACHE_KEY" \
+            --image "$image" --jobs "$JOBS" --mode "$mode"
       - run: bash scripts/phase01/driver.sh smoke worker-1
       - run: |
           bash scripts/phase02/stage.sh work/phase01-runs/worker-1/candidate work/phase02-browser
@@ -86,6 +135,12 @@ jobs:
           cp -a work/phase01-runs/worker-1/evidence/phase03-native/resources-project work/phase03-resources/fixtures/resources
           cp work/phase01-runs/worker-1/evidence/phase03-native/resources-expected.json work/phase03-resources/fixtures/resources/expected.json
           python3 scripts/phase01/browser_test.py work/phase03-resources work/phase03-resource-evidence --offline-after-preload
+      - name: Save tested exact-key runtime cache (trusted main only)
+        if: success() && env.FORCE_CLEAN != 'true' && steps.engine-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: work/phase01-engine-cache
+          key: phase01-runtime-main-amd64-v1-${{ steps.engine-key.outputs.key }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -95,7 +150,10 @@ jobs:
             work/phase03-evidence/**
             work/phase03-resource-evidence/**
             work/phase01-runs/worker-1/evidence/phase03-native/**
-            work/phase01-runs/worker-1/build.log
+            work/phase01-runs/worker-build/build.log
+            work/phase01-runs/worker-build/evidence/**/*.log
+            work/phase01-runs/worker-build/evidence/**/*.json
+            work/phase01-runs/worker-1/evidence/cache-provenance.json
             work/phase01-runs/worker-1/smoke.log
             work/phase01-runs/worker-1/candidate/dist/manifest.json
           if-no-files-found: warn
