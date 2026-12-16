@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "sourceRunId": "49837115042",
+  "sourceCommit": "1070628c91107bfc18b103d2378470fd0bd19ee2",
+  "sourceArtifactId": "17017764439",
+  "sourceArtifactSha256": "c73d5ae350255609990034398f0063ff49f4d084e81dba33b306e3dce69fad88",
+  "context": {
+    "engineHashesSha256": "f7dcec921cf9038c2270c3ea5372ed08e14e8d2efa64177c97c973d45ef8f3bc",
+    "corpusHashesSha256": "f7c8753334d5e7af63cc8c2bf946ed77ab777b8a79c114d09e574903da337bf4",
+    "hostImageId": "sha256:a86bc769b3ecdadc49297f021d948de76f6a0f6f55270d7324d5976e348119b6"
+  },
+  "differenceCount": 40,
+  "differenceDigest": "0b1220069eb0562550c781b12a714fabb3b8284b7925c9f176ed5d0570ac8a05",
+  "classification": [
+    {
+      "engine": "candidate",
+      "format": "svg",
+      "count": 12,
+      "reason": "Exact path outline and text inventories match native across every valid fixture; geometry and painting order differ. Not claimed visually identical; typographic metrics and layout remain open."
+    },
+    {
+      "engine": "reference",
+      "format": "svg",
+      "count": 12,
+      "reason": "Geometry and drawing order differ; released reference glyph outline path data also differs from the native-matching candidate."
+    },
+    {
+      "engine": "candidate",
+      "format": "pdf",
+      "count": 4,
+      "reason": "Chamber, orchestra and Scheme differ in 72dpi raster digest; contemporary differs in whitespace of extracted text. Independent local 144dpi render has max absolute gray difference normalized by native ink of about 0.013% on orchestra; no blanket tolerance."
+    },
+    {
+      "engine": "reference",
+      "format": "pdf",
+      "count": 12,
+      "reason": "Raster differences on all valid fixtures, contemporary also text whitespace. Retain all exact strict signatures."
+    }
+  ],
+  "strictParity": "FAIL",
+  "disposition": "Recorded observation, not acceptance of native parity or a release waiver. Regression gate only reproduces the exact strict mismatch fingerprint under the same corpus, engine assets and pinned host. A changed difference (including a partial improvement) requires explicit review; critical/MIDI failures never qualify."
+}

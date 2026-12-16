@@ -84,6 +84,34 @@ def outputs(directory, fmt):
     signature={'svg':svg_signature,'pdf':pdf_signature,'midi':midi_signature}[fmt]
     return [(p.stem,signature(p)) for p in paths]
 
+def signature_digest(value):
+    """Fingerprint the existing strict signature; do not normalize any new field."""
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, separators=(',',':'), sort_keys=True).encode()).hexdigest()
+
+def assess_review(report, review, context):
+    """Known baseline is evidence, not an absolute compatibility waiver.
+
+    Every changed signature, critical failure or context mismatch fails closed.
+    Strict status remains unchanged. A reviewed baseline cannot be auto-updated.
+    """
+    differences=report['differences']
+    if not differences:
+        return dict(status='PASS',reason='Strict native parity')
+    if any(d.get('severity')!='unclassified' or d.get('format') not in ('svg','pdf')
+           or not d.get('nativeSignatureSha256') or not d.get('engineSignatureSha256') for d in differences):
+        return dict(status='FAIL',reason='Critical, MIDI or non-fingerprinted difference')
+    rows=sorted([d['fixture'],d['format'],d['engine'],d['nativeSignatureSha256'],d['engineSignatureSha256']]
+                for d in differences)
+    digest=signature_digest(rows)
+    matches=(review.get('schemaVersion')==1 and context==review.get('context')
+             and len(rows)==review.get('differenceCount') and digest==review.get('differenceDigest'))
+    return dict(status='PASS' if matches else 'FAIL',
+                reason='Exact recorded graphical deviations reproduced; strict parity remains FAIL'
+                       if matches else 'Unreviewed change in deviations or environment; strict parity remains FAIL',
+                observedDifferenceDigest=digest, expectedDifferenceDigest=review.get('differenceDigest'),
+                observedContext=context, expectedContext=review.get('context'),
+                sourceRunId=review.get('sourceRunId'), differenceCount=len(rows))
+
 def compare(corpus,out):
     differences=[]; checks=[]
     for case in json.loads((corpus/'corpus.json').read_text()):
@@ -115,13 +143,24 @@ def compare(corpus,out):
                 for name in ('reference','candidate'):
                     if name in signatures and signatures[name]!=signatures['native']:
                         # Keep the full signatures for review; do not silently discard geometry or pixels.
-                        differences.append(dict(fixture=case['id'],format=fmt,engine=name,severity='unclassified',reason='Native signature differs'))
+                        differences.append(dict(fixture=case['id'],format=fmt,engine=name,severity='unclassified',reason='Native signature differs',
+                                                nativeSignatureSha256=signature_digest(signatures['native']),
+                                                engineSignatureSha256=signature_digest(signatures[name])))
                         (out/f'diff-{case["id"]}-{fmt}-{name}.json').write_text(json.dumps({'native':signatures['native'],name:signatures[name]},ensure_ascii=False))
     return dict(status='FAIL' if differences else 'PASS',checks=checks,differences=differences)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('corpus',type=Path);p.add_argument('out',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('corpus',type=Path);p.add_argument('out',type=Path);p.add_argument('--reviewed-baseline',type=Path);a=p.parse_args()
     result=compare(a.corpus,a.out)
+    result['strictParity']=result['status']
+    if a.reviewed_baseline:
+        review=json.loads(a.reviewed_baseline.read_text())
+        context={'engineHashesSha256':hashlib.sha256((a.out/'engines.sha256').read_bytes()).hexdigest(),
+                 'corpusHashesSha256':hashlib.sha256((a.out/'corpus.sha256').read_bytes()).hexdigest(),
+                 'hostImageId':json.loads((a.out/'engine-provenance.json').read_text())['hostImageId']}
+        result['regressionGate']=assess_review(result,review,context)
     (a.out/'comparison.json').write_text(json.dumps(result,indent=2))
     print(json.dumps(result['differences'],indent=2))
-    raise SystemExit(result['status']!='PASS')
+    if a.reviewed_baseline:
+        print(json.dumps({'strictParity':result['strictParity'],'regressionGate':result['regressionGate']},indent=2))
+    raise SystemExit((result['regressionGate']['status'] if a.reviewed_baseline else result['strictParity'])!='PASS')

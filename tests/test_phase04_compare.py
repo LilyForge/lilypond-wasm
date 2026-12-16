@@ -26,3 +26,21 @@ class Phase04Comparison(unittest.TestCase):
             self.assertNotEqual(a,sig('00903d4060803d0000ff2f00'))
             self.assertNotEqual(a,sig('00903c4030803c0000ff2f00'))
             with self.assertRaises(ValueError):sig('00903c40')
+
+
+    def test_exact_recorded_deviation_gate(self):
+        diff=dict(fixture='score',format='svg',engine='candidate',severity='unclassified',
+                  nativeSignatureSha256='a',engineSignatureSha256='b')
+        report=dict(status='FAIL',differences=[diff])
+        context={'hostImageId':'test'}
+        review=dict(schemaVersion=1,context=context,differenceCount=1,
+                    differenceDigest=m.signature_digest([['score','svg','candidate','a','b']]))
+        self.assertEqual(m.assess_review(report,review,context)['status'],'PASS')
+        self.assertEqual(report['status'],'FAIL')
+        for change in (dict(engineSignatureSha256='c'),dict(nativeSignatureSha256='c'),
+                       dict(severity='critical'),dict(format='midi'),dict(fixture='other')):
+            altered=dict(report,differences=[dict(diff,**change)])
+            self.assertEqual(m.assess_review(altered,review,context)['status'],'FAIL')
+        self.assertEqual(m.assess_review(report,review,{'hostImageId':'other'})['status'],'FAIL')
+        self.assertEqual(m.assess_review(dict(report,differences=[diff,diff]),review,context)['status'],'FAIL')
+        self.assertEqual(m.assess_review(dict(report,differences=[]),review,context)['status'],'PASS')
