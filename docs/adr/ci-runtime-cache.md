@@ -1,6 +1,6 @@
 # ADR — exact-input source-engine cache for worker CI
 
-Status: cold build, hydration, full regression and cache save PASS; independent cache-hit run pending.
+Status: cold build, hydration, full regression and cache save PASS; independent cache-hit run PASS.
 
 The phase 01 reproducibility workflow is unchanged: always clean builds, no engine-cache restore. Phase 02/03 integration CI may reuse only source-built candidate assets. The cache key binds schema, linux/amd64, validated immutable host image ID, JOBS, tracked Git paths/modes/blob IDs for the entire build/patch/license input closure and explicit build/validation scripts. JS/TS compiler wrapper, fixtures and test-harness changes do not affect it. No prefix/fallback restore keys. Only the trusted main actual-worker job reads/writes; save only after all real tests pass. No untrusted PR cache writers. Cache entries are evictable and immutable; a miss runs a clean source build. Invalid content fails closed. Manual force_clean_build bypasses runtime restore and save, still executes all tests. To replace a corrupt cache, delete its entry or intentionally bump schema/key namespace after investigation.
 
@@ -13,3 +13,6 @@ Cost: host-image and input download/verification still occur every run, even on 
 ## Cold validation — PASS
 
 [Run 49813288955](https://github.com/LilyForge/lilypond-wasm/actions/runs/49813288955), commit `40d3532db6564022ff1ad15538badee58ef95221`, actual-worker job 153475932485: 38m11s total, 31,609,681 bytes packed and verified, hydrated in the offline host with mode cold. All original native/Node/Chrome tests, 3-page native resource oracle and warm-offline test passed. GitHub cache save confirmed exact key `phase01-runtime-main-amd64-v1-48edc83b52f4586a64fa750147ca8ef4be18a8e703039bb8cb0ce22d20b3d370`. Next push changes tests/docs only, not the input closure; expected same key, skip source build, run every real test, record origin 49813288955. No hit timing claim before evidence.
+
+## Cache-hit validation — PASS
+[Run 49822329174](https://github.com/LilyForge/lilypond-wasm/actions/runs/49822329174): restore succeeded, source engine build skipped, hydration and all real tests succeeded. Cache save skipped on hit. Phase 04 uses the same cache, without changing its input closure.

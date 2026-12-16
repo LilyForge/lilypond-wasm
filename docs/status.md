@@ -1,6 +1,9 @@
-# Status — phase 03 validated; CI runtime-cache candidate
+# Status — phase 04 implementation candidate; real gate pending
 
 Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; same-host repeatability passed on run 48767604094; independent host reconstruction and remaining gates pending. Desktop repository unchanged.
+
+## Phase 04
+Corpus, native/Node harness, strict comparator and initial Chrome benchmark implemented; CI evidence NOT RUN at commit time. No optimization or release claims. See `docs/reports/04-compatibilita-e-benchmark.md`. Full browser comparison, cold cache protocol, memory profiling, stress and point-and-click remain open.
 
 ## Phase 03
 
@@ -9,9 +12,9 @@ Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 0
 | Snapshot, diff, delete, rename, limits, controller recovery | PASS protocol + real cancellation/full replay — runs 49791064154, 49803532582 |
 | Real multifile, runtime integrity, isolation and synchronization byte counts | PASS — runs 49791064154 and 49803532582: multifile, delete, switch, runtime protection, dynamic includes, native MIDI equivalence, mount/symlink tests |
 | Native equivalence for new fixtures, custom font selection, multipage, network isolation | PASS — run 49803532582, native 3-page font/image/bookpart oracle and actual Chrome warm-offline test |
-| Handoff to phase 04 | PASS within phase 03 scope; phase 04 not started pending CI cache validation |
+| Handoff to phase 04 | PASS within phase 03 scope; phase 04 started after cache-hit validation |
 
-See `docs/reports/03-vfs-progetti-multifile.md`. Phase 03 clean-build evidence retained. See `docs/adr/ci-runtime-cache.md` for the separate CI optimization; cold build, hydration and cache save PASS on run 49813288955; actual cross-run cache hit still pending.
+See `docs/reports/03-vfs-progetti-multifile.md`. Phase 03 clean-build evidence retained. See `docs/adr/ci-runtime-cache.md` for the separate CI optimization; cold build, hydration and cache save PASS on run 49813288955; cross-run cache hit PASS on run 49822329174 (source build skipped; all real tests passed).
 
 ## Phase 02
 

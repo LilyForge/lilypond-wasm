@@ -1,11 +1,11 @@
-name: Phase 02/03 worker and VFS
+name: Phase 02/03/04 worker, VFS and equivalence
 on:
   push:
     branches: [main]
-    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', 'scripts/phase01/browser_test.py', 'scripts/ci/**', 'tests/test_engine_cache.py', 'build/**', 'patches/**', 'licenses/**', 'scripts/phase01/build.sh', 'scripts/phase01/driver.sh', 'scripts/phase01/inputs.py', 'scripts/phase01/adapt.py', 'scripts/phase01/sdk_config.py', 'scripts/phase01/manifest.py', 'scripts/phase01/compare.py', 'scripts/verify_phase00_lock.py', 'scripts/verify_inventory.py', '.github/workflows/phase02-worker.yml']
+    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', 'scripts/phase04/**', 'tests/phase04/**', 'tests/test_phase04_compare.py', 'scripts/phase01/browser_test.py', 'scripts/ci/**', 'tests/test_engine_cache.py', 'build/**', 'patches/**', 'licenses/**', 'scripts/phase01/build.sh', 'scripts/phase01/driver.sh', 'scripts/phase01/inputs.py', 'scripts/phase01/adapt.py', 'scripts/phase01/sdk_config.py', 'scripts/phase01/manifest.py', 'scripts/phase01/compare.py', 'scripts/verify_phase00_lock.py', 'scripts/verify_inventory.py', '.github/workflows/phase02-worker.yml']
   pull_request:
     branches: [main]
-    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', 'scripts/phase01/browser_test.py', 'scripts/ci/**', 'tests/test_engine_cache.py', 'build/**', 'patches/**', 'licenses/**', 'scripts/phase01/build.sh', 'scripts/phase01/driver.sh', 'scripts/phase01/inputs.py', 'scripts/phase01/adapt.py', 'scripts/phase01/sdk_config.py', 'scripts/phase01/manifest.py', 'scripts/phase01/compare.py', 'scripts/verify_phase00_lock.py', 'scripts/verify_inventory.py', '.github/workflows/phase02-worker.yml']
+    paths: ['packages/compiler/**', 'scripts/phase02/**', 'tests/phase02/**', 'tests/phase03/**', 'scripts/phase03/**', 'scripts/phase04/**', 'tests/phase04/**', 'tests/test_phase04_compare.py', 'scripts/phase01/browser_test.py', 'scripts/ci/**', 'tests/test_engine_cache.py', 'build/**', 'patches/**', 'licenses/**', 'scripts/phase01/build.sh', 'scripts/phase01/driver.sh', 'scripts/phase01/inputs.py', 'scripts/phase01/adapt.py', 'scripts/phase01/sdk_config.py', 'scripts/phase01/manifest.py', 'scripts/phase01/compare.py', 'scripts/verify_phase00_lock.py', 'scripts/verify_inventory.py', '.github/workflows/phase02-worker.yml']
   workflow_dispatch:
     inputs:
       real_engine:
@@ -34,8 +34,8 @@ jobs:
           python3 scripts/verify_phase00_lock.py
           node --test tests/phase02/*.test.mjs tests/phase03/*.test.mjs
           npx --yes --package typescript@5.8.3 tsc --strict --noEmit --target ES2022 --module nodenext --lib ES2022,DOM packages/compiler/contract.ts packages/compiler/index.d.mts tests/phase02/consumer.mts
-          for f in packages/compiler/*.mjs scripts/phase02/*.mjs scripts/phase03/*.mjs; do node --check "$f"; done
-          bash -n scripts/phase02/stage.sh scripts/phase03/native.sh
+          for f in packages/compiler/*.mjs scripts/phase02/*.mjs scripts/phase03/*.mjs scripts/phase04/*.mjs; do node --check "$f"; done
+          bash -n scripts/phase02/stage.sh scripts/phase03/native.sh scripts/phase04/run.sh
           python3 -m py_compile scripts/phase01/browser_test.py scripts/phase03/prepare_resources.py scripts/phase03/resource_oracle.py
           python3 scripts/phase03/prepare_resources.py "$RUNNER_TEMP/phase03-resource-check"
   actual-worker:
@@ -135,6 +135,25 @@ jobs:
           cp -a work/phase01-runs/worker-1/evidence/phase03-native/resources-project work/phase03-resources/fixtures/resources
           cp work/phase01-runs/worker-1/evidence/phase03-native/resources-expected.json work/phase03-resources/fixtures/resources/expected.json
           python3 scripts/phase01/browser_test.py work/phase03-resources work/phase03-resource-evidence --offline-after-preload
+      - name: Phase 04 native and Node equivalence evidence
+        run: |
+          image=$(cat work/phase01-inputs/host-image.txt)
+          docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+            --cap-drop ALL --security-opt no-new-privileges -e HOME=/work/home \
+            -v "$PWD:/project:ro" -v "$PWD/work/phase01-runs/worker-1:/work:rw" \
+            "$image" bash /project/scripts/phase04/run.sh
+      - name: Phase 04 actual browser initial benchmark
+        run: |
+          bash scripts/phase02/stage.sh work/phase01-runs/worker-1/candidate work/phase04-browser
+          cp scripts/phase04/browser.mjs work/phase04-browser/browser.mjs
+          python3 scripts/phase01/browser_test.py work/phase04-browser work/phase04-browser-evidence
+      - name: Phase 04 equivalence gate
+        run: |
+          image=$(cat work/phase01-inputs/host-image.txt)
+          docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+            --cap-drop ALL --security-opt no-new-privileges \
+            -v "$PWD:/project:ro" -v "$PWD/work/phase01-runs/worker-1:/work:rw" \
+            "$image" python3 /project/scripts/phase04/compare.py /project/tests/phase04 /work/evidence/phase04
       - name: Save tested exact-key runtime cache (trusted main only)
         if: success() && env.FORCE_CLEAN != 'true' && steps.engine-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684
@@ -149,6 +168,8 @@ jobs:
             work/phase02-evidence/**
             work/phase03-evidence/**
             work/phase03-resource-evidence/**
+            work/phase04-browser-evidence/**
+            work/phase01-runs/worker-1/evidence/phase04/**
             work/phase01-runs/worker-1/evidence/phase03-native/**
             work/phase01-runs/worker-build/build.log
             work/phase01-runs/worker-build/evidence/**/*.log

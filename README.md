@@ -2,6 +2,10 @@
 
 Browser-native GNU LilyPond engine for LilyForge: local compilation, mobile-first (iPadOS, then Android), offline after verified asset installation. Desktop LilyForge remains unchanged. Phase 01 candidate builds and smoke tests passed in CI; phase 02 supplies a browser Worker API candidate. No release.
 
+## Phase 04 — compatibility and benchmark candidate
+
+Original fixture corpus in `tests/phase04/`, native/Node comparator and Chrome benchmark in `scripts/phase04/`. The integration workflow runs these on the validated cached engine; raw evidence is retained in the CI artifact. Run comparator mutation tests with `python3 -m unittest discover -s tests -p test_phase04_compare.py -v`. See [phase 04 report](docs/reports/04-compatibilita-e-benchmark.md). Gate pending; no optimization or release.
+
 ## Phase 03 — multifile project synchronization candidate
 
 Opt into differential synchronization by passing `projectId` and `revision` with the existing complete `files` snapshot. The caller retains authoritative content; the worker receives only changed bytes for a consecutive job of the same project, plus deletion metadata. The first job, project switch or worker reset replays the full snapshot. This is not incremental engraving. Results include `synchronization` payload counters on acknowledged jobs. Paths are case-sensitive POSIX NFC; binary files use Uint8Array. For custom TTF/OTF resources, include the file in the snapshot and register it in the source with native LilyPond, e.g. `#(ly:font-config-add-font (ly:find-file "fonts/MyFont.ttf" #t))`. The bundled font configuration is reused per fresh instance; PNG works with SVG/Cairo PDF, not an arbitrary image conversion service. Font/image/bookpart and warm-offline tests passed on clean-build run 49803532582; full security validation remains open.

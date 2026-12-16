@@ -1,0 +1,173 @@
+[
+  {
+    "id": "monody",
+    "entry": "main.ly",
+    "files": [
+      "main.ly"
+    ],
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "expect": "success"
+  },
+  {
+    "id": "piano",
+    "entry": "main.ly",
+    "files": [
+      "main.ly"
+    ],
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "expect": "success"
+  },
+  {
+    "id": "quartet",
+    "entry": "main.ly",
+    "files": [
+      "main.ly"
+    ],
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "expect": "success"
+  },
+  {
+    "id": "chamber",
+    "entry": "main.ly",
+    "files": [
+      "main.ly"
+    ],
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "expect": "success"
+  },
+  {
+    "id": "orchestra",
+    "entry": "main.ly",
+    "files": [
+      "main.ly"
+    ],
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "expect": "success",
+    "multipage": true
+  },
+  {
+    "id": "rhythm",
+    "entry": "main.ly",
+    "files": [
+      "main.ly"
+    ],
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "expect": "success"
+  },
+  {
+    "id": "contemporary",
+    "entry": "main.ly",
+    "files": [
+      "main.ly"
+    ],
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "expect": "success"
+  },
+  {
+    "id": "unicode",
+    "entry": "main.ly",
+    "files": [
+      "main.ly"
+    ],
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "expect": "success"
+  },
+  {
+    "id": "book",
+    "entry": "main.ly",
+    "files": [
+      "main.ly"
+    ],
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "expect": "success",
+    "multipage": true
+  },
+  {
+    "id": "includes",
+    "entry": "main.ly",
+    "files": [
+      "main.ly",
+      "music.ily",
+      "notes.ily"
+    ],
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "expect": "success"
+  },
+  {
+    "id": "scheme",
+    "entry": "main.ly",
+    "files": [
+      "main.ly"
+    ],
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "expect": "success"
+  },
+  {
+    "id": "warning",
+    "entry": "main.ly",
+    "files": [
+      "main.ly"
+    ],
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "expect": "warning"
+  },
+  {
+    "id": "invalid",
+    "entry": "main.ly",
+    "files": [
+      "main.ly"
+    ],
+    "formats": [
+      "svg"
+    ],
+    "expect": "error"
+  }
+]
