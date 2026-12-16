@@ -4,11 +4,13 @@ export function protectRuntime(FS){
   const denied=()=>{throw new FS.ErrnoError(69);}; // Emscripten EROFS
   const root=FS.lookupPath('/').node;
   const protectedNames=new Set(['lilypond','guile','fonts.conf']);
+  // Keep the writable workspace/output mounts anchored without sealing their contents.
+  const anchoredNames=new Set([...protectedNames,'input','output']);
   const rootOps=root.node_ops;
   root.node_ops={...rootOps,
-    rename(old,dir,name){if(protectedNames.has(old.name)||dir===root&&protectedNames.has(name))denied();return rootOps.rename(old,dir,name);},
-    unlink(parent,name){if(protectedNames.has(name))denied();return rootOps.unlink(parent,name);},
-    rmdir(parent,name){if(protectedNames.has(name))denied();return rootOps.rmdir(parent,name);}
+    rename(old,dir,name){if(anchoredNames.has(old.name)||dir===root&&anchoredNames.has(name))denied();return rootOps.rename(old,dir,name);},
+    unlink(parent,name){if(anchoredNames.has(name))denied();return rootOps.unlink(parent,name);},
+    rmdir(parent,name){if(anchoredNames.has(name))denied();return rootOps.rmdir(parent,name);}
   };
   function seal(path){
     const node=FS.lookupPath(path,{follow:false}).node;
@@ -34,7 +36,7 @@ export function protectRuntime(FS){
     const source=FS.lookupPath(from,{follow:false}).node;
     const parent=FS.lookupPath(to,{parent:true}).node;
     const name=to.split('/').filter(Boolean).at(-1);
-    if(protectedNode(source)||protectedNode(parent)||parent===root&&protectedNames.has(name))denied();
+    if(protectedNode(source)||protectedNode(parent)||source.parent===root&&anchoredNames.has(source.name)||parent===root&&anchoredNames.has(name))denied();
     return rename.call(FS,from,to);
   };
   for(const name of protectedNames)seal('/'+name);

@@ -10,3 +10,12 @@ cd /project/tests/phase03/fixtures/dynamic
 "$NATIVE" -dno-point-and-click -I . --svg -o "$out/score" scores/main.ly 2>&1 | tee "$out/compile.log"
 python3 /project/scripts/phase01/validate_outputs.py --midi "$out"
 test -s "$out/score.svg"
+
+# Native oracle for original binary resources, Scheme helper, pages and bookpart.
+project="$out/resources-project"
+python3 /project/scripts/phase03/prepare_resources.py "$project"
+mkdir -p "$out/resources-svg" "$out/resources-pdf"
+cd "$project"
+"$NATIVE" -dno-point-and-click -I . --svg -o "$out/resources-svg/score" main.ly 2>&1 | tee "$out/resources-svg/compile.log"
+"$NATIVE" -dno-point-and-click -I . -dbackend=cairo --pdf -o "$out/resources-pdf/score" main.ly 2>&1 | tee "$out/resources-pdf/compile.log"
+python3 /project/scripts/phase03/resource_oracle.py "$out"

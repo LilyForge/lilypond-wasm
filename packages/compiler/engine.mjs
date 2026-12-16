@@ -44,11 +44,12 @@ export async function runJob(engine,r){
   // Separate passes preserve LilyPond native SVG rather than requesting Cairo SVG.
   const passes=r.formats.filter(f=>f!=='midi');if(!passes.length)passes.push('midi');
   for(const format of passes){
-    let code=0,rejectInstantiation;const failed=new Promise((_,reject)=>{rejectInstantiation=reject;});
+    let code=0,rejectInstantiation,outputRoot;const failed=new Promise((_,reject)=>{rejectInstantiation=reject;});
     const mod=await Promise.race([engine.factory({instantiateWasm(imports,receive){WebAssembly.instantiate(engine.wasmModule,imports).then(receive).catch(rejectInstantiation);return {};},print:log,printErr:log,onExit:c=>{code=c;},preRun:[m=>{
       const write=(path,bytes)=>{m.FS.mkdirTree(path.slice(0,path.lastIndexOf('/'))||'/');m.FS.writeFile(path,bytes);};
       for(const [path,bytes] of engine.assets)write(path,bytes);for(const f of r.files)write('/input/'+f.path,f.bytes);
       for(const path of ['/output','/tmp/fontconfig','/lilypond/lib','/home/wasm'])m.FS.mkdirTree(path);
+      outputRoot=m.FS.lookupPath('/output',{follow:false}).node;
       protectRuntime(m.FS);
       Object.assign(m.ENV,{LILYPOND_DATADIR:'/lilypond',LILYPOND_LIBDIR:'/lilypond/lib',GUILE_LOAD_PATH:'/guile/share/3.0',GUILE_LOAD_COMPILED_PATH:'/guile/ccache',GUILE_AUTO_COMPILE:'0',FONTCONFIG_FILE:'/fonts.conf',HOME:'/home/wasm',TMPDIR:'/tmp',LANG:'C.UTF-8'});m.FS.chdir('/input');
     }]}),failed]);
@@ -60,6 +61,8 @@ export async function runJob(engine,r){
     try{const c=mod.callMain(args);if(typeof c==='number')code=c;}catch(e){if(e?.name!=='ExitStatus')throw e;code=e.status;}
     if(overflow)throw err('resource','Compiler log limit exceeded (result discarded)');
     if(code!==0){exitCode=code;return {status:'failed',errorKind:'compile',exitCode,logs,artifacts:[]};}
+    // Reject replacement of the mount itself as well as symlink/non-regular leaves.
+    if(mod.FS.lookupPath('/output',{follow:false}).node!==outputRoot||!mod.FS.isDir(mod.FS.lstat('/output').mode))throw err('io','Output root replaced');
     // No directory walking outside the dedicated output root; symlinks rejected.
     for(const name of mod.FS.readdir('/output').sort()){
       if(name==='.'||name==='..')continue;relativePath(name);const path='/output/'+name,stat=mod.FS.lstat(path);if(!mod.FS.isFile(stat.mode))throw err('io','Unexpected non-regular output');

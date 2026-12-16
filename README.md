@@ -4,7 +4,7 @@ Browser-native GNU LilyPond engine for LilyForge: local compilation, mobile-firs
 
 ## Phase 03 — multifile project synchronization candidate
 
-Opt into differential synchronization by passing `projectId` and `revision` with the existing complete `files` snapshot. The caller retains authoritative content; the worker receives only changed bytes for a consecutive job of the same project, plus deletion metadata. The first job, project switch or worker reset replays the full snapshot. This is not incremental engraving. Results include `synchronization` payload counters on acknowledged jobs. Paths are case-sensitive POSIX NFC; binary files use Uint8Array. Custom font selection and full security validation remain open.
+Opt into differential synchronization by passing `projectId` and `revision` with the existing complete `files` snapshot. The caller retains authoritative content; the worker receives only changed bytes for a consecutive job of the same project, plus deletion metadata. The first job, project switch or worker reset replays the full snapshot. This is not incremental engraving. Results include `synchronization` payload counters on acknowledged jobs. Paths are case-sensitive POSIX NFC; binary files use Uint8Array. For custom TTF/OTF resources, include the file in the snapshot and register it in the source with native LilyPond, e.g. `#(ly:font-config-add-font (ly:find-file "fonts/MyFont.ttf" #t))`. The bundled font configuration is reused per fresh instance; PNG works with SVG/Cairo PDF, not an arbitrary image conversion service. Expanded font/image/bookpart and offline tests are pending CI; full security validation remains open.
 
 ```sh
 node --test tests/phase02/*.test.mjs tests/phase03/*.test.mjs

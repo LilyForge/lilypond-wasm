@@ -11,7 +11,7 @@ def call(base,path,method='GET',body=None):
     with urllib.request.urlopen(req,timeout=240) as r: return json.load(r)['value']
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('root',type=Path);p.add_argument('evidence',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('root',type=Path);p.add_argument('evidence',type=Path);p.add_argument('--offline-after-preload',action='store_true');a=p.parse_args()
     driver=shutil.which('chromedriver'); browser=shutil.which('google-chrome') or shutil.which('chromium')
     if not driver or not browser: raise SystemExit('BLOCKED: install matched Chromium/Chrome and ChromeDriver')
     a.evidence.mkdir(parents=True,exist_ok=True)
@@ -35,12 +35,17 @@ def main():
             sid=version['sessionId']; path='/session/'+sid
             call(base,path+'/timeouts','POST',{'pageLoad':240000,'script':240000})
             call(base,path+'/url','POST',{'url':f'http://127.0.0.1:{sp}/browser.html'})
-            deadline=time.monotonic()+300
+            deadline=time.monotonic()+300; offline=False
             while time.monotonic()<deadline:
-                result=call(base,path+'/execute/sync','POST',{'script':'const e=document.getElementById("result");return {status:e?.dataset.status,text:e?.textContent};','args':[]})
+                result=call(base,path+'/execute/sync','POST',{'script':'const e=document.getElementById("result");return {status:e?.dataset.status,text:e?.textContent,network:e?.dataset.network};','args':[]})
+                if a.offline_after_preload and not offline and result.get('network')=='ready':
+                    server.terminate();server.wait(timeout=10);offline=True
+                    call(base,path+'/execute/sync','POST',{'script':'document.getElementById("result").dataset.network="offline";','args':[]})
+                    print('Static HTTP server stopped after Worker preload')
                 if result.get('status') in ('PASS','FAIL'):
                     (a.evidence/'browser.json').write_text(json.dumps({'capabilities':version['capabilities'],'result':json.loads(result['text'])},indent=2))
                     if result['status']!='PASS': raise RuntimeError(result['text'])
+                    if a.offline_after_preload and not offline: raise RuntimeError('Offline handshake not exercised')
                     print('Actual browser smoke PASS');return
                 time.sleep(1)
             raise RuntimeError('Browser smoke timed out')
@@ -48,5 +53,6 @@ def main():
             if sid:
                 try: call(base,'/session/'+sid,'DELETE')
                 except OSError: pass
-            for child in (proc,server): child.terminate(); child.wait(timeout=10)
+            for child in (proc,server):
+                if child.poll() is None: child.terminate(); child.wait(timeout=10)
 if __name__=='__main__': main()
