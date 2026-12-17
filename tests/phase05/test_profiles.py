@@ -10,12 +10,16 @@ class Profiles(unittest.TestCase):
         self.source='export CFLAGS="-O2 -fwasm-exceptions"\n'+LINK+' \\\n'+GC+' \\\n'+MEMORY+'\n'
 
     def test_exact_baseline(self): self.assertEqual(recipe(self.source,'baseline'),self.source)
-    def test_single_factor(self):
+    def test_controlled_profiles(self):
         for p,(opt,mem) in PROFILES.items():
             got=recipe(self.source,p)
             self.assertEqual(got,self.source.replace(LINK,LINK.replace('-O2',opt)).replace(MEMORY,MEMORY.replace('256MB',mem)))
             self.assertIn(GC,got)
             self.assertIn('CFLAGS="-O2 -fwasm-exceptions"',got)
+    def test_combined_profile(self):
+        self.assertEqual(PROFILES['oz-memory-128'], ('-Oz', '128MB'))
+        self.assertIn('-sINITIAL_MEMORY=128MB', recipe(self.source, 'oz-memory-128'))
+        self.assertIn('em++ -Oz', recipe(self.source, 'oz-memory-128'))
     def test_reject_drift(self):
         for anchor in (LINK,MEMORY,GC):
             with self.assertRaises(ValueError):recipe(self.source.replace(anchor,''),'link-o3')
