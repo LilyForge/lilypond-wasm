@@ -1,6 +1,9 @@
 name: Phase 07 Pages demo
 on:
   workflow_dispatch:
+  push:
+    branches: [phase07-preview]
+    paths: ['.github/workflows/phase07-pages.yml']
 permissions:
   contents: read
   actions: read
