@@ -1,0 +1,205 @@
+{
+  "capabilities": {
+    "acceptInsecureCerts": false,
+    "browserName": "chrome",
+    "browserVersion": "158.0.8127.88",
+    "chrome": {
+      "chromedriverVersion": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+      "userDataDir": "/tmp/org.chromium.Chromium.scoped_dir.Jyzufc"
+    },
+    "fedcm:accounts": true,
+    "goog:chromeOptions": {
+      "debuggerAddress": "localhost:42731"
+    },
+    "goog:processID": 2365,
+    "networkConnectionEnabled": false,
+    "pageLoadStrategy": "normal",
+    "platformName": "linux",
+    "proxy": {},
+    "setWindowRect": true,
+    "strictFileInteractability": false,
+    "timeouts": {
+      "implicit": 0,
+      "pageLoad": 300000,
+      "script": 30000
+    },
+    "unhandledPromptBehavior": "dismiss and notify",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "webauthn:extension:cmtgKey": true,
+    "webauthn:extension:credBlob": true,
+    "webauthn:extension:largeBlob": true,
+    "webauthn:extension:minPinLength": true,
+    "webauthn:extension:prf": true,
+    "webauthn:virtualAuthenticators": true
+  },
+  "result": {
+    "checks": [
+      "unsafe SVG elements and attributes removed",
+      "external use removed",
+      "external paint removed",
+      "only generated source location retained",
+      "compile: succeeded \u2014 2417 ms",
+      "real compiler phase timings",
+      "timing: instantiateAndSetupMs",
+      "timing: fsSetupMs",
+      "timing: mainMs",
+      "timing: extractMs",
+      "first worker cold",
+      "compile: succeeded \u2014 945 ms",
+      "real compiler phase timings",
+      "timing: instantiateAndSetupMs",
+      "timing: fsSetupMs",
+      "timing: mainMs",
+      "timing: extractMs",
+      "unchanged source retains worker",
+      "compile: succeeded \u2014 906 ms",
+      "real compiler phase timings",
+      "timing: instantiateAndSetupMs",
+      "timing: fsSetupMs",
+      "timing: mainMs",
+      "timing: extractMs",
+      "edited source retains worker",
+      "edited note changes rendered output",
+      {
+        "performance": {
+          "cold": {
+            "revision": "1",
+            "format": "svg",
+            "status": "succeeded",
+            "elapsedMs": 2417,
+            "clickToResultMs": 2428,
+            "synchronization": {
+              "mode": "full",
+              "inputBytes": 65,
+              "transferredBytes": 65,
+              "changedFiles": 1,
+              "removedFiles": 0
+            },
+            "linearMemory": {
+              "peakBytes": 134217728
+            },
+            "timings": {
+              "workerWasReady": false,
+              "preloadMs": 553.1000000000058,
+              "workerJobMs": 1862.8000000000175,
+              "passes": [
+                {
+                  "format": "svg",
+                  "instantiateAndSetupMs": 222.20000000001164,
+                  "fsSetupMs": 169.60000000000582,
+                  "mainMs": 1639.6999999999825,
+                  "extractMs": 0.3000000000174623,
+                  "initialLinearBytes": 134217728,
+                  "finalLinearBytes": 134217728
+                }
+              ]
+            },
+            "firstSvgMountedMs": 2436,
+            "svgMountMs": 2
+          },
+          "untouched": {
+            "revision": "2",
+            "format": "svg",
+            "status": "succeeded",
+            "elapsedMs": 945,
+            "clickToResultMs": 946,
+            "synchronization": {
+              "mode": "diff",
+              "inputBytes": 65,
+              "transferredBytes": 0,
+              "changedFiles": 0,
+              "removedFiles": 0
+            },
+            "linearMemory": {
+              "peakBytes": 134217728
+            },
+            "timings": {
+              "workerWasReady": true,
+              "preloadMs": 0,
+              "workerJobMs": 944.2999999999884,
+              "passes": [
+                {
+                  "format": "svg",
+                  "instantiateAndSetupMs": 82.79999999998836,
+                  "fsSetupMs": 74.60000000000582,
+                  "mainMs": 861.1000000000058,
+                  "extractMs": 0.10000000000582077,
+                  "initialLinearBytes": 134217728,
+                  "finalLinearBytes": 134217728
+                }
+              ]
+            },
+            "firstSvgMountedMs": 948,
+            "svgMountMs": 1
+          },
+          "edited": {
+            "revision": "4",
+            "format": "svg",
+            "status": "succeeded",
+            "elapsedMs": 906,
+            "clickToResultMs": 906,
+            "synchronization": {
+              "mode": "diff",
+              "inputBytes": 65,
+              "transferredBytes": 65,
+              "changedFiles": 1,
+              "removedFiles": 0
+            },
+            "linearMemory": {
+              "peakBytes": 134217728
+            },
+            "timings": {
+              "workerWasReady": true,
+              "preloadMs": 0.10000000000582077,
+              "workerJobMs": 905.3000000000175,
+              "passes": [
+                {
+                  "format": "svg",
+                  "instantiateAndSetupMs": 77.89999999999418,
+                  "fsSetupMs": 72.20000000001164,
+                  "mainMs": 827.1000000000058,
+                  "extractMs": 0.10000000000582077,
+                  "initialLinearBytes": 134217728,
+                  "finalLinearBytes": 134217728
+                }
+              ]
+            },
+            "firstSvgMountedMs": 910,
+            "svgMountMs": 1
+          }
+        }
+      },
+      "compile: succeeded \u2014 984 ms",
+      "multiple pages",
+      "point-and-click focuses source",
+      "source selection",
+      "pdf: succeeded \u2014 765 ms",
+      "pdf downloads",
+      "pdf signature",
+      "svg: succeeded \u2014 1058 ms",
+      "svg downloads",
+      "svg signature",
+      "public SVG without source links",
+      "svg signature",
+      "public SVG without source links",
+      "midi: succeeded \u2014 710 ms",
+      "midi downloads",
+      "midi signature",
+      "compile: succeeded-with-warnings \u2014 948 ms",
+      "included file selected",
+      "included source restored",
+      "included note selected: {\"href\":\"textedit:///input/melody.ily:1:22:26\",\"start\":23,\"end\":24,\"selected\":\"c\"}",
+      "compile: succeeded-with-warnings \u2014 1952 ms",
+      "long score page count",
+      "initial viewport mounts subset",
+      {
+        "virtualization": {
+          "pages": 12,
+          "initialMounted": 3,
+          "finalMounted": 3,
+          "elapsedMs": 2105
+        }
+      }
+    ]
+  }
+}

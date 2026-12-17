@@ -68,3 +68,15 @@ No performance improvement claimed beyond removal of manual debounce;
 production/mobile readiness remains blocked. Candidate -Oz/128 MiB,
 fresh instance isolation, prior native graphical parity, offline, security,
 memory retention and physical device gates remain unchanged.
+
+### CI empirical review — 2026-12-17
+
+[Fast acceptance 50149387455](https://github.com/LilyForge/lilypond-wasm/actions/runs/50149387455) at fc77c38: controller regressions 20/20 PASS and real headless Chrome 158 Linux browser acceptance PASS. [Pages 50149387474](https://github.com/LilyForge/lilypond-wasm/actions/runs/50149387474) completed successfully. Full inherited rebuild 50149387434 pending at review. Raw browser evidence saved as `benchmarks/archives/50149387455/browser.json` (artifact 17160441312).
+
+| Scenario | Compile elapsed ms | Worker ready | Preload ms | Instance/setup ms | Native main ms | First SVG mounted ms |
+|---|---:|---|---:|---:|---:|---:|
+| cold | 2417 | false | 553.1 | 222.2 | 1639.7 | 2436 |
+| untouched | 945 | true | 0.0 | 82.8 | 861.1 | 948 |
+| edited | 906 | true | 0.1 | 77.9 | 827.1 | 910 |
+
+Single observed trial per scenario; edited and unchanged both retained the worker; edited SVG differed. The native main dominated the two warm trials. This neither reproduces nor resolves the reported mobile 4–5 s latency. All observed jobs allocated 128 MiB linear memory. Physical-device edited-source gate remains NOT ACCEPTED pending measured remediation; no release or progression claim.
