@@ -3,6 +3,9 @@ const $=id=>document.getElementById(id);
 const source=$('source'),pages=$('pages'),downloads=$('downloads');
 const scheduler=createScheduler({distURL:new URL('./dist/',import.meta.url),onState:s=>{$('cancel').disabled=!s.active&&!s.pendingJobs;}});
 let revision=0, urls=[];
+const mounts=new WeakMap();
+const observer=new IntersectionObserver(entries=>{for(const entry of entries){const mount=mounts.get(entry.target);if(!mount)continue;if(entry.isIntersecting)mount();else if(entry.target.firstChild){entry.target.style.minHeight=entry.target.getBoundingClientRect().height+'px';entry.target.replaceChildren();}}},{rootMargin:'800px'});
+function clearPages(){observer.disconnect();pages.replaceChildren();}
 function clearDownloads(){for(const url of urls)URL.revokeObjectURL(url);urls=[];downloads.replaceChildren();}
 function selectLocation(href){
  const m=/^textedit:\/\/.*?score\.ly:(\d+):(\d+):(\d+)$/.exec(href);
@@ -14,8 +17,10 @@ function selectLocation(href){
  source.focus();source.setSelectionRange(start+col,Math.min(start+col+1,start+lines[line].length));
 }
 function render(artifacts){
- pages.replaceChildren();
+ clearPages();
  for(const a of artifacts.filter(a=>a.format==='svg').sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}))){
+ const wrapper=document.createElement('div');wrapper.style.minHeight='800px';wrapper.style.background='white';wrapper.style.marginBottom='1rem';pages.append(wrapper);
+ mounts.set(wrapper,()=>{if(wrapper.firstChild)return;
  const doc=new DOMParser().parseFromString(new TextDecoder().decode(a.bytes),'image/svg+xml');
  if(doc.documentElement.localName!=='svg'||doc.querySelector('parsererror'))throw Error('Invalid SVG');
  const allowed=new Set(['svg','g','path','rect','circle','ellipse','line','polyline','polygon','text','tspan','defs','use','symbol','clipPath','a','title','desc']);
@@ -33,7 +38,7 @@ function render(artifacts){
  if(doc.documentElement.namespaceURI!=='http://www.w3.org/2000/svg')throw Error('Invalid SVG namespace');
  const svg=document.importNode(doc.documentElement,true);svg.style.width=$('zoom').value+'%';svg.style.height='auto';
  svg.addEventListener('click',e=>{const a=e.target.closest('[data-location]');if(a){e.preventDefault();selectLocation(a.getAttribute('data-location'));}});
- const wrapper=document.createElement('div');wrapper.style.contentVisibility='auto';wrapper.style.containIntrinsicSize='auto 800px';wrapper.style.background='white';wrapper.style.marginBottom='1rem';wrapper.append(svg);pages.append(wrapper);
+ wrapper.append(svg);wrapper.style.minHeight='0';});observer.observe(wrapper);
  }
 }
 async function run(format, preview = false){
@@ -51,7 +56,7 @@ async function run(format, preview = false){
  for(const a of result.artifacts){const url=URL.createObjectURL(new Blob([a.bytes],{type:a.mime}));urls.push(url);const link=document.createElement('a');link.href=url;link.download=a.path.split('/').pop();link.textContent='Download '+link.download;downloads.append(link,document.createElement('br'));}
  }catch(e){if(current===revision)$('status').textContent=String(e);}
 }
-source.addEventListener('input',()=>{revision++;scheduler.cancel();pages.replaceChildren();clearDownloads();$('status').textContent='Source changed; compile again.';});
+source.addEventListener('input',()=>{revision++;scheduler.cancel();clearPages();clearDownloads();$('status').textContent='Source changed; compile again.';});
 $('compile').onclick=()=>run('svg',true);$('svg').onclick=()=>run('svg');$('pdf').onclick=()=>run('pdf');$('midi').onclick=()=>run('midi');$('cancel').onclick=()=>scheduler.cancel();
 $('zoom').oninput=()=>{for(const svg of pages.querySelectorAll('svg'))svg.style.width=$('zoom').value+'%';};
 window.addEventListener('pagehide',()=>{clearDownloads();scheduler.suspend();});window.addEventListener('pageshow',()=>scheduler.resume());
