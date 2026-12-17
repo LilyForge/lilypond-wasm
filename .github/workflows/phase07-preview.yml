@@ -1,0 +1,124 @@
+name: Phase 07 browser preview experiment
+on:
+  push:
+    branches: [phase07-preview]
+    paths: ['scripts/phase01/**', 'packages/compiler/**', 'scripts/phase06/**', 'scripts/phase07/**', 'tests/phase06/**', '.github/workflows/phase07-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase07-preview-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  experiments:
+    if: github.ref == 'refs/heads/phase07-preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      JOBS: '2'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Protocol and existing regressions
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 -m unittest discover -s tests/phase05 -v
+          python3 scripts/verify_phase00_lock.py
+          node --test tests/phase02/*.test.mjs tests/phase03/*.test.mjs tests/phase06/*.test.mjs
+          npx --yes --package typescript@5.8.3 tsc --strict --noEmit --target ES2022 --module nodenext --lib ES2022,DOM packages/compiler/contract.ts packages/compiler/index.d.mts tests/phase02/consumer.mts tests/phase06/consumer.mts
+          for f in scripts/phase05/*.sh; do bash -n "$f"; done
+          python3 -m py_compile scripts/phase05/*.py
+          node --check scripts/phase05/warm.mjs
+          node --check scripts/phase06/browser.mjs
+          bash -n scripts/phase06/run.sh
+          command -v chromedriver
+          command -v google-chrome || command -v chromium
+          command -v brotli
+      - run: bash scripts/phase01/driver.sh fetch
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        id: host-cache
+        with:
+          path: work/phase01-host-cache
+          key: phase01-host-main-amd64-v2-${{ hashFiles('build/phase01/Dockerfile', 'build/phase01/provision-apt.sh') }}
+      - name: Require and validate the original host cache (read only)
+        env:
+          PHASE01_RESTORE_HOST_CACHE: 'true'
+        run: |
+          test '${{ steps.host-cache.outputs.cache-hit }}' = true
+          bash scripts/phase01/driver.sh provision
+          test "$(cat work/phase01-inputs/host-image.txt)" = 'sha256:a86bc769b3ecdadc49297f021d948de76f6a0f6f55270d7324d5976e348119b6'
+      - name: One clean source build, original unchanged optimization settings
+        run: |
+          start=$(date +%s%N)
+          bash scripts/phase01/driver.sh build experiments
+          printf '%s\n' "$(( ($(date +%s%N)-start)/1000000 ))" > work/phase01-runs/experiments/evidence/full-build-ms.txt
+      - name: Guarded offline relinks of exact same objects
+        run: |
+          image=$(cat work/phase01-inputs/host-image.txt)
+          docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+            --cap-drop ALL --security-opt no-new-privileges -e HOME=/work/home -e JOBS="$JOBS" \
+            -v "$PWD:/project:ro" -v "$PWD/work/phase01-inputs:/inputs:ro" -v "$PWD/work/phase01-runs/experiments:/work:rw" \
+            "$image" bash /project/scripts/phase05/relink.sh
+      - name: Original native resource oracle and exact immutable corpus baseline
+        run: |
+          image=$(cat work/phase01-inputs/host-image.txt)
+          run="$PWD/work/phase01-runs/experiments"
+          out="$run/phase05-evidence"
+          uname -a > "$out/os.txt"
+          cat /etc/os-release >> "$out/os.txt"
+          lscpu > "$out/cpu.txt"
+          cat /proc/meminfo > "$out/memory.txt"
+          git rev-parse HEAD > "$out/commit.txt"
+          google-chrome --version > "$out/browser-version.txt" || chromium --version > "$out/browser-version.txt"
+          brotli --version > "$out/brotli-version.txt"
+          for script in 'phase03/native.sh' 'phase05/corpus.sh baseline'; do
+            docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+              --cap-drop ALL --security-opt no-new-privileges -e HOME=/work/home \
+              -v "$PWD:/project:ro" -v "$PWD/work/phase01-inputs:/inputs:ro" -v "$run:/work:rw" \
+              "$image" bash -c "bash /project/scripts/$script"
+          done
+          echo PASS > "$out/baseline/corpus-status.txt"
+      - name: Native and Node corpus, exact variant-to-baseline signatures
+        run: |
+          image=$(cat work/phase01-inputs/host-image.txt)
+          run="$PWD/work/phase01-runs/experiments"
+          for profile in oz-memory-128; do
+            out="$run/phase05-evidence/$profile"
+            if [[ $(cat "$out/build-status.txt") != PASS ]]; then continue; fi
+            if docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+              --cap-drop ALL --security-opt no-new-privileges -e HOME=/work/home \
+              -v "$PWD:/project:ro" -v "$PWD/work/phase01-inputs:/inputs:ro" -v "$run:/work:rw" \
+              "$image" bash /project/scripts/phase05/corpus.sh "$profile"; then
+              echo PASS > "$out/corpus-status.txt"
+            else
+              echo FAIL > "$out/corpus-status.txt"
+            fi
+          done
+      - name: Require compatible experimental candidate
+        run: |
+          run="$PWD/work/phase01-runs/experiments"
+          test "$(cat "$run/phase05-evidence/oz-memory-128/corpus-status.txt")" = PASS
+      - name: Existing real worker, VFS, offline, corpus and stress regressions
+        run: bash scripts/phase05/browser.sh "$PWD/work/phase01-runs/experiments" oz-memory-128
+      - name: Real phase 06 profile, isolation, recovery and 1000-job stress
+        run: bash scripts/phase06/run.sh "$PWD/work/phase01-runs/experiments"
+      - name: Stage browser demo and check module syntax
+        run: |
+          node --check scripts/phase07/demo.mjs
+          run="$PWD/work/phase01-runs/experiments"
+          bash scripts/phase02/stage.sh "$run/profiles/oz-memory-128" "$run/phase07-browser"
+          cp scripts/phase07/demo.* "$run/phase07-browser/"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase07-preview-evidence
+          path: |
+            work/phase01-runs/experiments/phase07-browser/**
+            work/phase01-runs/experiments/phase06-evidence/**
+            work/phase01-runs/experiments/phase05-evidence/**
+            work/phase01-runs/experiments/build.log
+            work/phase01-runs/experiments/evidence/full-build-ms.txt
+            work/phase01-runs/experiments/evidence/host-image.txt
+          if-no-files-found: warn
+          retention-days: 7
