@@ -26,12 +26,8 @@ function selectLocation(href){
  const col=Array.from(lines[line]).slice(0,Number(m[3])).join('').length;
  source.focus();source.setSelectionRange(start+col,Math.min(start+col+1,start+lines[line].length));
 }
-function render(artifacts){
- clearPages();
- for(const a of artifacts.filter(a=>a.format==='svg').sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}))){
- const wrapper=document.createElement('div');wrapper.style.minHeight='800px';wrapper.style.background='white';wrapper.style.marginBottom='1rem';pages.append(wrapper);
- mounts.set(wrapper,()=>{if(wrapper.firstChild)return;
- const doc=new DOMParser().parseFromString(new TextDecoder().decode(a.bytes),'image/svg+xml');
+export function sanitizeSVG(markup){
+ const doc=new DOMParser().parseFromString(markup,'image/svg+xml');
  if(doc.documentElement.localName!=='svg'||doc.querySelector('parsererror'))throw Error('Invalid SVG');
  const allowed=new Set(['svg','g','path','rect','circle','ellipse','line','polyline','polygon','text','tspan','defs','use','symbol','clipPath','a','title','desc']);
  for(const el of [...doc.querySelectorAll('*')]){
@@ -49,7 +45,14 @@ function render(artifacts){
  if(location)el.setAttribute('data-location',location);
  }
  if(doc.documentElement.namespaceURI!=='http://www.w3.org/2000/svg')throw Error('Invalid SVG namespace');
- const svg=document.importNode(doc.documentElement,true);svg.style.width=$('zoom').value+'%';svg.style.height='auto';
+ return document.importNode(doc.documentElement,true);
+}
+function render(artifacts){
+ clearPages();
+ for(const a of artifacts.filter(a=>a.format==='svg').sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}))){
+ const wrapper=document.createElement('div');wrapper.style.minHeight='800px';wrapper.style.background='white';wrapper.style.marginBottom='1rem';pages.append(wrapper);
+ mounts.set(wrapper,()=>{if(wrapper.firstChild)return;
+ const svg=sanitizeSVG(new TextDecoder().decode(a.bytes));svg.style.width=$('zoom').value+'%';svg.style.height='auto';
  svg.addEventListener('click',e=>{const a=e.target.closest('[data-location]');if(a){e.preventDefault();selectLocation(a.getAttribute('data-location'));}});
  wrapper.append(svg);wrapper.style.minHeight='0';});observer.observe(wrapper);
  }
