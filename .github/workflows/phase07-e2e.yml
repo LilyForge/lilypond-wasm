@@ -1,0 +1,35 @@
+name: Phase 07 demo acceptance
+on:
+  push:
+    branches: [phase07-preview]
+    paths: ['scripts/phase07/**', '.github/workflows/phase07-e2e.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase07-preview-evidence
+          run-id: 50075003325
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Stage and test
+        run: |
+          stage=$(dirname "$(find evidence -name demo.html -print -quit)")
+          test -f "$stage/demo.html"
+          cp scripts/phase07/demo.* scripts/phase07/e2e.mjs "$stage/"
+          sed 's@src="./demo.mjs"@src="./e2e.mjs"@' "$stage/demo.html" > "$stage/browser.html"
+          node --check "$stage/demo.mjs"
+          node --check "$stage/e2e.mjs"
+          python3 scripts/phase01/browser_test.py "$stage" acceptance --timeout 900 --cache
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase07-acceptance
+          path: acceptance/
