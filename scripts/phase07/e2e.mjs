@@ -22,7 +22,7 @@ try{
  for(const a of links){const bytes=await (await fetch(a.href)).arrayBuffer();const s=new TextDecoder().decode(bytes);assert(s.includes(magic),id+' signature');if(id==='svg')assert(!s.includes('textedit://'),'public SVG without source links');}
  }
  const upload=document.querySelector('input[type=file]');
- const included="melody = { c'4 d' e' f' }";
+ const included="melody = { %{ é𝄞 %} \t c'4 d' e' f' }";
  const transfer=new DataTransfer();
  transfer.items.add(new File([included],'melody.ily',{type:'text/plain'}));
  upload.files=transfer.files;upload.dispatchEvent(new Event('change'));
@@ -36,6 +36,6 @@ try{
  target.dispatchEvent(new MouseEvent('click',{bubbles:true}));
  assert(picker.value==='melody.ily','included file selected');
  assert($('source').value===included,'included source restored');
- assert(/[cdef]/.test($('source').value.slice($('source').selectionStart,$('source').selectionEnd)),'included note selected: '+JSON.stringify({href:target.getAttribute('data-location'),start:$('source').selectionStart,end:$('source').selectionEnd,selected:$('source').value.slice($('source').selectionStart,$('source').selectionEnd)}));
+ assert($('source').selectionStart===included.indexOf("c'4") || ["d'","e'","f'"].some(n=>included.indexOf(n)===$('source').selectionStart),'included note selected: '+JSON.stringify({href:target.getAttribute('data-location'),start:$('source').selectionStart,end:$('source').selectionEnd,selected:$('source').value.slice($('source').selectionStart,$('source').selectionEnd)}));
  result.textContent=JSON.stringify({checks});result.dataset.status='PASS';
 }catch(e){result.textContent=JSON.stringify({checks,error:String(e)});result.dataset.status='FAIL';}
