@@ -120,3 +120,57 @@ scheduler.dispose();
 ```
 
 `scheduler.export(request, signal)` prioritizes explicit exports; pending previews coalesce, bounded queues reject with resource errors. The caller retains persistent document snapshots and resubmits on page restoration. Existing `createCompiler` remains usable with optional recycling policy. See [runtime ADR](docs/adr/phase06-runtime.md) and [phase06 report](docs/reports/06-runtime-scheduling.md). Local tests: `node --test tests/phase06/*.test.mjs`. Real benchmark: `bash scripts/phase06/run.sh /absolute/path/to/experiments` after validated phase05 source build, relinks and corpus steps. Experimental profile only; no release.
+
+## Phase 08 — experimental offline distribution
+
+Use the phase07 evidence ZIP from run 50075003325 (artifact 17134530183, SHA-256 bf3f3c410cbe10699f9d4b03d25a078ea24f24e4a254bffd7a44fbc566eddb1e). This stage intentionally refuses different engine bytes. Extract it locally, then:
+
+    python3 scripts/phase08/stage.py evidence/phase07-browser/dist work/offline-app
+    python3 -m http.server 8000 --bind 127.0.0.1 --directory work/offline-app
+
+Open http://127.0.0.1:8000/, wait for **Offline ready**, save/export the project,
+then reload with the network disabled. The initial install verifies every
+asset. The old release remains active until all its clients close. Retry/repair
+requires the matching release available online; if even the shell is missing,
+open recover.html online and follow the instructions. Saved local data may be
+evicted by the browser: keep a JSON backup. This preview supports flat text
+projects; explicit Save is required before closing tabs.
+
+Static hosting: use HTTPS (localhost loopback for development), same origin,
+no CDN. Serve .wasm as application/wasm, .mjs as text/javascript, .bin as
+application/octet-stream; gzip/Brotli HTTP encoding is permitted (hashes cover
+decoded bytes). Use Cache-Control: no-cache for sw.js, release.json and shell
+on the network, or use separate immutable release directories. The service worker retains its
+own digest-bound cached version. Deploy the entire folder atomically; do not
+overwrite individual assets from different releases. A starting CSP for the
+existing preview is default-src 'self'; script-src 'self' 'wasm-unsafe-eval';
+worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline';
+img-src 'self' blob: data:; object-src 'none'; base-uri 'self'; validate it
+on each supported browser/host (not a completed security audit). No COOP/COEP
+requirement.
+
+### Package and local native host
+
+    python3 scripts/phase08/stage.py evidence/phase07-browser/dist work/npm-package --package
+    npm pack ./work/npm-package --pack-destination work
+    # Within a clean consumer:
+    npm install --offline --ignore-scripts --no-audit --no-fund /absolute/path/to/lilyforge-lilypond-wasm-0.8.0-experimental.tgz
+
+See scripts/phase08/consumer.html + consumer.mjs for vanilla ESM and
+scripts/phase08/vite/ for Vite. In a Vite app, copy the installed package's
+intact browser modules and dist from node_modules/@lilyforge/lilypond-wasm/
+to public/lilypond/, preserving the directory layout, then use the example
+entry point. Browser import and worker loading stay on the static origin.
+The package is private and experimental; npm publish is not authorized.
+
+For a **native WebView** copy the staged directory into the app bundle, and
+load host.html on an appropriate app-local origin. The probe tests origin,
+secure context, MIME, module Worker, fetch, actual SVG/PDF/MIDI and capability
+availability without requiring a service worker. For Android, test the
+AndroidX WebViewAssetLoader HTTPS asset origin; do not use universal file access.
+For WKWebView, test the packaged static loopback origin bound only to localhost
+with no compilation API or remote assets (custom schemes and file URLs are not
+assumed to support module workers/fetch). Bundled resource-serving implementation
+and actual host policies must be independently tested on devices; these are
+probe instructions, not a native app or store approval. Do not enable broad
+transport security exceptions. See the [phase08 report](docs/reports/08-offline-storage-distribuzione.md).

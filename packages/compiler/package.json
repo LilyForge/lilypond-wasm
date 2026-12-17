@@ -1,0 +1,22 @@
+{
+  "name": "@lilyforge/lilypond-wasm",
+  "version": "0.8.0-experimental",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "exports": {
+    ".": {
+      "types": "./index.d.mts",
+      "import": "./index.mjs"
+    },
+    "./assets/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "*.mjs",
+    "*.mts",
+    "contract.ts",
+    "dist/",
+    "LICENSE"
+  ]
+}

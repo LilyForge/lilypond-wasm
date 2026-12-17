@@ -84,3 +84,14 @@ source.addEventListener('input',()=>{files.set(active,source.value);invalidate()
 $('compile').onclick=()=>run('svg',true);$('svg').onclick=()=>run('svg');$('pdf').onclick=()=>run('pdf');$('midi').onclick=()=>run('midi');$('cancel').onclick=()=>scheduler.cancel();
 $('zoom').oninput=()=>{for(const svg of pages.querySelectorAll('svg'))svg.style.width=$('zoom').value+'%';};
 window.addEventListener('pagehide',()=>{clearDownloads();scheduler.suspend();});window.addEventListener('pageshow',()=>scheduler.resume());
+
+// Explicit snapshot boundary: validate before replacing the current editor project.
+export function getProject(){
+ return {schemaVersion:1,entry:'score.ly',active,files:[...files].map(([path,text])=>({path,text}))};
+}
+export async function replaceProject(value){
+ const {validateProject}=await import('./packages/compiler/project-store.mjs');
+ const snapshot=validateProject(value);
+ files.clear();for(const f of snapshot.files)files.set(f.path,f.text);
+ activate(snapshot.active);invalidate();
+}

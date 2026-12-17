@@ -1,6 +1,10 @@
-# Status — phase 07 experimental implementation; strict graphical parity remains FAIL
+# Status — phase 08 experimental implementation; strict graphical parity remains FAIL
 
 Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; same-host repeatability passed on run 48767604094; independent host reconstruction and remaining gates pending. Desktop repository unchanged.
+
+## Phase 08 (experimental branch)
+
+Versioned verified offline staging, Cache API service worker, independent IndexedDB project snapshots, portable export/import, package staging and host probe implemented on phase07-preview 9e39ae2. Exact candidate artifact and stage tests PASS locally; 23 Node tests, 37 Python baseline and 7 phase05 tests PASS; clean npm offline install PASS. Real browser/reload/update acceptance pending CI, native hosts and physical devices NOT RUN. Prior parity and physical-device latency gates unchanged. [Report](reports/08-offline-storage-distribuzione.md), [ADR](adr/phase08-offline.md). No release, no main merge.
 
 ## Phase 07 (experimental branch)
 

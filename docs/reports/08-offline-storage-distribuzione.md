@@ -1,0 +1,35 @@
+# Phase 08 — Offline, persistence and packaging (experimental)
+
+Base: phase07-preview at 9e39ae27edc79201479e1677b110783a13cab73c.
+Phase07 browser acceptance PASS at fc77c38 (50149387455). Physical mobile edited-source latency is still NOT ACCEPTED; strict graphical parity remains FAIL. Neither gate is waived by this phase.
+
+## Scope and implementation
+
+The phase07 engine artifact (run 50075003325, artifact 17134530183, ZIP SHA-256 bf3f3c410cbe10699f9d4b03d25a078ea24f24e4a254bffd7a44fbc566eddb1e) was downloaded and verified locally. It contains 13,612,661-byte WASM, 186,475-byte glue and 15,966,399-byte compressed runtime (70,333,269 bytes unpacked). Stage validates exact manifest and each pinned asset, with PDF, native SVG, MIDI, fonts and standard library of the previously tested candidate. No toolchain or engine flags changed.
+
+Files: scripts/phase08/stage.py, service worker and install UI, app manifest/icons, recovery and host probe, clean consumer and Vite example, browser acceptance driver; packages/compiler/package.json, project-store.mjs, engine streaming-compile fallback; phase07 demo snapshot accessors (existing behavior unchanged); phase08 tests/workflow; ADR and README. The engine is not rebuilt.
+
+See [ADR](../adr/phase08-offline.md) for atomic install, cache/version ownership, project recovery, native host and package decisions. A verified release is a single digest-bound graph, not a signed package. No automatic activation when old clients exist. The demo has explicit Save, backup/export and import. The recovery page unregisters only its scoped SW; close all tabs and return online. It does not erase projects. Browser persistence is not guaranteed.
+
+## Evidence at implementation
+
+- Local Node v24.24.0: 23/23 controller, snapshot and project-store tests PASS.
+- Python 3.12: 37/37 original Python regressions and 7/7 Phase05 tests PASS. Phase00 lock metadata PASS (full archive/host verification not repeated).
+- Real phase07 artifact: SHA-256 matched; stage checks all asset hashes and sizes; Phase08 stage tests 2/2 PASS with actual engine candidate.
+- npm pack from staged package and clean consumer npm install --offline --ignore-scripts --no-audit --no-fund: PASS, ESM export resolves. Browser package compilation and TypeScript consumer check await CI.
+- Local Chrome/ChromeDriver unavailable (installed wrapper has no executable, no driver); actual browser automation NOT RUN locally. CI tests real candidate using ChromeDriver and CDP offline, with request accounting, reload, multifile, output signatures, saved project, eviction/recovery, corrupt/fixed upgrade, rollback and fresh manifest mismatch. Test evidence is acceptance/browser.json in CI artifact.
+- Physical iPadOS/Android, native WebView host probe, storage pressure/quota on devices, actual PWA home-screen install, Vite build, cross-browser and security gates: NOT RUN. No release claim.
+- The artifact expires 2026-12-24: regenerate and re-pin exact engine evidence before further ephemeral CI runs. No Pages/registry deployment, no main merge.
+
+## Gate at implementation
+
+| Criterion | Status |
+|---|---|
+| Pinned release inputs and complete manifest integrity | PASS locally |
+| Missing/corrupt asset, upgrade and recovery without project loss | IMPLEMENTED; real browser NOT RUN pending CI |
+| Verified actual compile and reload offline, multifile, SVG/PDF/MIDI | NOT RUN pending CI |
+| Clean npm installation and ESM export | PASS local, types/browser pending CI |
+| Native WebView and physical devices | NOT RUN |
+| Strict graphical parity and mobile edited-source latency | FAIL / NOT ACCEPTED inherited |
+
+Handoff: inspect CI evidence before acceptance or phase09. Device tests remain phase10; retain phase07 mobile diagnostics, not fixed here.

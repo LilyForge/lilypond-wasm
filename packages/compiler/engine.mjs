@@ -20,7 +20,13 @@ export async function loadEngine(distURL,progress,observe=()=>{}){
     progress({asset:name,loaded:0,total:r.bytes});const b=await get(new URL(name,base),r.bytes,loaded=>progress({asset:name,loaded,total:r.bytes}));
     if(b.length!==r.bytes||hex(await crypto.subtle.digest('SHA-256',b))!==r.sha256)throw err('io',`Asset integrity mismatch: ${name}`);return b;
   };
-  const startWasm=performance.now();const wasm=await read('lilypond.wasm');const afterWasmRead=performance.now();const wasmModule=await WebAssembly.compile(wasm);
+  const startWasm=performance.now();const wasm=await read('lilypond.wasm');const afterWasmRead=performance.now();// Verify bytes first, then compile a reusable Module. Per-job instantiation remains fresh.
+  // Streaming compiler is optional; a WebView with unsupported streaming/MIME falls back.
+  let wasmModule;
+  if(typeof WebAssembly.compileStreaming==='function'){
+    try{wasmModule=await WebAssembly.compileStreaming(new Response(wasm,{headers:{'Content-Type':'application/wasm'}}));}
+    catch{wasmModule=await WebAssembly.compile(wasm);}
+  }else wasmModule=await WebAssembly.compile(wasm);
   observe('wasm',{readVerifyMs:afterWasmRead-startWasm,compileMs:performance.now()-afterWasmRead,bytes:wasm.length});
   const startRuntime=performance.now();const packed=await read('runtime.data.bin');const afterRuntimeRead=performance.now();const expected=manifest.files.find(x=>x.path==='runtime.data.bin').unpackedBytes;
   if(!Number.isSafeInteger(expected)||expected<4||expected>MAX_UNPACKED)throw err('resource','Invalid unpacked size');

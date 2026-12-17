@@ -1,0 +1,65 @@
+name: Phase 08 offline acceptance
+on:
+  push:
+    branches: [phase08-offline]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: phase08-offline
+  cancel-in-progress: false
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase07-preview-evidence
+          run-id: 50075003325
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Regressions and real pinned asset staging
+        run: |
+          set -eux
+          dist=$(dirname "$(find evidence -path '*/dist/manifest.json' -print -quit)")
+          test -f "$dist/lilypond.wasm"
+          node --test tests/phase02/*.test.mjs tests/phase03/*.test.mjs tests/phase06/*.test.mjs tests/phase08/*.test.mjs
+          python3 -m unittest discover -s tests -v
+          python3 -m unittest discover -s tests/phase05 -v
+          PHASE08_DIST="$dist" python3 -m unittest discover -s tests/phase08 -v
+          npx --yes --package typescript@5.8.3 tsc --strict --noEmit --target ES2022 --module nodenext --lib ES2022,DOM packages/compiler/contract.ts packages/compiler/index.d.mts tests/phase02/consumer.mts tests/phase06/consumer.mts
+          mkdir -p work/site
+          python3 scripts/phase08/stage.py "$dist" work/site/app
+          python3 scripts/phase08/stage.py "$dist" work/upgrade --variant upgrade
+          python3 scripts/phase08/stage.py "$dist" work/npm-package --package
+          for f in scripts/phase08/*.mjs packages/compiler/*.mjs work/site/app/sw.js; do node --check "$f"; done
+          npm pack ./work/npm-package --pack-destination work
+          mkdir work/site/consumer
+          cp scripts/phase08/consumer.html work/site/consumer/index.html
+          cp scripts/phase08/consumer.mjs work/site/consumer/
+          cp tests/phase08/consumer.mts work/site/consumer/
+          cd work/site/consumer
+          npm init -y
+          npm install --offline --ignore-scripts --no-audit --no-fund ../../lilyforge-lilypond-wasm-0.8.0-experimental.tgz
+          node --input-type=module -e 'import {createCompiler} from "@lilyforge/lilypond-wasm"; if(typeof createCompiler!=="function")process.exit(1)'
+          npx --yes --package typescript@5.8.3 tsc --strict --noEmit --target ES2022 --module nodenext --lib ES2022,DOM consumer.mts
+      - name: Browser offline, recovery, upgrade and rollback
+        run: |
+          command -v chromedriver
+          google-chrome --version || chromium --version
+          python3 scripts/phase08/browser_test.py work/site work/upgrade acceptance
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase08-offline-evidence
+          path: |
+            acceptance/
+            work/site/app/release.json
+            work/upgrade/release.json
+          if-no-files-found: warn
+          retention-days: 7
