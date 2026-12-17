@@ -13,7 +13,7 @@ const upload=document.createElement('input');upload.type='file';upload.multiple=
 source.before(picker,upload);refresh();
 upload.onchange=async()=>{for(const file of upload.files){if(!/^[\w.-]+\.(ly|ily)$/.test(file.name))continue;files.set(file.name,await file.text());}activate(active);invalidate();upload.value='';};
 const mounts=new WeakMap();
-const observer=new IntersectionObserver(entries=>{for(const entry of entries){const mount=mounts.get(entry.target);if(!mount)continue;if(entry.isIntersecting)mount();else if(entry.target.firstChild){entry.target.style.minHeight=entry.target.getBoundingClientRect().height+'px';entry.target.replaceChildren();}}},{rootMargin:'800px'});
+const observer=new IntersectionObserver(entries=>{for(const entry of entries){const mount=mounts.get(entry.target);if(!mount)continue;if(entry.isIntersecting){try{mount();}catch(e){$('status').textContent='Preview error: '+String(e);}}else if(entry.target.firstChild){entry.target.style.minHeight=entry.target.getBoundingClientRect().height+'px';entry.target.replaceChildren();}}},{root:pages,rootMargin:'800px'});
 function clearPages(){observer.disconnect();pages.replaceChildren();}
 function clearDownloads(){for(const url of urls)URL.revokeObjectURL(url);urls=[];downloads.replaceChildren();}
 function selectLocation(href){
@@ -36,14 +36,17 @@ function render(artifacts){
  const allowed=new Set(['svg','g','path','rect','circle','ellipse','line','polyline','polygon','text','tspan','defs','use','symbol','clipPath','a','title','desc']);
  for(const el of [...doc.querySelectorAll('*')]){
  if(el.namespaceURI!=='http://www.w3.org/2000/svg'||!allowed.has(el.localName)){el.remove();continue;}
+ let location=null;
  for(const attr of [...el.attributes]){
  const name=attr.localName,value=attr.value;
+ if(attr.namespaceURI&&attr.namespaceURI!=='http://www.w3.org/1999/xlink'){el.removeAttributeNode(attr);continue;}
  if(name==='data-location'){el.removeAttributeNode(attr);continue;}
  if(name==='href'){
- if(el.localName==='a'&&value.startsWith('textedit://'))el.setAttribute('data-location',value);
+ if(el.localName==='a'&&value.startsWith('textedit://'))location=value;
  if(el.localName!=='use'||!/^#[\w.-]+$/.test(value))el.removeAttributeNode(attr);
  }else if(name.toLowerCase().startsWith('on')||name==='style'||/url\s*\(/i.test(value)&&!/^url\(#[\w.-]+\)$/.test(value)||!['id','class','viewBox','width','height','x','y','x1','x2','y1','y2','cx','cy','r','rx','ry','d','points','transform','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','fill-rule','opacity','font-family','font-size','font-weight','text-anchor','clip-path','version','xmlns','data-location'].includes(name))el.removeAttributeNode(attr);
  }
+ if(location)el.setAttribute('data-location',location);
  }
  if(doc.documentElement.namespaceURI!=='http://www.w3.org/2000/svg')throw Error('Invalid SVG namespace');
  const svg=document.importNode(doc.documentElement,true);svg.style.width=$('zoom').value+'%';svg.style.height='auto';
