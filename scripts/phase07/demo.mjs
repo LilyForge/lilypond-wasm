@@ -3,17 +3,27 @@ const $=id=>document.getElementById(id);
 const source=$('source'),pages=$('pages'),downloads=$('downloads');
 const scheduler=createScheduler({distURL:new URL('./dist/',import.meta.url),onState:s=>{$('cancel').disabled=!s.active&&!s.pendingJobs;}});
 let revision=0, urls=[];
+const files=new Map([['score.ly',source.value]]);
+let active='score.ly';
+const picker=document.createElement('select');picker.setAttribute('aria-label','Source file');
+function refresh(){picker.replaceChildren(...Array.from(files.keys(),name=>new Option(name,name)));picker.value=active;}
+function activate(name){active=name;source.value=files.get(name);refresh();}
+picker.onchange=()=>activate(picker.value);
+const upload=document.createElement('input');upload.type='file';upload.multiple=true;upload.accept='.ly,.ily';upload.setAttribute('aria-label','Add source files');
+source.before(picker,upload);refresh();
+upload.onchange=async()=>{for(const file of upload.files){if(!/^[\\w.-]+\\.(ly|ily)$/.test(file.name))continue;files.set(file.name,await file.text());}activate(active);invalidate();upload.value='';};
 const mounts=new WeakMap();
 const observer=new IntersectionObserver(entries=>{for(const entry of entries){const mount=mounts.get(entry.target);if(!mount)continue;if(entry.isIntersecting)mount();else if(entry.target.firstChild){entry.target.style.minHeight=entry.target.getBoundingClientRect().height+'px';entry.target.replaceChildren();}}},{rootMargin:'800px'});
 function clearPages(){observer.disconnect();pages.replaceChildren();}
 function clearDownloads(){for(const url of urls)URL.revokeObjectURL(url);urls=[];downloads.replaceChildren();}
 function selectLocation(href){
- const m=/^textedit:\/\/.*?score\.ly:(\d+):(\d+):(\d+)$/.exec(href);
+ const m=/^textedit:\/\/(.*):(\d+):(\d+):(\d+)$/.exec(href);
  if(!m)return;
- const lines=source.value.split('\n'),line=Number(m[1])-1;
+ let name;try{name=decodeURIComponent(m[1]).split('/').pop();}catch{return;}if(!files.has(name))return;activate(name);
+ const lines=source.value.split('\n'),line=Number(m[2])-1;
  if(line<0||line>=lines.length)return;
  const start=lines.slice(0,line).reduce((n,s)=>n+s.length+1,0);
- const col=Array.from(lines[line]).slice(0,Number(m[3])).join('').length;
+ const col=Array.from(lines[line]).slice(0,Number(m[4])).join('').length;
  source.focus();source.setSelectionRange(start+col,Math.min(start+col+1,start+lines[line].length));
 }
 function render(artifacts){
@@ -42,12 +52,12 @@ function render(artifacts){
  }
 }
 async function run(format, preview = false){
- const current=++revision, snapshot=source.value;
+ const current=++revision, snapshot=JSON.stringify([...files]);
  $('status').textContent='Compiling…';$('logs').textContent='';
  try{
- const request={projectId:'demo',revision:String(current),entry:'score.ly',files:[{path:'score.ly',bytes:new TextEncoder().encode(snapshot)}],formats:[format],timeoutMs:120000,pointAndClick:preview};
+ const request={projectId:'demo',revision:String(current),entry:'score.ly',files:[...files].map(([path,value])=>({path,bytes:new TextEncoder().encode(value)})),formats:[format],timeoutMs:120000,pointAndClick:preview};
  const outcome=await (preview?scheduler.preview(request):scheduler.export(request));
- if(current!==revision||snapshot!==source.value)return;
+ if(current!==revision||snapshot!==JSON.stringify([...files]))return;
  if(outcome.outcome!=='completed'){$('status').textContent=outcome.outcome;return;}
  const result=outcome.result;$('status').textContent=result.status+' — '+Math.round(result.elapsedMs)+' ms';$('logs').textContent=result.logs.join('\n');
  if(!result.status.startsWith('succeeded'))return;
@@ -56,7 +66,8 @@ async function run(format, preview = false){
  for(const a of result.artifacts){const url=URL.createObjectURL(new Blob([a.bytes],{type:a.mime}));urls.push(url);const link=document.createElement('a');link.href=url;link.download=a.path.split('/').pop();link.textContent='Download '+link.download;downloads.append(link,document.createElement('br'));}
  }catch(e){if(current===revision)$('status').textContent=String(e);}
 }
-source.addEventListener('input',()=>{revision++;scheduler.cancel();clearPages();clearDownloads();$('status').textContent='Source changed; compile again.';});
+function invalidate(){revision++;scheduler.cancel();clearPages();clearDownloads();$('status').textContent='Source changed; compile again.';}
+source.addEventListener('input',()=>{files.set(active,source.value);invalidate();});
 $('compile').onclick=()=>run('svg',true);$('svg').onclick=()=>run('svg');$('pdf').onclick=()=>run('pdf');$('midi').onclick=()=>run('midi');$('cancel').onclick=()=>scheduler.cancel();
 $('zoom').oninput=()=>{for(const svg of pages.querySelectorAll('svg'))svg.style.width=$('zoom').value+'%';};
 window.addEventListener('pagehide',()=>{clearDownloads();scheduler.suspend();});window.addEventListener('pageshow',()=>scheduler.resume());
