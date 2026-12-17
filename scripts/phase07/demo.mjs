@@ -11,7 +11,7 @@ function activate(name){active=name;source.value=files.get(name);refresh();}
 picker.onchange=()=>activate(picker.value);
 const upload=document.createElement('input');upload.type='file';upload.multiple=true;upload.accept='.ly,.ily';upload.setAttribute('aria-label','Add source files');
 source.before(picker,upload);refresh();
-upload.onchange=async()=>{for(const file of upload.files){if(!/^[\\w.-]+\\.(ly|ily)$/.test(file.name))continue;files.set(file.name,await file.text());}activate(active);invalidate();upload.value='';};
+upload.onchange=async()=>{for(const file of upload.files){if(!/^[\w.-]+\.(ly|ily)$/.test(file.name))continue;files.set(file.name,await file.text());}activate(active);invalidate();upload.value='';};
 const mounts=new WeakMap();
 const observer=new IntersectionObserver(entries=>{for(const entry of entries){const mount=mounts.get(entry.target);if(!mount)continue;if(entry.isIntersecting)mount();else if(entry.target.firstChild){entry.target.style.minHeight=entry.target.getBoundingClientRect().height+'px';entry.target.replaceChildren();}}},{rootMargin:'800px'});
 function clearPages(){observer.disconnect();pages.replaceChildren();}
