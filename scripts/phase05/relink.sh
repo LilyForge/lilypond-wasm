@@ -31,7 +31,7 @@ save_profile baseline
 printf 'NOT RUN\n' > /work/phase05-evidence/baseline/build-status.txt
 { emcc --version; wasm-opt --version; node --version; } > /work/phase05-evidence/toolchain.txt
 sha256sum "$original" > /work/phase05-evidence/original-recipe.sha256
-for profile in baseline link-o3 link-oz memory-128; do
+for profile in baseline link-oz memory-128 oz-memory-128; do
   evidence=/work/phase05-evidence/$profile
   mkdir -p "$evidence"
   printf 'FAIL\n' > "$evidence/build-status.txt"
