@@ -2,7 +2,7 @@
 # Real browser integration/benchmark of each equivalent candidate, same runner.
 set -euo pipefail
 run=${1:?source build}; p=${2:?profile}
-case "$p" in baseline|link-o3|link-oz|memory-128) ;; *) exit 2;; esac
+case "$p" in baseline|link-o3|link-oz|memory-128|oz-memory-128) ;; *) exit 2;; esac
 root=$run/profiles/$p
 out=$run/phase05-evidence/$p
 stage=$run/browser-$p
