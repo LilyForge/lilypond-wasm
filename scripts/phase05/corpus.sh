@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Offline container. Baseline native parity uses unchanged phase04 comparator and review.
 set -euo pipefail
-p=${1:?profile}; case "$p" in baseline|link-o3|link-oz|memory-128) ;; *) exit 2;; esac
+p=${1:?profile}; case "$p" in baseline|link-o3|link-oz|memory-128|oz-memory-128) ;; *) exit 2;; esac
 out=/work/phase05-evidence/$p/corpus
 mkdir "$out"
 view=/work/phase05-view-$p
