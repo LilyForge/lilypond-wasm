@@ -1,0 +1,49 @@
+name: Phase 07 Pages demo
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/phase07-preview'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase07-preview-evidence
+          run-id: 50075003325
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Stage and validate demo
+        run: |
+          stage=$(dirname "$(find evidence -name demo.html -print -quit)")
+          test -f "$stage/dist/lilypond.wasm"
+          cp scripts/phase07/demo.* scripts/phase07/e2e.mjs "$stage/"
+          sed 's@src="./demo.mjs"@src="./e2e.mjs"@' "$stage/demo.html" > "$stage/browser.html"
+          python3 scripts/phase01/browser_test.py "$stage" acceptance --timeout 900 --cache
+          mkdir -p site
+          cp -r "$stage/dist" "$stage/packages" site/
+          cp "$stage/demo.mjs" site/
+          cp "$stage/demo.html" site/index.html
+          touch site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
