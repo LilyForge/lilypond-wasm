@@ -21,6 +21,7 @@ def main():
     parser.add_argument('root',type=Path);parser.add_argument('upgrade',type=Path);parser.add_argument('evidence',type=Path)
     a=parser.parse_args();a.root=a.root.resolve();a.upgrade=a.upgrade.resolve()
     a.evidence.mkdir(parents=True,exist_ok=True)
+    (a.root/'activation.html').write_text('<!doctype html><title>Uncontrolled lifecycle probe</title>')
     driver=shutil.which('chromedriver');browser=shutil.which('google-chrome') or shutil.which('chromium')
     if not driver or not browser:raise SystemExit('BLOCKED: matched Chrome and ChromeDriver required')
     server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(ServerHandler,directory=str(a.root)))
@@ -46,7 +47,19 @@ def main():
             old_handle=call(base,session+'/window')
             fresh=command('/window/new',{'type':'tab'})['handle']
             command('/window',{'handle':old_handle});call(base,session+'/window','DELETE')
-            command('/window',{'handle':fresh});navigate(url)
+            command('/window',{'handle':fresh})
+            # Remain outside the app scope until the waiting worker really activates.
+            # Reopening immediately can race the SW activation task and acquire the old controller.
+            navigate(origin+'/activation.html')
+            end=time.monotonic()+30
+            while time.monotonic()<end:
+                activated=asyncjs("""
+const done=arguments[arguments.length-1];navigator.serviceWorker.getRegistration(arguments[0]).then(r=>done(!!r?.active&&r.active.state==='activated'&&!r.waiting&&!r.installing)).catch(()=>done(false));
+""",origin+'/app/')
+                if activated:break
+                time.sleep(.2)
+            else:raise AssertionError('Waiting service worker did not activate after old client closed')
+            navigate(url)
         def wait(script,timeout=180):
             end=time.monotonic()+timeout
             while time.monotonic()<end:
