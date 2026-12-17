@@ -4,8 +4,8 @@ const target=document.getElementById('result'), trials=[], workers=new Map();
 const get=async path=>{const r=await fetch(new URL(path,import.meta.url));if(!r.ok)throw Error('Missing '+path);return r;};
 try {
   const profiles=await (await get('./profiles.json')).json();
-  if(profiles[0]!=='baseline'||profiles.length<3||new Set(profiles).size!==profiles.length)throw Error('Need baseline and two candidates');
-  if(profiles.some(p=>!['baseline','link-o3','link-oz','memory-128'].includes(p)))throw Error('Unexpected profile');
+  if(profiles[0]!=='baseline'||profiles.length!==4||new Set(profiles).size!==profiles.length)throw Error('Need baseline and all three candidates');
+  if(profiles.some(p=>!['baseline','link-oz','memory-128','oz-memory-128'].includes(p)))throw Error('Unexpected profile');
   const fixtures=await (await get('./corpus/corpus.json')).json();
   const now=()=>performance.now();
   const order=i=>{const j=i%profiles.length, rotated=[...profiles.slice(j),...profiles.slice(0,j)];return Math.floor(i/profiles.length)%2?rotated.reverse():rotated;};
