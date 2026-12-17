@@ -25,3 +25,16 @@ CI: one clean source build and guarded phase05 relinks; verifies native/Node cor
 | Handoff | BLOCKED pending empirical review; no release |
 
 Handoff requires inspecting CI output, including failed attempts, comparing median/p95 and peak allocated bytes, recording remaining process/JS memory uncertainties and choosing baseline if candidate disadvantage not explained.
+
+## Empirical review — 2026-12-17
+
+The preceding table records pre-CI state and is superseded by this review. Initial run 50054408104 failed at GNU source transport (curl 28); checksum-preserving HTTPS mirrors and workflow path trigger fixed in 86920e6 and 6979eab. [Run 50055016624](https://github.com/LilyForge/lilypond-wasm/actions/runs/50055016624) passed all steps, including TypeScript and Python regressions. Artifact 17123872806, SHA-256 2f1e3934246b6ca9204ab1e71fc716512055047e4871724ee11fe7a2610e4529; reviewed phase06-evidence/browser.json. Headless Chrome 158.0.8127.88, Linux x86_64. 30 samples per fixture/profile; reported percentiles as emitted by harness (includes first job per round).
+
+| Fixture/profile | p50 ms | p95 ms | Ready p50 ms | Peak linear MiB |
+|---|---:|---:|---:|---:|
+| Monody baseline | 629.8 | 1264.2 | 637.6 | 256 |
+| Monody -Oz/128 | 632.7 | 1207.5 | 637.2 | 128 |
+| Quartet baseline | 679.2 | 711.5 | 687.6 | 256 |
+| Quartet -Oz/128 | 677.9 | 701.0 | 687.6 | 128 |
+
+Stress: 1000 real jobs, zero failures, p50 614 ms, p95 696.4 ms, max 1559 ms, peak allocated linear memory 128 MiB, slope 0 bytes/job. A/B/A isolation, option/file changes, syntax/log limit and timeout PASS (recovery 905.2 ms); hard preemption, suspension and full replay PASS (900.8 ms). Candidate halves allocated linear memory with near-identical median latency in this matched run; this is not proof of total process memory savings or statistically significant speedup. Retain fresh Guile instances and candidate as experimental; production baseline unchanged. No RSS/JS retained heap or physical-device validation, no claim of resource release beyond observed linear-memory bounds. Phase04 strict native graphical parity remains unresolved. Browser functional gate PASS; full memory/resource-release and mobile/security gates remain open. No release or merge to main.
