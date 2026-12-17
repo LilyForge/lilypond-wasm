@@ -9,6 +9,7 @@ from serve import Handler
 class ServerHandler(Handler):
     def do_GET(self):
         self.server.requests.append(self.path)
+        self.server.request_details.append({'path':self.path,'serviceWorker':self.headers.get('Service-Worker'),'fetchDest':self.headers.get('Sec-Fetch-Dest'),'denied':self.server.blocked})
         if self.server.blocked:
             self.server.blocked_requests.append(self.path)
             self.connection.shutdown(socket.SHUT_RDWR);self.connection.close();return
@@ -23,7 +24,7 @@ def main():
     driver=shutil.which('chromedriver');browser=shutil.which('google-chrome') or shutil.which('chromium')
     if not driver or not browser:raise SystemExit('BLOCKED: matched Chrome and ChromeDriver required')
     server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(ServerHandler,directory=str(a.root)))
-    server.requests=[];server.blocked_requests=[];server.blocked=False;threading.Thread(target=server.serve_forever,daemon=True).start()
+    server.requests=[];server.request_details=[];server.blocked_requests=[];server.blocked=False;threading.Thread(target=server.serve_forever,daemon=True).start()
     origin=f'http://127.0.0.1:{server.server_port}';dp=port();base=f'http://127.0.0.1:{dp}'
     log=(a.evidence/'chromedriver.log').open('w');proc=subprocess.Popen([driver,f'--port={dp}'],stdout=log,stderr=subprocess.STDOUT)
     session=None;checks=[];info={}
@@ -41,6 +42,11 @@ def main():
         def asyncjs(script,*args):return command('/execute/async',{'script':script,'args':list(args)})
         def navigate(url):command('/url',{'url':url})
         def reload():command('/refresh',{})
+        def close_client_reopen(url):
+            old_handle=call(base,session+'/window')
+            fresh=command('/window/new',{'type':'tab'})['handle']
+            command('/window',{'handle':old_handle});call(base,session+'/window','DELETE')
+            command('/window',{'handle':fresh});navigate(url)
         def wait(script,timeout=180):
             end=time.monotonic()+timeout
             while time.monotonic()<end:
@@ -74,8 +80,8 @@ def main():
         # Chrome may independently check sw.js after navigation, even when CDP
         # emulates page offline. Its request is denied by the disconnected origin.
         # Let that navigation-triggered check settle before measuring jobs.
-        time.sleep(2)
-        before=len(server.requests)
+        time.sleep(8)
+        before=len(server.request_details)
         for id,magic in [('compile','<svg'),('pdf','%PDF-'),('midi','MThd'),('svg','<svg')]:
             js("document.querySelector('#'+arguments[0]).click()",id)
             wait("return document.querySelector('#status').textContent!=='Compiling…'")
@@ -83,9 +89,14 @@ def main():
             if id!='compile':
                 b=asyncjs("""const done=arguments[arguments.length-1];const a=document.querySelector('#downloads a');fetch(a.href).then(r=>r.text()).then(s=>done(s.includes(arguments[0]))).catch(e=>done(false));""",magic)
                 check(b,id+' signature')
-        during=server.requests[before:]
-        check(not during,'zero HTTP requests during offline jobs: '+str(during))
-        check(all(p=='/app/sw.js' for p in server.blocked_requests),'only browser SW update check attempted at disconnected origin')
+        during=server.request_details[before:]
+        def browser_sw_update(r):
+            return r['denied'] and r['path']=='/app/sw.js' and (r['serviceWorker']=='script' or r['fetchDest']=='serviceworker')
+        # Browser-managed service worker script checks are not engine fetches.
+        # They must be identified by the actual browser headers and denied.
+        # Every other HTTP request, including any compiler assets, fails the gate.
+        check(all(browser_sw_update(r) for r in during),'zero compiler/app HTTP requests during offline jobs: '+str(during))
+        check(all(browser_sw_update(r) for r in server.request_details if r['denied']),'only browser-managed SW script check attempted at disconnected origin')
         # Simulate eviction of one required asset, not the projects database.
         deleted=asyncjs("""const done=arguments[arguments.length-1];(async()=>{const key=(await caches.keys()).find(x=>x.endsWith(arguments[0]));return (await caches.open(key)).delete(new URL('dist/runtime.data.bin',location.href))})().then(done).catch(()=>done(false));""",release)
         check(deleted,'eviction fixture removed runtime asset')
@@ -104,13 +115,13 @@ def main():
         damaged.write_bytes(original)
         check(asyncjs("""const done=arguments[arguments.length-1];navigator.serviceWorker.getRegistration().then(async r=>{await r.update();const end=Date.now()+150000;while(Date.now()<end){if(r.waiting)return done(true);await new Promise(r=>setTimeout(r,200));}done(false);}).catch(()=>done(false));"""),'corrected upgrade waiting, no forced update')
         check(ready()==release,'old release remains active in open client')
-        navigate('about:blank');time.sleep(2);navigate(origin+'/app/')
+        close_client_reopen(origin+'/app/')
         upgraded=ready();check(upgraded!=release,'new release activates after old client closes')
         check(js("return document.querySelector('#source').value")==project,'upgrade retains project')
         # Restore the previous immutable version to simulate rollback.
         shutil.rmtree(current);old.rename(current)
         check(asyncjs("""const done=arguments[arguments.length-1];navigator.serviceWorker.getRegistration().then(async r=>{await r.update();const end=Date.now()+150000;while(Date.now()<end){if(r.waiting)return done(true);await new Promise(r=>setTimeout(r,200));}done(false);}).catch(()=>done(false));"""),'previous release verifies as rollback')
-        navigate('about:blank');time.sleep(2);navigate(origin+'/app/')
+        close_client_reopen(origin+'/app/')
         check(ready()==release,'rollback activates previous version')
         check(js("return document.querySelector('#source').value")==project,'rollback retains project')
         # Fresh origin scope with corrupt manifest, fails closed.
@@ -122,7 +133,7 @@ def main():
     except Exception as e:
         verdict='FAIL';checks.append(str(e));raise
     finally:
-        (a.evidence/'browser.json').write_text(json.dumps({'status':locals().get('verdict','FAIL'),'capabilities':info.get('capabilities',{}),'checks':checks,'requests':server.requests,'blockedRequests':server.blocked_requests},indent=2))
+        (a.evidence/'browser.json').write_text(json.dumps({'status':locals().get('verdict','FAIL'),'capabilities':info.get('capabilities',{}),'checks':checks,'requests':server.requests,'blockedRequests':server.blocked_requests,'requestDetails':server.request_details},indent=2))
         if session:
             try:call(base,session,'DELETE')
             except OSError:pass
