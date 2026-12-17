@@ -2,7 +2,7 @@ name: Phase 06 interactive runtime experiment
 on:
   push:
     branches: [phase06-runtime]
-    paths: ['packages/compiler/**', 'scripts/phase06/**', 'tests/phase06/**', '.github/workflows/phase06-runtime.yml']
+    paths: ['scripts/phase01/**', 'packages/compiler/**', 'scripts/phase06/**', 'tests/phase06/**', '.github/workflows/phase06-runtime.yml']
   workflow_dispatch:
 permissions:
   contents: read
