@@ -35,7 +35,7 @@ async function initialize(type='offline-status'){
   registration=await navigator.serviceWorker.getRegistration(scope.href);
   const reply=await ask(type);
   if(!reply?.ready)throw Error(reply?.message??'Offline readiness not verified');
-  if(!app){
+  if(!app||!store){
     app=await import('./demo.mjs');
     store=await import('./packages/compiler/project-store.mjs');
     try{const saved=await store.loadProject();if(saved){await app.replaceProject(saved);storage.textContent='Saved project restored.';}

@@ -1,5 +1,5 @@
 """Actual Chrome + ChromeDriver, real static server, CDP offline with SW and persisted reload."""
-import argparse, functools, json, shutil, subprocess, sys, threading, time
+import argparse, functools, json, shutil, socket, subprocess, sys, threading, time
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'phase01'))
@@ -9,6 +9,9 @@ from serve import Handler
 class ServerHandler(Handler):
     def do_GET(self):
         self.server.requests.append(self.path)
+        if self.server.blocked:
+            self.server.blocked_requests.append(self.path)
+            self.connection.shutdown(socket.SHUT_RDWR);self.connection.close();return
         super().do_GET()
     def log_message(self,*args): pass
 
@@ -20,7 +23,7 @@ def main():
     driver=shutil.which('chromedriver');browser=shutil.which('google-chrome') or shutil.which('chromium')
     if not driver or not browser:raise SystemExit('BLOCKED: matched Chrome and ChromeDriver required')
     server=ThreadingHTTPServer(('127.0.0.1',0),functools.partial(ServerHandler,directory=str(a.root)))
-    server.requests=[];threading.Thread(target=server.serve_forever,daemon=True).start()
+    server.requests=[];server.blocked_requests=[];server.blocked=False;threading.Thread(target=server.serve_forever,daemon=True).start()
     origin=f'http://127.0.0.1:{server.server_port}';dp=port();base=f'http://127.0.0.1:{dp}'
     log=(a.evidence/'chromedriver.log').open('w');proc=subprocess.Popen([driver,f'--port={dp}'],stdout=log,stderr=subprocess.STDOUT)
     session=None;checks=[];info={}
@@ -66,8 +69,12 @@ def main():
         wait("return document.querySelector('#storage-state').textContent.startsWith('Saved locally')")
         project=js("return document.querySelector('#source').value")
         # Reload offline with a fresh JS/worker instance. Verify real formats and no static requests during jobs.
-        offline(True);reload();check(ready()==release,'offline reload controlled by same release')
+        server.blocked=True;offline(True);reload();check(ready()==release,'offline reload controlled by same release with static origin disconnected')
         check(js("return document.querySelector('#source').value")==project,'IndexedDB snapshot restored after offline reload')
+        # Chrome may independently check sw.js after navigation, even when CDP
+        # emulates page offline. Its request is denied by the disconnected origin.
+        # Let that navigation-triggered check settle before measuring jobs.
+        time.sleep(2)
         before=len(server.requests)
         for id,magic in [('compile','<svg'),('pdf','%PDF-'),('midi','MThd'),('svg','<svg')]:
             js("document.querySelector('#'+arguments[0]).click()",id)
@@ -76,14 +83,16 @@ def main():
             if id!='compile':
                 b=asyncjs("""const done=arguments[arguments.length-1];const a=document.querySelector('#downloads a');fetch(a.href).then(r=>r.text()).then(s=>done(s.includes(arguments[0]))).catch(e=>done(false));""",magic)
                 check(b,id+' signature')
-        check(len(server.requests)==before,'zero HTTP requests during offline jobs')
+        during=server.requests[before:]
+        check(not during,'zero HTTP requests during offline jobs: '+str(during))
+        check(all(p=='/app/sw.js' for p in server.blocked_requests),'only browser SW update check attempted at disconnected origin')
         # Simulate eviction of one required asset, not the projects database.
         deleted=asyncjs("""const done=arguments[arguments.length-1];(async()=>{const key=(await caches.keys()).find(x=>x.endsWith(arguments[0]));return (await caches.open(key)).delete(new URL('dist/runtime.data.bin',location.href))})().then(done).catch(()=>done(false));""",release)
         check(deleted,'eviction fixture removed runtime asset')
         reload()
         check(wait("return document.querySelector('#offline-state')?.textContent.startsWith('Not offline ready')"),'partial cache rejects readiness offline')
         check(js("return document.querySelector('main').inert"),'compile blocked on missing asset')
-        offline(False);js("document.querySelector('#recover').click()")
+        server.blocked=False;offline(False);js("document.querySelector('#recover').click()")
         check(ready()==release,'online asset repair')
         check(js("return document.querySelector('#source').value")==project,'repair retains saved project')
         # Publish new version with one corrupted file. Old cache must remain active.
@@ -113,7 +122,7 @@ def main():
     except Exception as e:
         verdict='FAIL';checks.append(str(e));raise
     finally:
-        (a.evidence/'browser.json').write_text(json.dumps({'status':locals().get('verdict','FAIL'),'capabilities':info.get('capabilities',{}),'checks':checks,'requests':server.requests},indent=2))
+        (a.evidence/'browser.json').write_text(json.dumps({'status':locals().get('verdict','FAIL'),'capabilities':info.get('capabilities',{}),'checks':checks,'requests':server.requests,'blockedRequests':server.blocked_requests},indent=2))
         if session:
             try:call(base,session,'DELETE')
             except OSError:pass

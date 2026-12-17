@@ -33,3 +33,7 @@ See [ADR](../adr/phase08-offline.md) for atomic install, cache/version ownership
 | Strict graphical parity and mobile edited-source latency | FAIL / NOT ACCEPTED inherited |
 
 Handoff: inspect CI evidence before acceptance or phase09. Device tests remain phase10; retain phase07 mobile diagnostics, not fixed here.
+
+### First CI run 50161150172 (1669584)
+
+Chrome 158 Linux real browser: clean package actual SVG/PDF/MIDI PASS, fresh install PASS, offline reload and saved multifile snapshot PASS, offline real SVG/PDF/MIDI PASS including signatures. Overall FAIL: one HTTP request occurred during the measurement following reload; raw artifact 17165823232 lists it as the browser's automatic /app/sw.js update check. Engine/data requests were not observed in that segment. Do not waive the strict job-window no-request check. Revised harness disconnects the static origin physically before offline reload, retains evidence of denied requests, waits for navigation/update-check settling, and asserts zero requests during the job window. Repair/upgrade/rollback were not reached in the first run. TypeScript clean consumer and prior regressions/staging PASS in CI.
