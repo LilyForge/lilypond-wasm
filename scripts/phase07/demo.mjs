@@ -10,7 +10,7 @@ function selectLocation(href){
  const lines=source.value.split('\n'),line=Number(m[1])-1;
  if(line<0||line>=lines.length)return;
  const start=lines.slice(0,line).reduce((n,s)=>n+s.length+1,0);
- const col=Math.min(lines[line].length,Number(m[3]));
+ const col=Array.from(lines[line]).slice(0,Number(m[3])).join('').length;
  source.focus();source.setSelectionRange(start+col,Math.min(start+col+1,start+lines[line].length));
 }
 function render(artifacts){
@@ -23,12 +23,14 @@ function render(artifacts){
  if(el.namespaceURI!=='http://www.w3.org/2000/svg'||!allowed.has(el.localName)){el.remove();continue;}
  for(const attr of [...el.attributes]){
  const name=attr.localName,value=attr.value;
+ if(name==='data-location'){el.removeAttributeNode(attr);continue;}
  if(name==='href'){
  if(el.localName==='a'&&value.startsWith('textedit://'))el.setAttribute('data-location',value);
  if(el.localName!=='use'||!/^#[\w.-]+$/.test(value))el.removeAttributeNode(attr);
- }else if(name.startsWith('on')||name==='style'||/url\s*\(/i.test(value)&&!/^url\(#[\w.-]+\)$/.test(value)||!['id','class','viewBox','width','height','x','y','x1','x2','y1','y2','cx','cy','r','rx','ry','d','points','transform','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','fill-rule','opacity','font-family','font-size','font-weight','text-anchor','clip-path','version','xmlns','data-location'].includes(name))el.removeAttributeNode(attr);
+ }else if(name.toLowerCase().startsWith('on')||name==='style'||/url\s*\(/i.test(value)&&!/^url\(#[\w.-]+\)$/.test(value)||!['id','class','viewBox','width','height','x','y','x1','x2','y1','y2','cx','cy','r','rx','ry','d','points','transform','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','fill-rule','opacity','font-family','font-size','font-weight','text-anchor','clip-path','version','xmlns','data-location'].includes(name))el.removeAttributeNode(attr);
  }
  }
+ if(doc.documentElement.namespaceURI!=='http://www.w3.org/2000/svg')throw Error('Invalid SVG namespace');
  const svg=document.importNode(doc.documentElement,true);svg.style.width=$('zoom').value+'%';svg.style.height='auto';
  svg.addEventListener('click',e=>{const a=e.target.closest('[data-location]');if(a){e.preventDefault();selectLocation(a.getAttribute('data-location'));}});
  const wrapper=document.createElement('div');wrapper.style.contentVisibility='auto';wrapper.style.containIntrinsicSize='auto 800px';wrapper.style.background='white';wrapper.style.marginBottom='1rem';wrapper.append(svg);pages.append(wrapper);
