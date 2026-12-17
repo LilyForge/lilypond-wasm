@@ -39,6 +39,8 @@ export interface CompileResult {
   /** Payload bytes only, excluding structured-clone metadata; absent on legacy jobs. */
   readonly synchronization?: {readonly mode:'full'|'diff'; readonly inputBytes:number; readonly transferredBytes:number; readonly changedFiles:number; readonly removedFiles:number};
   readonly elapsedMs: number;
+  /** Maximum observed allocated linear memory across completed passes, not process RSS. */
+  readonly linearMemory?: {readonly peakBytes:number};
 }
 export interface AssetEntry { readonly path: string; readonly sha256: string; readonly bytes: number }
 export interface AssetManifest { readonly schemaVersion: 1; readonly lilypondVersion: string; readonly buildId: string; readonly assets: readonly AssetEntry[] }
@@ -47,12 +49,24 @@ export interface CompilerConfig {
   /** Same-origin trusted generated dist, ending with slash. */
   readonly distURL: string | URL;
   readonly preloadTimeoutMs?: number;
+  readonly recycleAfterJobs?: number;
+  readonly recycleLinearBytes?: number;
   readonly onProgress?: (progress: {asset: string; loaded: number; total: number}) => void;
 }
 export interface Compiler {
   preload(signal?: AbortSignal): Promise<void>;
   compile(request: CompileRequest, signal?: AbortSignal): Promise<CompileResult>;
   cancel(jobId?: string): boolean;
+  reset(): void;
   dispose(): void;
   getCapabilities(): {protocolVersion: 1; lilypondVersion: '2.26.0'; formats: readonly OutputFormat[]; maxFiles: number; maxInputBytes: number; maxOutputBytes: number};
+}
+
+export interface SchedulerState { readonly suspended:boolean; readonly disposed:boolean; readonly active:'preview'|'export'|null; readonly pendingJobs:number; readonly pendingBytes:number }
+export interface SchedulerConfig extends CompilerConfig { readonly debounceMs?:number; readonly maxPendingJobs?:number; readonly maxPendingBytes?:number; readonly observeVisibility?:boolean; readonly onState?:(state:SchedulerState)=>void }
+export interface ScheduledResult { readonly outcome:'completed'|'superseded'|'cancelled'; readonly jobId:string; readonly revision?:string; readonly result?:CompileResult }
+export interface Scheduler {
+  preview(request:CompileRequest,signal?:AbortSignal):Promise<ScheduledResult>;
+  export(request:CompileRequest,signal?:AbortSignal):Promise<ScheduledResult>;
+  suspend():void; resume():void; cancel():void; dispose():void; getState():SchedulerState;
 }

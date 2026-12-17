@@ -1,6 +1,10 @@
-# Status — phase 05 experimental implementation; strict graphical parity remains FAIL
+# Status — phase 06 experimental implementation; strict graphical parity remains FAIL
 
 Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; same-host repeatability passed on run 48767604094; independent host reconstruction and remaining gates pending. Desktop repository unchanged.
+
+## Phase 06 (experimental branch)
+
+Phase05b commit 57de7f1 and CI run 50031061025 experiments SUCCESS; owner selects -Oz/128 MiB for experiment only, production unchanged. Opt-in bounded scheduler and worker recycle/linear-memory telemetry implemented; fresh instance remains fallback. Unit tests PASS (19), full browser gate NOT RUN at implementation, phase 10 physical devices NOT RUN. See [report](reports/06-runtime-scheduling.md) and [ADR](adr/phase06-runtime.md). No phase07 handoff or release.
 
 ## Phase 05 (experimental branch)
 

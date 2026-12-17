@@ -77,7 +77,7 @@ export async function runJob(engine,r,observe){
     try{const c=mod.callMain(args);if(typeof c==='number')code=c;}catch(e){if(e?.name!=='ExitStatus')throw e;code=e.status;}
     const afterMain=performance.now();const finalLinearBytes=linearMemory?.buffer.byteLength??null;
     if(overflow)throw err('resource','Compiler log limit exceeded (result discarded)');
-    if(code!==0){exitCode=code;return {status:'failed',errorKind:'compile',exitCode,logs,artifacts:[]};}
+    if(code!==0){observe?.('pass',{format,instantiateAndSetupMs:startMain-startInstantiate,fsSetupMs:fsMs,mainMs:afterMain-startMain,extractMs:0,initialLinearBytes,finalLinearBytes});exitCode=code;return {status:'failed',errorKind:'compile',exitCode,logs,artifacts:[]};}
     // Reject replacement of the mount itself as well as symlink/non-regular leaves.
     if(mod.FS.lookupPath('/output',{follow:false}).node!==outputRoot||!mod.FS.isDir(mod.FS.lstat('/output').mode))throw err('io','Output root replaced');
     // No directory walking outside the dedicated output root; symlinks rejected.

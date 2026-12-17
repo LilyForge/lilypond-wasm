@@ -12,6 +12,8 @@ self.onmessage=async({data:m})=>{
   try{let r;
     if(m.sync){const applied=applySync(snapshot,m.request,m.sync,sequence);r=applied.request;snapshot=applied.snapshot;}
     else{snapshot=null;r=normalizeRequest(m.request,jobId,false);if(r.projectId!==undefined)throw Error('Missing snapshot');}
-    const result=await runJob(engine,r);state='ready';send('result',{jobId,sequence,...(m.sync?{snapshotToken:sequence}:{}),...result},result.artifacts.map(a=>a.bytes.buffer));}
+    let peak=0,complete=true,passes=0;
+    const result=await runJob(engine,r,(phase,sample)=>{if(phase==='pass'){passes++;if(!Number.isSafeInteger(sample.finalLinearBytes)||sample.finalLinearBytes<=0)complete=false;else peak=Math.max(peak,sample.finalLinearBytes);}});
+    state='ready';send('result',{jobId,sequence,...(complete&&passes&&peak?{linearMemory:{peakBytes:peak}}:{}),...(m.sync?{snapshotToken:sequence}:{}),...result},result.artifacts.map(a=>a.bytes.buffer));}
   catch(e){state='failed';send('result',{jobId,sequence,status:'runtime-error',errorKind:e.kind??'worker-crash',logs:[String(e).slice(0,4096)],artifacts:[]});}
 };

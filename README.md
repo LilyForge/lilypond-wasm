@@ -103,3 +103,20 @@ Phase-00 handoff inputs and evidence: [`build/provenance/phase00-lock.json`](bui
 ### Phase 05 controlled experiments (experimental branch only)
 
 The `phase05-toolchain` branch runs `.github/workflows/phase05-experiments.yml` on one Ubuntu runner with one clean phase01 build and guarded final relinks. See `docs/reports/05-ottimizzazione-toolchain.md` and `docs/adr/phase05-link-experiments.md` for the matrix, measurements, and limitations; no automatic production-profile change. Local harness tests: `python3 -m unittest discover -s tests/phase05 -v`.
+
+### Phase 06 interactive scheduler (experimental)
+
+```js
+import {createScheduler} from './packages/compiler/index.mjs';
+const scheduler = createScheduler({distURL: new URL('./dist/', import.meta.url)});
+const outcome = await scheduler.preview({projectId:'score', revision:'1', entry:'score.ly',
+  files:[{path:'score.ly', bytes:new TextEncoder().encode("{ c'4 }")}],
+  formats:['svg'], timeoutMs:60000, pointAndClick:false});
+// Render only a completed result with the editor's still-current revision.
+if (outcome.outcome === 'completed' && outcome.result.revision === '1') {
+  // consume artifacts; revoke any obsolete object URLs in the UI.
+}
+scheduler.dispose();
+```
+
+`scheduler.export(request, signal)` prioritizes explicit exports; pending previews coalesce, bounded queues reject with resource errors. The caller retains persistent document snapshots and resubmits on page restoration. Existing `createCompiler` remains usable with optional recycling policy. See [runtime ADR](docs/adr/phase06-runtime.md) and [phase06 report](docs/reports/06-runtime-scheduling.md). Local tests: `node --test tests/phase06/*.test.mjs`. Real benchmark: `bash scripts/phase06/run.sh /absolute/path/to/experiments` after validated phase05 source build, relinks and corpus steps. Experimental profile only; no release.
