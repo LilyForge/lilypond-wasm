@@ -13,6 +13,14 @@ from urllib.parse import urlsplit, urlunsplit
 ROOT = Path(__file__).resolve().parents[2]
 # Transport alternatives only: the registry's original SHA-256 remains authoritative.
 MIRRORS = {
+    'sources/guile-3.0.11.tar.gz': (
+        'https://mirrors.kernel.org/gnu/guile/guile-3.0.11.tar.gz',
+        'https://ftpmirror.gnu.org/guile/guile-3.0.11.tar.gz',
+    ),
+    'sources/libunistring-1.4.2.tar.gz': (
+        'https://mirrors.kernel.org/gnu/libunistring/libunistring-1.4.2.tar.gz',
+        'https://ftpmirror.gnu.org/libunistring/libunistring-1.4.2.tar.gz',
+    ),
     'sources/zlib-1.3.1.tar.gz': (
         'https://github.com/madler/zlib/releases/download/v1.3.1/zlib-1.3.1.tar.gz',
     ),
