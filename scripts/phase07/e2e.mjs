@@ -36,6 +36,6 @@ try{
  target.dispatchEvent(new MouseEvent('click',{bubbles:true}));
  assert(picker.value==='melody.ily','included file selected');
  assert($('source').value===included,'included source restored');
- assert(/[cdef]/.test($('source').value.slice($('source').selectionStart,$('source').selectionEnd)),'included note selected');
+ assert(/[cdef]/.test($('source').value.slice($('source').selectionStart,$('source').selectionEnd)),'included note selected: '+JSON.stringify({href:target.getAttribute('data-location'),start:$('source').selectionStart,end:$('source').selectionEnd,selected:$('source').value.slice($('source').selectionStart,$('source').selectionEnd)}));
  result.textContent=JSON.stringify({checks});result.dataset.status='PASS';
 }catch(e){result.textContent=JSON.stringify({checks,error:String(e)});result.dataset.status='FAIL';}
