@@ -1,9 +1,10 @@
-"""Guarded, one-factor link experiments on the pinned phase01 source build."""
+"""Guarded, controlled link experiments on the pinned phase01 source build."""
 import argparse
 from pathlib import Path
 
 PROFILES = {'baseline': ('-O2', '256MB'), 'link-o3': ('-O3', '256MB'),
-            'link-oz': ('-Oz', '256MB'), 'memory-128': ('-O2', '128MB')}
+            'link-oz': ('-Oz', '256MB'), 'memory-128': ('-O2', '128MB'),
+            'oz-memory-128': ('-Oz', '128MB')}
 LINK = 'em++ -O2 -g2 -fwasm-exceptions -sSUPPORT_LONGJMP=wasm'
 MEMORY = '-sSTACK_SIZE=32MB -sINITIAL_MEMORY=256MB -sALLOW_MEMORY_GROWTH=1 -sMAXIMUM_MEMORY=4GB'
 GC = '-sBINARYEN_EXTRA_PASSES=--spill-pointers'
