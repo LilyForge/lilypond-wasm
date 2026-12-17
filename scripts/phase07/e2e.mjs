@@ -5,7 +5,12 @@ function assert(ok,label){if(!ok)throw Error(label);checks.push(label);}
 async function wait(fn){const end=Date.now()+150000;while(Date.now()<end){if(fn())return;await new Promise(r=>setTimeout(r,100));}throw Error('Timeout: '+$('status').textContent);}
 async function run(id){$(id).click();await wait(()=>$('status').textContent!=='Compiling…');assert($('status').textContent.startsWith('succeeded'),id+': '+$('status').textContent);}
 try{
- await import('./demo.mjs');
+ const {sanitizeSVG}=await import('./demo.mjs');
+ const hostile=sanitizeSVG('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" onload="alert(1)"><script>alert(1)</script><foreignObject/><image href="https://example.invalid/a"/><a href="javascript:alert(1)" data-location="fake"><path style="fill:red" fill="url(https://example.invalid/b)" d="M0 0"/></a><use xlink:href="https://example.invalid/c"/><a xlink:href="textedit:///input/score.ly:1:0:1"><path d="M0 0"/></a></svg>');
+ assert(!hostile.querySelector('script,foreignObject,image,[onload],[style],[href]')&&!hostile.hasAttribute('onload'),'unsafe SVG elements and attributes removed');
+ assert(!hostile.querySelector('use').hasAttributeNS('http://www.w3.org/1999/xlink','href'),'external use removed');
+ assert(!hostile.querySelector('path').hasAttribute('fill'),'external paint removed');
+ assert(hostile.querySelectorAll('[data-location]').length===1,'only generated source location retained');
  $('source').value=String.raw`\version "2.26.0"
 \score { { c'4 d' e' f' \pageBreak g'4 a' b' c'' } \layout {} \midi {} }`;
  $('source').dispatchEvent(new Event('input'));
@@ -37,5 +42,16 @@ try{
  assert(picker.value==='melody.ily','included file selected');
  assert($('source').value===included,'included source restored');
  assert($('source').selectionStart===included.indexOf("c'4") || ["d'","e'","f'"].some(n=>included.indexOf(n)===$('source').selectionStart),'included note selected: '+JSON.stringify({href:target.getAttribute('data-location'),start:$('source').selectionStart,end:$('source').selectionEnd,selected:$('source').value.slice($('source').selectionStart,$('source').selectionEnd)}));
+ picker.value='score.ly';picker.dispatchEvent(new Event('change'));
+ $('source').value="\\score { { "+Array.from({length:12},()=>"c'4 d' e' f'").join(" \\pageBreak ")+" } \\layout {} }";
+ $('source').dispatchEvent(new Event('input'));
+ const started=performance.now();await run('compile');
+ const pages=$('pages');assert(pages.children.length>=12,'long score page count');
+ await wait(()=>pages.firstElementChild.querySelector('svg'));
+ const initial=pages.querySelectorAll('svg').length;
+ assert(initial<pages.children.length,'initial viewport mounts subset');
+ pages.scrollTop=pages.scrollHeight;
+ await wait(()=>pages.lastElementChild.querySelector('svg')&&!pages.firstElementChild.querySelector('svg'));
+ checks.push({virtualization:{pages:pages.children.length,initialMounted:initial,finalMounted:pages.querySelectorAll('svg').length,elapsedMs:Math.round(performance.now()-started)}});
  result.textContent=JSON.stringify({checks});result.dataset.status='PASS';
 }catch(e){result.textContent=JSON.stringify({checks,error:String(e)});result.dataset.status='FAIL';}
