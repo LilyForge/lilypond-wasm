@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-PROFILES = ('baseline', 'link-o3', 'link-oz', 'memory-128')
+PROFILES = ('baseline', 'link-oz', 'memory-128', 'oz-memory-128')
 
 
 def distribution(values):
@@ -96,7 +96,7 @@ def review(root):
     eligible={k:dimensions(r) for k,r in rows.items() if r['eligibility']=='MEASURED_DESKTOP_NO_NEW_REGRESSION'}
     def dominates(a,b): return all(x<=y for x,y in zip(a,b)) and any(x<y for x,y in zip(a,b))
     frontier=[k for k,v in eligible.items() if not any(dominates(w,v) for j,w in eligible.items() if k!=j)]
-    completed='baseline' in eligible and len(eligible)>=3
+    completed=all(p in eligible for p in PROFILES)
     return {'status':'PASS' if completed else 'FAIL','scope':'Measurement gate only; not strict native parity, mobile readiness or release approval.',
             'profiles':rows,'paretoFrontier':frontier,'releaseProfile':'baseline (unchanged; no automated promotion)',
             'strictNativeParity':rows['baseline'].get('strictNativeParity','NOT RUN'),
