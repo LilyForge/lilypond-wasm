@@ -14,7 +14,7 @@ export function createCompiler(config){
   const error=(kind,message)=>new CompilerError(kind,message);
   function drop(){jobs=0;snapshot=null;generation++;if(worker){worker.terminate();worker=null;}ready=false;}
   function finishLoad(err){if(!loading)return;const p=loading;loading=null;clearTimeout(p.timer);p.cleanup();if(err)p.reject(err);else{ready=true;p.resolve();}}
-  function finishJob(status,kind,message,result){if(!active)return;const a=active;active=null;clearTimeout(a.timer);a.cleanup();const logs=result?.logs??(message?[message]:[]);a.resolve({jobId:a.request.jobId,revision:a.request.revision,lilypondVersion,status,errorKind:kind,exitCode:result?.exitCode,logs,diagnostics:diagnostics(logs),artifacts:result?.artifacts??[],...(a.metrics&&result?.snapshotToken===a.sequence?{synchronization:a.metrics}:{}),...(result?.linearMemory?{linearMemory:result.linearMemory}:{}),elapsedMs:performance.now()-a.start});}
+  function finishJob(status,kind,message,result){if(!active)return;const a=active;active=null;clearTimeout(a.timer);a.cleanup();const logs=result?.logs??(message?[message]:[]);a.resolve({jobId:a.request.jobId,revision:a.request.revision,lilypondVersion,status,errorKind:kind,exitCode:result?.exitCode,logs,diagnostics:diagnostics(logs),artifacts:result?.artifacts??[],...(a.metrics&&result?.snapshotToken===a.sequence?{synchronization:a.metrics}:{}),...(result?.linearMemory?{linearMemory:result.linearMemory}:{}),...(result?.timings?{timings:{workerWasReady:a.workerWasReady,preloadMs:a.preloadMs,...result.timings}}:{}),elapsedMs:performance.now()-a.start});}
   function reset(kind,message){drop();finishLoad(error(kind,message));finishJob(kind==='cancelled'?'cancelled':kind==='timeout'?'timed-out':'runtime-error',kind,message);}
   function spawn(){
     const w=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'});worker=w;const g=++generation;
@@ -59,11 +59,11 @@ export function createCompiler(config){
     let r;try{r=normalizeRequest(request,request?.jobId??`job-${++sequence}`);}catch(e){return Promise.reject(e);}
     const start=performance.now();
     return new Promise(resolve=>{
-      const a={request:r,sequence:++sequence,start,resolve,cleanup:()=>signal?.removeEventListener('abort',abort),timer:null};
+      const a={request:r,sequence:++sequence,start,workerWasReady:ready,resolve,cleanup:()=>signal?.removeEventListener('abort',abort),timer:null};
       const abort=()=>{if(active===a)reset('cancelled','Job cancelled');};
       active=a;a.timer=setTimeout(()=>{if(active===a)reset('timeout','Compilation deadline exceeded');},r.timeoutMs);
       if(signal?.aborted){abort();return;}signal?.addEventListener('abort',abort,{once:true});
-      preload().then(()=>{if(active!==a||disposed)return;try{if(r.projectId!==undefined){
+      preload().then(()=>{if(active!==a||disposed)return;a.preloadMs=performance.now()-start;try{if(r.projectId!==undefined){
       const {sync,metrics}=makeSync(snapshot,r,a.sequence);a.metrics=metrics;
       const {files,...metadata}=r;
       worker.postMessage(envelope(generation,'compile',{request:metadata,sequence:a.sequence,sync}),sync.changed.map(f=>f.bytes.buffer));

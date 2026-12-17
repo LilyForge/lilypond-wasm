@@ -11,6 +11,29 @@ try{
  assert(!hostile.querySelector('use').hasAttributeNS('http://www.w3.org/1999/xlink','href'),'external use removed');
  assert(!hostile.querySelector('path').hasAttribute('fill'),'external paint removed');
  assert(hostile.querySelectorAll('[data-location]').length===1,'only generated source location retained');
+ // Actual cold / unchanged / changed revisions, not a result-cache benchmark.
+ const reports=()=>JSON.parse($('performance').textContent);
+ const latest=()=>reports().at(-1);
+ async function measuredPreview(){
+   await run('compile');
+   await wait(()=>latest()?.firstSvgMountedMs!==undefined);
+   const report=latest(),t=report.timings;
+   assert(t&&typeof t.workerWasReady==='boolean'&&Number.isFinite(t.preloadMs)&&Number.isFinite(t.workerJobMs)&&t.passes.length===1&&t.passes[0].format==='svg','real compiler phase timings');
+   for(const k of ['instantiateAndSetupMs','fsSetupMs','mainMs','extractMs'])assert(Number.isFinite(t.passes[0][k])&&t.passes[0][k]>=0,'timing: '+k);
+   return report;
+ }
+ const cold=await measuredPreview();
+ assert(!cold.timings.workerWasReady&&cold.synchronization.mode==='full','first worker cold');
+ const untouched=await measuredPreview();
+ assert(untouched.timings.workerWasReady&&untouched.synchronization.mode==='diff'&&untouched.synchronization.changedFiles===0,'unchanged source retains worker');
+ const before=$('pages').querySelector('svg').outerHTML;
+ $('source').value=$('source').value.replace("d' e'","g' e'");
+ $('source').dispatchEvent(new Event('input'));
+ const edited=await measuredPreview();
+ assert(edited.timings.workerWasReady&&edited.synchronization.mode==='diff'&&edited.synchronization.changedFiles===1,'edited source retains worker');
+ assert($('pages').querySelector('svg').outerHTML!==before,'edited note changes rendered output');
+ checks.push({performance:{cold,untouched,edited}});
+ 
  $('source').value=String.raw`\version "2.26.0"
 \score { { c'4 d' e' f' \pageBreak g'4 a' b' c'' } \layout {} \midi {} }`;
  $('source').dispatchEvent(new Event('input'));

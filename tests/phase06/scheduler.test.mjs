@@ -54,3 +54,14 @@ test('unknown memory observation triggers conservative recycle when enabled',asy
   const c=createCompiler({distURL:'/dist/',recycleLinearBytes:256*1024*1024});
   const p=c.compile(r(1));await tick();const w=last();w.result({linearMemory:undefined});await p;assert.equal(w.terminated,true);c.dispose();
 });
+test('edit after an idle cancel retains hot worker; timings distinguish cold and warm',async()=>{
+  const s=scheduler(), sample={workerJobMs:27,passes:[{format:'svg',instantiateAndSetupMs:11,fsSetupMs:4,mainMs:15,extractMs:1,initialLinearBytes:128*1024*1024,finalLinearBytes:128*1024*1024}]};
+  let p=s.preview(r(1));await tick();const w=last();w.result({timings:sample});
+  let result=(await p).result;assert.equal(result.timings.workerWasReady,false);assert.equal(result.timings.workerJobMs,27);assert.ok(result.timings.preloadMs>=0);
+  await tick();s.cancel();assert.equal(w.terminated,undefined);
+  p=s.preview(r(2));await tick();assert.equal(last(),w);assert.equal(w.last.sync.changed.length,0);w.result({timings:sample});
+  result=(await p).result;assert.equal(result.timings.workerWasReady,true);assert.equal(result.synchronization.changedFiles,0);
+  await tick();s.cancel();const changed=r(3);changed.files[0].bytes[0]=42;p=s.preview(changed);
+  await tick();assert.equal(last(),w);assert.equal(w.last.sync.changed.length,1);w.result({timings:sample});
+  result=(await p).result;assert.equal(result.timings.workerWasReady,true);assert.equal(result.synchronization.changedFiles,1);assert.deepEqual(result.timings.passes,sample.passes);s.dispose();
+});

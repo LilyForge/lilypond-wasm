@@ -1,8 +1,14 @@
 import {createScheduler} from './packages/compiler/index.mjs';
 const $=id=>document.getElementById(id);
 const source=$('source'),pages=$('pages'),downloads=$('downloads');
-const scheduler=createScheduler({distURL:new URL('./dist/',import.meta.url),onState:s=>{$('cancel').disabled=!s.active&&!s.pendingJobs;}});
+const scheduler=createScheduler({distURL:new URL('./dist/',import.meta.url),debounceMs:0,onState:s=>{$('cancel').disabled=!s.active&&!s.pendingJobs;}});
 let revision=0, urls=[];
+const perfHistory=[];
+function showPerformance(){ $('performance').textContent=JSON.stringify(perfHistory,null,2); }
+function recordPerformance(result,format,started){
+ const record={revision:result.revision,format,status:result.status,elapsedMs:Math.round(result.elapsedMs),clickToResultMs:Math.round(performance.now()-started),synchronization:result.synchronization,linearMemory:result.linearMemory,timings:result.timings};
+ perfHistory.push(record);if(perfHistory.length>12)perfHistory.shift();showPerformance();return record;
+}
 const files=new Map([['score.ly',source.value]]);
 let active='score.ly';
 const picker=document.createElement('select');picker.setAttribute('aria-label','Source file');
@@ -47,28 +53,29 @@ export function sanitizeSVG(markup){
  if(doc.documentElement.namespaceURI!=='http://www.w3.org/2000/svg')throw Error('Invalid SVG namespace');
  return document.importNode(doc.documentElement,true);
 }
-function render(artifacts){
+function render(artifacts,onFirstMount){
+ let first=true;
  clearPages();
  for(const a of artifacts.filter(a=>a.format==='svg').sort((a,b)=>a.path.localeCompare(b.path,undefined,{numeric:true}))){
  const wrapper=document.createElement('div');wrapper.style.minHeight='800px';wrapper.style.background='white';wrapper.style.marginBottom='1rem';pages.append(wrapper);
  mounts.set(wrapper,()=>{if(wrapper.firstChild)return;
- const svg=sanitizeSVG(new TextDecoder().decode(a.bytes));svg.style.width=$('zoom').value+'%';svg.style.height='auto';
+ const startMount=performance.now();const svg=sanitizeSVG(new TextDecoder().decode(a.bytes));svg.style.width=$('zoom').value+'%';svg.style.height='auto';
  svg.addEventListener('click',e=>{const a=e.target.closest('[data-location]');if(a){e.preventDefault();selectLocation(a.getAttribute('data-location'));}});
- wrapper.append(svg);wrapper.style.minHeight='0';});observer.observe(wrapper);
+ wrapper.append(svg);wrapper.style.minHeight='0';if(first){first=false;onFirstMount?.(performance.now()-startMount);}});observer.observe(wrapper);
  }
 }
 async function run(format, preview = false){
- const current=++revision, snapshot=JSON.stringify([...files]);
+ const started=performance.now(),current=++revision, snapshot=JSON.stringify([...files]);
  $('status').textContent='Compiling…';$('logs').textContent='';
  try{
  const request={projectId:'demo',revision:String(current),entry:'score.ly',files:[...files].map(([path,value])=>({path,bytes:new TextEncoder().encode(value)})),formats:[format],timeoutMs:120000,pointAndClick:preview};
  const outcome=await (preview?scheduler.preview(request):scheduler.export(request));
  if(current!==revision||snapshot!==JSON.stringify([...files]))return;
  if(outcome.outcome!=='completed'){$('status').textContent=outcome.outcome;return;}
- const result=outcome.result;$('status').textContent=result.status+' — '+Math.round(result.elapsedMs)+' ms';$('logs').textContent=result.logs.join('\n');
+ const result=outcome.result;const report=recordPerformance(result,format,started);$('status').textContent=result.status+' — '+Math.round(result.elapsedMs)+' ms';$('logs').textContent=result.logs.join('\n');
  if(!result.status.startsWith('succeeded'))return;
  clearDownloads();
- if(preview){render(result.artifacts);return;}
+ if(preview){render(result.artifacts,mountMs=>{if(current!==revision)return;report.firstSvgMountedMs=Math.round(performance.now()-started);report.svgMountMs=Math.round(mountMs);showPerformance();});return;}
  for(const a of result.artifacts){const url=URL.createObjectURL(new Blob([a.bytes],{type:a.mime}));urls.push(url);const link=document.createElement('a');link.href=url;link.download=a.path.split('/').pop();link.textContent='Download '+link.download;downloads.append(link,document.createElement('br'));}
  }catch(e){if(current===revision)$('status').textContent=String(e);}
 }

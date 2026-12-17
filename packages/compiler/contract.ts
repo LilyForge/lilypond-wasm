@@ -26,6 +26,22 @@ export interface Diagnostic {
 export interface Artifact { readonly path: string; readonly format: OutputFormat; readonly mime: string; readonly bytes: Uint8Array }
 export type ErrorKind = 'input' | 'compile' | 'cancelled' | 'timeout' | 'resource' | 'worker-crash' | 'incompatibility' | 'io';
 export type Status = 'succeeded' | 'succeeded-with-warnings' | 'failed' | 'cancelled' | 'timed-out' | 'runtime-error';
+/** Optional real-worker timings; mainMs includes native LilyPond/Guile execution. */
+export interface PassTiming {
+  readonly format: OutputFormat;
+  readonly instantiateAndSetupMs: number;
+  readonly fsSetupMs: number;
+  readonly mainMs: number;
+  readonly extractMs: number;
+  readonly initialLinearBytes: number | null;
+  readonly finalLinearBytes: number | null;
+}
+export interface CompileTimings {
+  readonly workerWasReady: boolean;
+  readonly preloadMs: number;
+  readonly workerJobMs: number;
+  readonly passes: readonly PassTiming[];
+}
 export interface CompileResult {
   readonly jobId: string;
   readonly revision?: string;
@@ -39,6 +55,7 @@ export interface CompileResult {
   /** Payload bytes only, excluding structured-clone metadata; absent on legacy jobs. */
   readonly synchronization?: {readonly mode:'full'|'diff'; readonly inputBytes:number; readonly transferredBytes:number; readonly changedFiles:number; readonly removedFiles:number};
   readonly elapsedMs: number;
+  readonly timings?: CompileTimings;
   /** Maximum observed allocated linear memory across completed passes, not process RSS. */
   readonly linearMemory?: {readonly peakBytes:number};
 }

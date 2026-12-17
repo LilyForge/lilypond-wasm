@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [phase07-preview]
-    paths: ['.github/workflows/phase07-pages.yml']
+    paths: ['scripts/phase07/**', 'packages/compiler/**', 'tests/phase06/**', '.github/workflows/phase07-pages.yml']
 permissions:
   contents: read
   actions: read
@@ -28,6 +28,7 @@ jobs:
         run: |
           stage=$(dirname "$(find evidence -name demo.html -print -quit)")
           test -f "$stage/dist/lilypond.wasm"
+          cp packages/compiler/*.mjs "$stage/packages/compiler/"
           cp scripts/phase07/demo.* scripts/phase07/e2e.mjs "$stage/"
           sed 's@src="./demo.mjs"@src="./e2e.mjs"@' "$stage/demo.html" > "$stage/browser.html"
           python3 scripts/phase01/browser_test.py "$stage" acceptance --timeout 900 --cache
