@@ -23,7 +23,7 @@ function selectLocation(href){
  const lines=source.value.split('\n'),line=Number(m[2])-1;
  if(line<0||line>=lines.length)return;
  const start=lines.slice(0,line).reduce((n,s)=>n+s.length+1,0);
- const col=Array.from(lines[line]).slice(0,Number(m[4])).join('').length;
+ const col=Array.from(lines[line]).slice(0,Number(m[3])).join('').length;
  source.focus();source.setSelectionRange(start+col,Math.min(start+col+1,start+lines[line].length));
 }
 function render(artifacts){
