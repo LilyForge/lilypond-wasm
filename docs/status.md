@@ -4,7 +4,7 @@ Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 0
 
 ## Phase 08 (experimental branch)
 
-Versioned verified offline staging, Cache API service worker, independent IndexedDB project snapshots, portable export/import, package staging and host probe implemented on phase07-preview 9e39ae2. Exact candidate artifact and stage tests PASS locally; 23 Node tests, 37 Python baseline and 7 phase05 tests PASS; clean npm offline install PASS. Real browser/reload/update acceptance pending CI, native hosts and physical devices NOT RUN. Prior parity and physical-device latency gates unchanged. [Report](reports/08-offline-storage-distribuzione.md), [ADR](adr/phase08-offline.md). No release, no main merge.
+Web gate PASS on experimental Chromium Linux: final CI [50162810124](https://github.com/LilyForge/lilypond-wasm/actions/runs/50162810124) (15ef8c3), 39 browser checks. Verified install, compile and reload with disconnected static origin, SVG/PDF/MIDI + Scheme multifile, zero compiler/app HTTP requests (browser SW update denied), cache recovery, corrupt upgrade rejection, activation/rollback, IndexedDB deletion and actual portable backup restore PASS. Clean ESM and Vite consumers, TypeScript and local host capability probe PASS. Native WebViews/devices and quota pressure NOT RUN; graphical parity and physical-device latency gates unchanged. CI test bundle only, not deployed. [Report](reports/08-offline-storage-distribuzione.md), [ADR](adr/phase08-offline.md). No release, no main merge.
 
 ## Phase 07 (experimental branch)
 

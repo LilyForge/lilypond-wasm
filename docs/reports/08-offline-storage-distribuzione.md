@@ -51,3 +51,23 @@ Additional follow-up checks extend this evidence with actual downloaded backup, 
 ### Fourth CI run 50162459267 (46445e2)
 
 Vite production build and actual local SVG PASS; bundled origin host probe without service worker in Chromium PASS; Scheme execution and all initial offline checks PASS. Overall FAIL: the new tab reopened while the browser was still activating the waiting worker and temporarily acquired the old controller. The revised harness closes the controlled tab and waits on an uncontrolled, same-origin page until the registration reports activation completed before reopening. This does not force activation or change the production update strategy. Backup/IndexedDB loss tests not reached.
+
+### Final CI run 50162810124 (15ef8c3)
+
+**Overall PASS**, 39 real-browser checks on Chrome 158.0.8127.88 Linux. All prior gates retested without waiver, including actual Scheme execution offline, local Vite production consumer, local bundle probe without SW, downloaded JSON backup, deliberate deletion of IndexedDB, offline import of original multifile project, invalid-import retention, and saved snapshot recovery. The compile window included zero compiler/application HTTP requests; the browser's one identified SW update-script request was denied by the disconnected static origin. Upgrade/rollback waited for activation outside the old client scope. The complete test log and JSON artifact are linked below.
+
+- [Green final CI](https://github.com/LilyForge/lilypond-wasm/actions/runs/50162810124)
+- [Raw evidence artifact](https://github.com/LilyForge/lilypond-wasm/actions/runs/50162810124/artifacts/17166163184): verified ZIP SHA-256 a87cfcc220866ece02f28bbc3942e85f50d189eedb1d5875667988c1795570e5. Browser result and release manifest archived under benchmarks/archives/50162810124.
+- [Tested static PWA and local ESM package artifact](https://github.com/LilyForge/lilypond-wasm/actions/runs/50162810124/artifacts/17165798566): upload-reported ZIP SHA-256 191e6406becb4e1372646aa1e6f40c57800a44fb8866810042f2b2d3ef3f565d. Temporary CI artifact only, not published to Pages/npm or a production release.
+- Actual decoded release assets 29,824,407 bytes (~28.44 MiB), gzip estimate 19,943,856 bytes (~19.02 MiB). No new runtime memory/latency claims.
+
+| Final gate | Result |
+|---|---|
+| Full verified release, clean consumer, types, actual ESM/Vite compilation | PASS |
+| Fresh installation and actual SVG/PDF/MIDI + Scheme multifile compilation after disconnected-origin reload | PASS |
+| Missing/corrupt assets, upgrade, rollback, recovery | PASS |
+| Project persistence, actual portable export & offline import after IndexedDB deletion | PASS |
+| Native WebView/device, quota pressure, Firefox/WebKit, store review | NOT RUN |
+| Inherited strict graphics parity, mobile edited-source latency | FAIL / NOT ACCEPTED |
+
+Phase08 web gate PASS within the tested experimental Chromium scope. Ready to plan phase09, without any device or production-release claim. No main merge, no desktop repository changes.

@@ -1,6 +1,6 @@
 # ADR — Versioned offline distribution, separate project storage
 
-Status: experimental implementation; acceptance pending.
+Status: accepted for experimental Chromium web scope (CI 50162810124); physical hosts, quota pressure and release gates remain open.
 
 - Use the exact source-built phase 07 -Oz/128 MiB engine; stage rejects a different engine manifest or any different engine asset. Release manifest adds the complete shell/module graph, MIME, decoded byte counts, SHA-256, gzip estimate and engine/toolchain identity. The generated service worker embeds the release manifest digest and size. This is integrity/version binding, not a signature or protection against a compromised publisher.
 - Cache per scope and release digest. Install into that cache; publish readiness marker only after full validation. Interrupted installs retain only unready entries; retry verifies them before reuse. No ordinary application asset fetch falls back to the network. The worker does not force activation or remove older caches; explicit repair revalidates the current release. Rollback re-serves the previously complete distribution. Cache quota/eviction may require online recovery; no claim of guaranteed persistence. Retaining old releases consumes quota; a future bounded cleanup policy must account for open clients and rollback.

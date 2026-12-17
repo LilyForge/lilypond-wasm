@@ -1,0 +1,186 @@
+{
+  "engine": {
+    "artifactRun": 50075003325,
+    "binaryen": "132 (132-49-gd03c25ea4)",
+    "dependencies": [
+      "runtime.data.bin",
+      "lilypond.mjs",
+      "lilypond.wasm"
+    ],
+    "emscripten": "6.0.9-git (4e4223852a0835923411059a3929907d7df1232e)",
+    "formats": [
+      "svg",
+      "pdf",
+      "midi"
+    ],
+    "lilypond": "2.26.0",
+    "profile": "oz-memory-128",
+    "runtimeUnpackedBytes": 70333269
+  },
+  "files": [
+    {
+      "bytes": 399,
+      "gzipBytes": 210,
+      "mime": "application/manifest+json",
+      "path": "app.webmanifest",
+      "sha256": "f1091d65a970b1c210790f2ec32bfe9c7b47aa7565864347232e1e7c5538b804"
+    },
+    {
+      "bytes": 8132,
+      "gzipBytes": 3236,
+      "mime": "text/javascript",
+      "path": "demo.mjs",
+      "sha256": "830ef4f9689066e97dd13272fa08ce6e4ad4cf5d2e1279211bde2641baea3d9a"
+    },
+    {
+      "bytes": 186475,
+      "gzipBytes": 47660,
+      "mime": "text/javascript",
+      "path": "dist/lilypond.mjs",
+      "sha256": "b6cd94af9c856465896eb41a6dd1393f96dd5d055cf8d182e6edafc0394b93c1"
+    },
+    {
+      "bytes": 13612661,
+      "gzipBytes": 4062644,
+      "mime": "application/wasm",
+      "path": "dist/lilypond.wasm",
+      "sha256": "511c5832e9534330657305882e368291edbea4fb5d70530f7f14d0138713db1e"
+    },
+    {
+      "bytes": 817,
+      "gzipBytes": 431,
+      "mime": "application/json",
+      "path": "dist/manifest.json",
+      "sha256": "0e55b713c31a44bbacd366584d8378d2ddb468a29f0ae08e42530be51b97822c"
+    },
+    {
+      "bytes": 15966399,
+      "gzipBytes": 15809542,
+      "mime": "application/octet-stream",
+      "path": "dist/runtime.data.bin",
+      "sha256": "00ed44c35194be89c9350ff7f195f6a55a96f9fe8b45b782aa6d2ce3823abe2b"
+    },
+    {
+      "bytes": 286,
+      "gzipBytes": 225,
+      "mime": "text/html",
+      "path": "host.html",
+      "sha256": "f4c1896bf1c7a447d78d9c83df4af08938f74ee674cb55bd5de99d2bf067b6e9"
+    },
+    {
+      "bytes": 1496,
+      "gzipBytes": 816,
+      "mime": "text/javascript",
+      "path": "host.mjs",
+      "sha256": "0c24b6f254c8e15a36085f9a9b757e214f58474950769c19a289ed1fe3f03d3d"
+    },
+    {
+      "bytes": 537,
+      "gzipBytes": 244,
+      "mime": "image/png",
+      "path": "icon-192.png",
+      "sha256": "e26704d10c2ca85947dd5c9b3d88ed596c113b84db821f7a9d2fc7ff9b3891b9"
+    },
+    {
+      "bytes": 2357,
+      "gzipBytes": 624,
+      "mime": "image/png",
+      "path": "icon-512.png",
+      "sha256": "807ac741d5c10b7a80de2a23f92f5cb4bcf19bf70ef5388785e5b6a3aece384b"
+    },
+    {
+      "bytes": 1971,
+      "gzipBytes": 1034,
+      "mime": "text/html",
+      "path": "index.html",
+      "sha256": "fd0e29031ac600ec6beac62b7635cf4cea7c9a2ea2aaaba1ebc0e85d9043dc30"
+    },
+    {
+      "bytes": 5191,
+      "gzipBytes": 2009,
+      "mime": "text/javascript",
+      "path": "offline.mjs",
+      "sha256": "3b64411875351580964c6bc4a37828b73a366c51ef12b00fc2d91b13cda27071"
+    },
+    {
+      "bytes": 10385,
+      "gzipBytes": 4115,
+      "mime": "text/javascript",
+      "path": "packages/compiler/engine.mjs",
+      "sha256": "011f64e931d066c3e94d43f3253459e83aa2d40f38da8f9967bb178062e1885e"
+    },
+    {
+      "bytes": 7187,
+      "gzipBytes": 2478,
+      "mime": "text/javascript",
+      "path": "packages/compiler/index.mjs",
+      "sha256": "e19beb058b5a59562e9d445d01162d6b28118f9032c2e6b3c39f5f396b88b7d6"
+    },
+    {
+      "bytes": 407,
+      "gzipBytes": 249,
+      "mime": "application/json",
+      "path": "packages/compiler/package.json",
+      "sha256": "917fcfa5982118eaf8c4b54d797c624bfcdc5d16177e5fba51fccb59cf40a84e"
+    },
+    {
+      "bytes": 2437,
+      "gzipBytes": 1038,
+      "mime": "text/javascript",
+      "path": "packages/compiler/project-store.mjs",
+      "sha256": "2a4ca6eff1911f3c5fcf0e445fe9de25e68b16e130b347e37a9f764a34c1284f"
+    },
+    {
+      "bytes": 3320,
+      "gzipBytes": 1464,
+      "mime": "text/javascript",
+      "path": "packages/compiler/protocol.mjs",
+      "sha256": "d945e8d40924f80815113248ebc16e21059714a23c987ac4fd1e945b26561452"
+    },
+    {
+      "bytes": 6170,
+      "gzipBytes": 2291,
+      "mime": "text/javascript",
+      "path": "packages/compiler/scheduler.mjs",
+      "sha256": "3cef0bc21a609b86fb11c0209041e4adba9e37e8db0cb57fbf0c32e273f61143"
+    },
+    {
+      "bytes": 2427,
+      "gzipBytes": 1033,
+      "mime": "text/javascript",
+      "path": "packages/compiler/snapshot.mjs",
+      "sha256": "b8fe5622608d65415042d9cc2ca4106935c1812161f707dc9fbfad2807f1b1ce"
+    },
+    {
+      "bytes": 2543,
+      "gzipBytes": 1041,
+      "mime": "text/javascript",
+      "path": "packages/compiler/vfs.mjs",
+      "sha256": "d0d3334cd316a835b1d41e44568339aaae0df5adcfc45bdcde316382c2bbe765"
+    },
+    {
+      "bytes": 2005,
+      "gzipBytes": 950,
+      "mime": "text/javascript",
+      "path": "packages/compiler/worker.mjs",
+      "sha256": "f2ad2eaefaa84e93208b618d19ceb0ea24b89028b90ff340811a86514d197d9a"
+    },
+    {
+      "bytes": 342,
+      "gzipBytes": 247,
+      "mime": "text/html",
+      "path": "recover.html",
+      "sha256": "78063881a1774b878383d2100d6c01652245729666ed246c061d44f2d380e2d8"
+    },
+    {
+      "bytes": 463,
+      "gzipBytes": 275,
+      "mime": "text/javascript",
+      "path": "recover.mjs",
+      "sha256": "660ab2bf61df7692f733517738a86b38ea26123e0a8b67e686a42ab7d46de05c"
+    }
+  ],
+  "schemaVersion": 1,
+  "variant": "initial",
+  "workerTemplateSha256": "f20f5af782c94fb47684e1e83e3fc920a01476f9080957df596d87302f41f5bc"
+}
