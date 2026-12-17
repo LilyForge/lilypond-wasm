@@ -61,6 +61,10 @@ def main():
         def ready():return wait("return document.querySelector('#offline-state')?.dataset.ready==='true' && document.querySelector('#offline-state').dataset.release")
         navigate(origin+'/consumer/index.html')
         check(wait("return document.body.dataset.result")=='PASS','clean npm package: actual SVG/PDF/MIDI')
+        navigate(origin+'/vite/')
+        check(wait("return document.body.dataset.result")=='PASS','Vite build: actual local SVG')
+        navigate(origin+'/native/host.html')
+        check(wait("return document.querySelector('#result').dataset.status")=='PASS','bundled host probe in Chromium, without service worker')
         navigate(origin+'/app/')
         release=ready();check(len(release)==64,'fresh verified offline install')
         # Save a real two-file project through demo UI.
@@ -70,7 +74,7 @@ def main():
         """)
         wait("return [...document.querySelector('select[aria-label=\"Source file\"]').options].some(o=>o.value==='music.ily')")
         js("""const s=document.querySelector('#source');
-        s.value='\\\\version "2.26.0"\\n\\\\include "music.ily"\\n\\\\score { \\\\melody \\\\layout {} \\\\midi {} }';
+        s.value='\\\\version "2.26.0"\\n#(ly:message "offline Scheme executed")\\n\\\\include "music.ily"\\n\\\\score { \\\\melody \\\\layout {} \\\\midi {} }';
         s.dispatchEvent(new Event('input'));document.querySelector('#save').click();""")
         wait("return document.querySelector('#storage-state').textContent.startsWith('Saved locally')")
         project=js("return document.querySelector('#source').value")
@@ -86,6 +90,8 @@ def main():
             js("document.querySelector('#'+arguments[0]).click()",id)
             wait("return document.querySelector('#status').textContent!=='Compiling…'")
             check(js("return document.querySelector('#status').textContent.startsWith('succeeded')"),'offline multifile '+id+' compilation')
+            if id=='compile':
+                check(js("return document.querySelector('#logs').textContent.includes('offline Scheme executed')"),'Scheme evaluated during offline engraving')
             if id!='compile':
                 b=asyncjs("""const done=arguments[arguments.length-1];const a=document.querySelector('#downloads a');fetch(a.href).then(r=>r.text()).then(s=>done(s.includes(arguments[0]))).catch(e=>done(false));""",magic)
                 check(b,id+' signature')
@@ -124,6 +130,27 @@ def main():
         close_client_reopen(origin+'/app/')
         check(ready()==release,'rollback activates previous version')
         check(js("return document.querySelector('#source').value")==project,'rollback retains project')
+        # Actual download from portable backup control, then independent IndexedDB loss.
+        download_dir=a.root.parent/'downloads';download_dir.mkdir()
+        command('/goog/cdp/execute',{'cmd':'Browser.setDownloadBehavior','params':{'behavior':'allow','downloadPath':str(download_dir)}})
+        js("document.querySelector('#backup').click()")
+        backup=download_dir/'lilyforge-project.json'
+        end=time.monotonic()+20
+        while not backup.is_file() and time.monotonic()<end:time.sleep(.2)
+        check(backup.is_file(),'actual portable project download')
+        snapshot=backup.read_text()
+        check(any(f['text']==project for f in json.loads(snapshot)['files']),'export contains saved multifile source')
+        check(asyncjs("""const done=arguments[arguments.length-1];const r=indexedDB.deleteDatabase('lilyforge-projects-v1');r.onsuccess=()=>done(true);r.onerror=r.onblocked=()=>done(false);"""),'simulated project database eviction')
+        server.blocked=True;offline(True);reload();check(ready()==release,'release still loads after project storage loss')
+        check(js("return document.querySelector('#source').value")!=project,'evicted project does not falsely appear restored')
+        js("""const input=document.querySelector('#restore');const t=new DataTransfer();t.items.add(new File([arguments[0]],'lilyforge-project.json',{type:'application/json'}));input.files=t.files;input.dispatchEvent(new Event('change'));""",snapshot)
+        wait("return document.querySelector('#storage-state').textContent.startsWith('Project imported')")
+        check(js("return document.querySelector('#source').value")==project,'portable backup restores project without network')
+        js("""const input=document.querySelector('#restore');const t=new DataTransfer();t.items.add(new File(['{}'],'invalid.json',{type:'application/json'}));input.files=t.files;input.dispatchEvent(new Event('change'));""")
+        wait("return document.querySelector('#storage-state').textContent.startsWith('Import failed')")
+        check(js("return document.querySelector('#source').value")==project,'invalid import preserves restored project')
+        js("document.querySelector('#save').click()");wait("return document.querySelector('#storage-state').textContent.startsWith('Saved locally')")
+        server.blocked=False;offline(False)
         # Fresh origin scope with corrupt manifest, fails closed.
         broken=a.root/'broken';shutil.copytree(current,broken);(broken/'release.json').write_text('{}')
         navigate(origin+'/broken/')

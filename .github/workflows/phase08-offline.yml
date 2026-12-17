@@ -2,6 +2,7 @@ name: Phase 08 offline acceptance
 on:
   push:
     branches: [phase08-offline]
+    paths: ['packages/compiler/**', 'scripts/phase07/**', 'scripts/phase08/**', 'tests/phase08/**', '.github/workflows/phase08-offline.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -48,6 +49,14 @@ jobs:
           npm install --offline --ignore-scripts --no-audit --no-fund ../../lilyforge-lilypond-wasm-0.8.0-experimental.tgz
           node --input-type=module -e 'import {createCompiler} from "@lilyforge/lilypond-wasm"; if(typeof createCompiler!=="function")process.exit(1)'
           npx --yes --package typescript@5.8.3 tsc --strict --noEmit --target ES2022 --module nodenext --lib ES2022,DOM consumer.mts
+      - name: Build Vite and bundled host fixtures
+        run: |
+          set -eux
+          mkdir -p work/vite-src/public
+          cp scripts/phase08/vite/* work/vite-src/
+          cp -r work/npm-package work/vite-src/public/lilypond
+          (cd work/vite-src && npx --yes --package vite@7.2.2 vite build --base /vite/ --outDir ../site/vite)
+          cp -r work/site/app work/site/native
       - name: Browser offline, recovery, upgrade and rollback
         run: |
           command -v chromedriver
@@ -62,4 +71,13 @@ jobs:
             work/site/app/release.json
             work/upgrade/release.json
           if-no-files-found: warn
+          retention-days: 7
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success()
+        with:
+          name: phase08-tested-offline-candidate
+          path: |
+            work/site/app/**
+            work/lilyforge-lilypond-wasm-0.8.0-experimental.tgz
           retention-days: 7
