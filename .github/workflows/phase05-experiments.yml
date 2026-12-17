@@ -1,17 +1,17 @@
-name: Phase 05 controlled toolchain experiments
+name: Phase 05b combined toolchain experiment
 on:
   push:
-    branches: [phase05-toolchain]
+    branches: [phase05b-combined]
     paths: ['scripts/phase05/**', 'tests/phase05/**', '.github/workflows/phase05-experiments.yml']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: phase05-toolchain-${{ github.ref }}
+  group: phase05b-combined-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   experiments:
-    if: github.ref == 'refs/heads/phase05-toolchain'
+    if: github.ref == 'refs/heads/phase05b-combined'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     env:
@@ -81,7 +81,7 @@ jobs:
         run: |
           image=$(cat work/phase01-inputs/host-image.txt)
           run="$PWD/work/phase01-runs/experiments"
-          for profile in link-o3 link-oz memory-128; do
+          for profile in link-oz memory-128 oz-memory-128; do
             out="$run/phase05-evidence/$profile"
             if [[ $(cat "$out/build-status.txt") != PASS ]]; then continue; fi
             if docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
@@ -96,7 +96,7 @@ jobs:
       - name: Worker, VFS, offline, actual browser corpus, stress, memory and Brotli
         run: |
           run="$PWD/work/phase01-runs/experiments"
-          for profile in baseline link-o3 link-oz memory-128; do
+          for profile in baseline link-oz memory-128 oz-memory-128; do
             out="$run/phase05-evidence/$profile"
             if [[ $(cat "$out/corpus-status.txt" 2>/dev/null || true) != PASS ]]; then continue; fi
             if bash scripts/phase05/browser.sh "$run" "$profile"; then
@@ -116,7 +116,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: phase05-toolchain-evidence
+          name: phase05b-combined-evidence
           path: |
             work/phase01-runs/experiments/phase05-evidence/**
             work/phase01-runs/experiments/build.log
