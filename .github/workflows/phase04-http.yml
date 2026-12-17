@@ -1,0 +1,109 @@
+name: Phase 04 measured HTTP transport and cache
+on:
+  push:
+    branches: [main]
+    paths: ['benchmarks/transport/**', '.github/workflows/phase04-http.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phase04-http-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  transport:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      JOBS: '2'
+      ENGINE_CACHE: work/phase01-engine-cache
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: HTTP accounting unit tests and syntax
+        run: |
+          python3 -m unittest discover -s benchmarks/transport -p 'test_*.py' -v
+          python3 -m py_compile benchmarks/transport/*.py
+          node --check benchmarks/transport/browser.mjs
+          command -v chromedriver
+          command -v google-chrome || command -v chromium
+          command -v brotli
+      - run: bash scripts/phase01/driver.sh fetch
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        id: host-cache
+        with:
+          path: work/phase01-host-cache
+          key: phase01-host-main-amd64-v2-${{ hashFiles('build/phase01/Dockerfile', 'build/phase01/provision-apt.sh') }}
+      - name: Require existing host cache
+        run: test '${{ steps.host-cache.outputs.cache-hit }}' = true
+      - name: Validate pinned host image
+        env:
+          PHASE01_RESTORE_HOST_CACHE: 'true'
+        run: |
+          bash scripts/phase01/driver.sh provision
+          test "$(cat work/phase01-inputs/host-image.txt)" = 'sha256:a86bc769b3ecdadc49297f021d948de76f6a0f6f55270d7324d5976e348119b6'
+      - name: Compute exact source-engine cache key
+        id: engine-key
+        run: |
+          image=$(cat work/phase01-inputs/host-image.txt)
+          key=$(python3 scripts/ci/engine_cache.py key --image "$image" --jobs "$JOBS")
+          [[ "$key" =~ ^[a-f0-9]{64}$ ]]
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+      - name: Restore exact engine cache (trusted main only)
+        id: engine-cache
+        uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        with:
+          path: work/phase01-engine-cache
+          key: phase01-runtime-main-amd64-v1-${{ steps.engine-key.outputs.key }}
+      - name: Require existing exact engine cache (no compilation)
+        run: test '${{ steps.engine-cache.outputs.cache-hit }}' = true
+      - name: Verify and hydrate engine in pinned offline container
+        env:
+          CACHE_KEY: ${{ steps.engine-key.outputs.key }}
+        run: |
+          image=$(cat work/phase01-inputs/host-image.txt)
+          mode=hit
+          python3 scripts/ci/engine_cache.py verify --cache "$ENGINE_CACHE" --key "$CACHE_KEY" --image "$image" --jobs "$JOBS"
+          mkdir work/phase01-runs/worker-1
+          docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+            --cap-drop ALL --security-opt no-new-privileges -e HOME=/tmp \
+            -v "$PWD:/project:ro" -v "$PWD/work/phase01-inputs:/inputs:ro" \
+            -v "$PWD/$ENGINE_CACHE:/engine-cache:ro" -v "$PWD/work/phase01-runs/worker-1:/work:rw" \
+            "$image" python3 /project/scripts/ci/engine_cache.py hydrate \
+            --cache /engine-cache --run /work --inputs /inputs --key "$CACHE_KEY" \
+            --image "$image" --jobs "$JOBS" --mode "$mode"
+      - name: Stage both pinned engines and monody corpus
+        run: |
+          bash scripts/phase02/stage.sh work/phase01-runs/worker-1/candidate work/phase04-http
+          cp benchmarks/transport/browser.mjs work/phase04-http/browser.mjs
+          cp scripts/phase04/measure.mjs work/phase04-http/
+          mkdir work/phase04-http/reference
+          cp -a work/phase01-runs/worker-1/reference/{src,dist} work/phase04-http/reference/
+          cp -a tests/phase04 work/phase04-http/corpus
+          printf 'static benchmark marker\n' > work/phase04-http/phase-marker.txt
+      - name: Compare exact hydrated font resources
+        id: font_probe
+        run: |
+          mkdir -p work/phase04-font-evidence
+          uname -a > work/phase04-font-evidence/os.txt
+          cat /etc/os-release >> work/phase04-font-evidence/os.txt
+          lscpu > work/phase04-font-evidence/cpu.txt
+          cat /proc/meminfo > work/phase04-font-evidence/memory.txt
+          brotli --version > work/phase04-font-evidence/brotli-version.txt
+          python3 benchmarks/transport/font_inventory.py work/phase01-runs/worker-1 work/phase04-font-evidence/font-inventory.json
+      - name: Actual Chrome raw, gzip and Brotli transfers
+        if: success() || steps.font_probe.outcome == 'failure'
+        run: |
+          python3 benchmarks/transport/run.py work/phase04-http work/phase04-http-evidence --trials 5
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase04-http-evidence
+          path: |
+            work/phase04-http-evidence/**
+            work/phase04-font-evidence/**
+            work/phase01-runs/worker-1/evidence/cache-provenance.json
+            work/phase01-runs/worker-1/candidate/dist/manifest.json
+          if-no-files-found: warn
+          retention-days: 7
