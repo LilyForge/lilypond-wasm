@@ -10,7 +10,7 @@ mkdir -p "$stage/packages/compiler"
 cp packages/compiler/*.mjs "$stage/packages/compiler/"
 cp -a tests/phase04 "$stage/corpus"
 profiles=()
-for p in baseline link-o3 link-oz memory-128; do
+for p in baseline link-oz memory-128 oz-memory-128; do
   if [[ $(cat "$run/phase05-evidence/$p/browser-status.txt" 2>/dev/null || true) == PASS ]]; then
     profiles+=("$p")
     mkdir "$stage/profiles/$p"
