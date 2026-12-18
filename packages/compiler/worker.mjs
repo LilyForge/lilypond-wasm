@@ -1,11 +1,11 @@
-import {protocolVersion,lilypondVersion,envelope,normalizeRequest} from './protocol.mjs';
+import {protocolVersion,lilypondVersion,envelope,normalizeRequest,allowedSchemeList,isTrustedDist} from './protocol.mjs';
 import {loadEngine,runJob} from './engine.mjs';
 import {applySync} from './snapshot.mjs';
 let generation,engine,state='idle',snapshot=null;
 const send=(type,fields={},transfer=[])=>self.postMessage(envelope(generation,type,fields),transfer);
 self.onmessage=async({data:m})=>{
   if(m?.type==='init'&&state==='idle'){
-    generation=m.generation;state='loading';try{if(m.version!==protocolVersion||!Number.isSafeInteger(generation)||generation<1)throw Error('Protocol mismatch');const base=new URL(m.distURL);if(!['http:','https:'].includes(base.protocol)||base.origin!==self.location.origin||!base.pathname.endsWith('/')||base.search||base.hash||base.username||base.password)throw Error('Invalid asset origin');if(m.module!==undefined&&!(m.module instanceof WebAssembly.Module&&typeof m.wasmSha256==='string'&&/^[a-f0-9]{64}$/.test(m.wasmSha256)))throw Error('Invalid retained module');engine=await loadEngine(m.distURL,progress=>send('progress',{progress}),undefined,m.module?{module:m.module,sha256:m.wasmSha256}:undefined);state='ready';
+    generation=m.generation;state='loading';try{if(m.version!==protocolVersion||!Number.isSafeInteger(generation)||generation<1)throw Error('Protocol mismatch');const base=new URL(m.distURL);if(!isTrustedDist(base,new URL(self.location.href),allowedSchemeList(m.allowedSchemes)))throw Error('Invalid asset origin');if(m.module!==undefined&&!(m.module instanceof WebAssembly.Module&&typeof m.wasmSha256==='string'&&/^[a-f0-9]{64}$/.test(m.wasmSha256)))throw Error('Invalid retained module');engine=await loadEngine(m.distURL,progress=>send('progress',{progress}),undefined,m.module?{module:m.module,sha256:m.wasmSha256}:undefined);state='ready';
     // The compiled Module is shareable code, not an instance; the page may keep it for a later worker.
     try{send('ready',{lilypondVersion,moduleReused:engine.moduleReused,wasmSha256:engine.wasmSha256,module:engine.wasmModule});}catch{send('ready',{lilypondVersion,moduleReused:engine.moduleReused});}}catch(e){state='failed';send('fatal',{kind:e.kind??'io',message:String(e)});}return;
   }

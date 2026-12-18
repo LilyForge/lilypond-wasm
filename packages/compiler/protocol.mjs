@@ -3,6 +3,27 @@ export const lilypondVersion = '2.26.0';
 export const limits = Object.freeze({maxFiles:256,maxInputBytes:32*1024*1024,maxOutputBytes:64*1024*1024,maxLogBytes:1024*1024,maxOutputs:1024});
 export const formats = Object.freeze(['svg','pdf','midi']);
 export class CompilerError extends Error { constructor(kind,message){super(message);this.name='CompilerError';this.kind=kind;} }
+// Engine asset schemes: http/https by default. A native host serving the app from its own
+// scheme handler (for example WKURLSchemeHandler) opts in explicitly. Schemes that are never
+// a same-origin app location (file, data, blob, javascript, ...) cannot be allowed.
+export const defaultSchemes = Object.freeze(['http:','https:']);
+const forbiddenSchemes = new Set(['file:','data:','blob:','javascript:','about:','filesystem:','ftp:','ws:','wss:','chrome:','chrome-extension:','moz-extension:','safari-extension:','view-source:']);
+export function allowedSchemeList(value){
+  if(value===undefined)return defaultSchemes;
+  if(!Array.isArray(value)||value.length<1||value.length>8)throw new CompilerError('input','Invalid allowedSchemes');
+  const out=[];
+  for(const s of value){
+    if(typeof s!=='string'||!/^[a-z][a-z0-9+.-]{0,31}:$/.test(s)||forbiddenSchemes.has(s)||out.includes(s))throw new CompilerError('input','Invalid allowedSchemes');
+    out.push(s);
+  }
+  return Object.freeze(out);
+}
+// Same scheme, host and port as the page, compared explicitly: URL.origin is "null" for
+// custom schemes. A host is required (no opaque URLs); the directory must end with '/'.
+export function isTrustedDist(dist,page,schemes){
+  return schemes.includes(dist.protocol)&&dist.protocol===page.protocol&&dist.host!==''&&dist.host===page.host
+    &&dist.pathname.endsWith('/')&&!dist.search&&!dist.hash&&!dist.username&&!dist.password;
+}
 const fail = message=>{throw new CompilerError('input',message)};
 export function relativePath(p){
   if(typeof p!=='string'||!p||p.length>1024||/[\\\u0000-\u001f:]/u.test(p)||p.split('/').some(x=>!x||x==='.'||x==='..')) fail('Invalid relative path');

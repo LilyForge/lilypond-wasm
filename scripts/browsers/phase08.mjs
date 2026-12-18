@@ -125,6 +125,9 @@ try {
   check(await wait(() => document.body.dataset.result) === 'PASS', 'Vite build: actual local SVG');
   await page.goto(origin + '/native/host.html');
   check(await wait(() => document.querySelector('#result').dataset.status) === 'PASS', `bundled host probe in ${browserName}, without service worker`);
+  await page.goto(origin + '/native/memory.html?ceilingMiB=1024');
+  check(await wait(() => document.querySelector('#result').dataset.status) === 'PASS', 'memory probe: engine declaration, fresh instances, growth to 1 GiB');
+  console.log('memory probe', JSON.stringify(JSON.parse(await page.textContent('#result'))));
   await page.goto(origin + '/app/');
   const release = await ready(); check(release.length === 64, 'fresh verified offline install');
   await probe('first release installed');

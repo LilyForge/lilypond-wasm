@@ -69,6 +69,12 @@ export interface AssetProvider { read(entry: AssetEntry, signal: AbortSignal): P
 export interface CompilerConfig {
   /** Same-origin trusted generated dist, ending with slash. */
   readonly distURL: string | URL;
+  /**
+   * Schemes the page and dist may use, e.g. ['app:'] for a native WebView serving the app from its own
+   * scheme handler. Default ['http:', 'https:']. file:, data:, blob:, javascript: and similar are refused.
+   * Dist must still share the page's scheme, host and port.
+   */
+  readonly allowedSchemes?: readonly string[];
   readonly preloadTimeoutMs?: number;
   readonly recycleAfterJobs?: number;
   readonly recycleLinearBytes?: number;

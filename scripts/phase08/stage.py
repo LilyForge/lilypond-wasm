@@ -41,7 +41,7 @@ def stage(dist, target, variant='initial'):
         '<section><p id="offline-state" role="status">Verifying installation…</p><progress id="install-progress"></progress><button id="recover">Retry / repair</button> <a href="./recover.html">Recovery page</a><button id="update">Check update</button><button id="save" disabled>Save project locally</button><button id="backup" disabled>Export project</button><label>Import project <input id="restore" type="file" accept=".json,application/json" disabled></label><p id="storage-state" role="status"></p></section><script type="module" src="./offline.mjs"></script>')
     html = html.replace('<title>', '<link rel="manifest" href="./app.webmanifest"><title>').replace('<main>', '<main inert>').replace('<h1>',f'<h1 data-variant="{variant}">')
     (target/'index.html').write_text(html)
-    for name in ['offline.mjs','app.webmanifest','recover.html','recover.mjs','icon-192.png','icon-512.png','host.html','host.mjs']: shutil.copyfile(ROOT/'scripts/phase08'/name,target/name)
+    for name in ['offline.mjs','app.webmanifest','recover.html','recover.mjs','icon-192.png','icon-512.png','host.html','host.mjs','memory.html','memory.mjs']: shutil.copyfile(ROOT/'scripts/phase08'/name,target/name)
     shutil.copyfile(ROOT/'scripts/phase07/demo.mjs',target/'demo.mjs')
     files = []
     for path in sorted(target.rglob('*')):

@@ -78,6 +78,9 @@ const done=arguments[arguments.length-1];navigator.serviceWorker.getRegistration
         check(wait("return document.body.dataset.result")=='PASS','Vite build: actual local SVG')
         navigate(origin+'/native/host.html')
         check(wait("return document.querySelector('#result').dataset.status")=='PASS','bundled host probe in Chromium, without service worker')
+        navigate(origin+'/native/memory.html?ceilingMiB=1024')
+        check(wait("return document.querySelector('#result').dataset.status")=='PASS','memory probe: engine declaration, fresh instances, growth to 1 GiB')
+        print('memory probe',js("return document.querySelector('#result').textContent")[:600].replace('\n',' '))
         navigate(origin+'/app/')
         release=ready();check(len(release)==64,'fresh verified offline install')
         # Save a real two-file project through demo UI.

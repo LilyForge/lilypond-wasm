@@ -1,10 +1,12 @@
-import {CompilerError,protocolVersion,lilypondVersion,formats,limits,normalizeRequest,envelope,diagnostics,relativePath} from './protocol.mjs';
+import {CompilerError,protocolVersion,lilypondVersion,formats,limits,normalizeRequest,envelope,diagnostics,relativePath,allowedSchemeList,isTrustedDist} from './protocol.mjs';
 import {makeSync} from './snapshot.mjs';
 export {CompilerError,protocolVersion};
 export {createScheduler} from './scheduler.mjs';
 export function createCompiler(config){
-  const dist=new URL(config.distURL,globalThis.location?.href);
-  if(!['http:','https:'].includes(dist.protocol)||dist.origin!==globalThis.location?.origin||!dist.pathname.endsWith('/')||dist.search||dist.hash||dist.username||dist.password)throw new CompilerError('input','Expected same-origin dist directory URL ending in /');
+  const schemes=allowedSchemeList(config.allowedSchemes);
+  const page=globalThis.location?.href?new URL(globalThis.location.href):null;
+  let dist;try{dist=new URL(config.distURL,page??undefined);}catch{dist=null;}
+  if(!page||!dist||!isTrustedDist(dist,page,schemes))throw new CompilerError('input','Expected same-origin dist directory URL ending in / with an allowed scheme');
   const preloadTimeout=config.preloadTimeoutMs??120000;
   if(!Number.isInteger(preloadTimeout)||preloadTimeout<1||preloadTimeout>300000)throw new CompilerError('input','Invalid preload timeout');
   const maxJobs=config.recycleAfterJobs??0,maxLinear=config.recycleLinearBytes??0;
@@ -71,8 +73,8 @@ export function createCompiler(config){
     signal?.addEventListener('abort',abort,{once:true});
     try{const w=spawn();
       // A retained Module is only offered; the worker uses it solely if the manifest digest matches.
-      if(retained){try{w.postMessage(envelope(generation,'init',{distURL:dist.href,module:retained.module,wasmSha256:retained.sha256}));}catch{retained=null;w.postMessage(envelope(generation,'init',{distURL:dist.href}));}}
-      else w.postMessage(envelope(generation,'init',{distURL:dist.href}));
+      if(retained){try{w.postMessage(envelope(generation,'init',{distURL:dist.href,allowedSchemes:[...schemes],module:retained.module,wasmSha256:retained.sha256}));}catch{retained=null;w.postMessage(envelope(generation,'init',{distURL:dist.href,allowedSchemes:[...schemes]}));}}
+      else w.postMessage(envelope(generation,'init',{distURL:dist.href,allowedSchemes:[...schemes]}));
     }catch(e){reset('worker-crash',String(e));}
     return promise;
   }
