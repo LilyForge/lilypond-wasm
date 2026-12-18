@@ -33,18 +33,21 @@ function selectLocation(href){
  source.focus();source.setSelectionRange(start+col,Math.min(start+col+1,start+lines[line].length));
 }
 export function sanitizeSVG(markup){
+ if(typeof markup!=='string'||markup.length>16*1024*1024||/<!DOCTYPE|<!ENTITY/i.test(markup))throw Error('Unsafe SVG document');
  const doc=new DOMParser().parseFromString(markup,'image/svg+xml');
  if(doc.documentElement.localName!=='svg'||doc.querySelector('parsererror'))throw Error('Invalid SVG');
  const allowed=new Set(['svg','g','path','rect','circle','ellipse','line','polyline','polygon','text','tspan','defs','use','symbol','clipPath','a','title','desc']);
- for(const el of [...doc.querySelectorAll('*')]){
+ const elements=doc.querySelectorAll('*');
+ if(elements.length>250000)throw Error('SVG element limit');
+ for(const el of elements){
  if(el.namespaceURI!=='http://www.w3.org/2000/svg'||!allowed.has(el.localName)){el.remove();continue;}
  let location=null;
  for(const attr of [...el.attributes]){
  const name=attr.localName,value=attr.value;
- if(attr.namespaceURI&&attr.namespaceURI!=='http://www.w3.org/1999/xlink'){el.removeAttributeNode(attr);continue;}
+ if(attr.namespaceURI&&(attr.namespaceURI!=='http://www.w3.org/1999/xlink'||name!=='href')){el.removeAttributeNode(attr);continue;}
  if(name==='data-location'){el.removeAttributeNode(attr);continue;}
  if(name==='href'){
- if(el.localName==='a'&&value.startsWith('textedit://'))location=value;
+ if(el.localName==='a'&&value.length<=2048&&/^textedit:\/\/[^\u0000-\u001f]+:\d+:\d+:\d+$/.test(value))location=value;
  if(el.localName!=='use'||!/^#[\w.-]+$/.test(value))el.removeAttributeNode(attr);
  }else if(name.toLowerCase().startsWith('on')||name==='style'||/url\s*\(/i.test(value)&&!/^url\(#[\w.-]+\)$/.test(value)||!['id','class','viewBox','width','height','x','y','x1','x2','y1','y2','cx','cy','r','rx','ry','d','points','transform','fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','fill-rule','opacity','font-family','font-size','font-weight','text-anchor','clip-path','version','xmlns','data-location'].includes(name))el.removeAttributeNode(attr);
  }
