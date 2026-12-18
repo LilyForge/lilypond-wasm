@@ -80,3 +80,8 @@ memory retention and physical device gates remain unchanged.
 | edited | 906 | true | 0.1 | 77.9 | 827.1 | 910 |
 
 Single observed trial per scenario; edited and unchanged both retained the worker; edited SVG differed. The native main dominated the two warm trials. This neither reproduces nor resolves the reported mobile 4–5 s latency. All observed jobs allocated 128 MiB linear memory. Physical-device edited-source gate remains NOT ACCEPTED pending measured remediation; no release or progression claim.
+
+## Amendment 2026-12-18 — Pages actions pinned to commits
+
+`phase07-pages.yml` now pins `actions/configure-pages` to 983d7736 (v5.0.0) and `actions/deploy-pages` to d6db9016 (v4.0.5). `actions/upload-pages-artifact` v3.0.1 is replaced by its own two steps (tar with the same options, then `actions/upload-artifact` at the commit already used elsewhere, ea165f8d, v4.6.2), because that composite action calls `actions/upload-artifact@v4` by tag. Every external action in every workflow is now pinned to a commit; `tests/test_regression_workflow.py` enforces it. The Pages workflow runs only on `phase07-preview`, so the deployment path is NOT RUN with these pins until that branch receives the change.
+

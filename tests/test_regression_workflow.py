@@ -77,5 +77,21 @@ class Coverage(unittest.TestCase):
             self.assertIn(str(Path(path).parent), started, f'{path} not in regression')
 
 
+class ActionPinning(unittest.TestCase):
+    def test_every_external_action_is_pinned_to_a_commit(self):
+        loose = []
+        for wf in sorted(WORKFLOWS.glob('*.yml')):
+            data = yaml.safe_load(wf.read_text())
+            for job_name, job in (data.get('jobs') or {}).items():
+                refs = [job['uses']] if 'uses' in job else []
+                refs += [step['uses'] for step in job.get('steps', []) if 'uses' in step]
+                for ref in refs:
+                    if ref.startswith('./'):
+                        continue
+                    if not re.fullmatch(r'[\w.-]+/[\w./-]+@[0-9a-f]{40}', ref):
+                        loose.append(f'{wf.name} {job_name}: {ref}')
+        self.assertEqual(loose, [])
+
+
 if __name__ == '__main__':
     unittest.main()
