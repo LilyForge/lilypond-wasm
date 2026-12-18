@@ -57,14 +57,24 @@ jobs:
           <!doctype html><meta charset="utf-8"><pre id="result"></pre><script type="module" src="./adversarial.mjs"></script>
           HTML
           cat > work/security/adversarial.mjs <<'JS'
+          import {sanitizeSVG} from './svg-security.mjs';
           import {createCompiler} from './packages/compiler/index.mjs';
           const out=document.querySelector('#result'), checks=[];
           const c=createCompiler({distURL:new URL('./dist/',location.href)});
           const enc=new TextEncoder();
           const req=(source,extra={})=>({entry:'score.ly',files:[{path:'score.ly',bytes:enc.encode(source)}],formats:['svg'],timeoutMs:60000,pointAndClick:false,...extra});
           const check=(name,ok,detail)=>{checks.push({name,ok,detail});if(!ok)throw Error(name);};
-          const good=async()=>{const r=await c.compile(req("{ c'4 }"));check('healthy compilation',r.status.startsWith('succeeded')&&r.artifacts.some(a=>a.format==='svg'),r.status);};
+          const good=async()=>{const r=await c.compile(req("{ c'4 }"));check('healthy compilation',r.status.startsWith('succeeded')&&r.artifacts.some(a=>a.format==='svg'),r.status);const svg=sanitizeSVG(new TextDecoder().decode(r.artifacts.find(a=>a.format==='svg').bytes));check('real LilyPond SVG survives sanitizer',svg.querySelectorAll('path,text,g').length>0);};
           try{
+            const svg=sanitizeSVG('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" onload="alert(1)"><script>alert(1)</script><foreignObject/><image href="https://example.invalid/x"/><a href="javascript:alert(1)"><path d="M0 0"/></a><use xlink:href="https://example.invalid/x"/><use href="#local"/><a href="textedit:///input/score.ly:1:2:3"><text>note</text></a><rect style="fill:red" fill="url(https://example.invalid/x)" data-location="forged"/></svg>');
+            check('SVG active elements removed',!svg.querySelector('script,foreignObject,image'));
+            check('SVG active attributes removed',!svg.hasAttribute('onload')&&!svg.querySelector('rect').hasAttribute('style')&&!svg.querySelector('rect').hasAttribute('fill')&&!svg.querySelector('rect').hasAttribute('data-location'));
+            check('SVG external links removed',!svg.querySelector('a').hasAttribute('href')&&!svg.querySelector('use').hasAttributeNS('http://www.w3.org/1999/xlink','href'));
+            check('SVG local reference preserved',svg.querySelectorAll('use')[1].getAttribute('href')==='#local');
+            check('SVG source location preserved',svg.querySelector('[data-location]')?.getAttribute('data-location')==='textedit:///input/score.ly:1:2:3');
+            for(const markup of ['<!DOCTYPE svg><svg xmlns="http://www.w3.org/2000/svg"/>','<svg xmlns="http://www.w3.org/2000/svg">','x'.repeat(16*1024*1024+1)]){
+              let denied=false;try{sanitizeSVG(markup);}catch{denied=true;}check('unsafe SVG rejected',denied);
+            }
             await c.preload();
             await good();
             const r=await c.compile(req('#(let loop () (loop))\n{ c\'4 }',{timeoutMs:3000}));
@@ -110,6 +120,13 @@ jobs:
           }catch(e){checks.push({error:String(e),stack:e.stack});out.dataset.status='FAIL';}
           finally{c.dispose();out.textContent=JSON.stringify(checks);}
           JS
+          # Extract the actual exported sanitizer without starting the editor UI.
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('work/security')
+          src=(p/'demo.mjs').read_text()
+          (p/'svg-security.mjs').write_text(src[src.index('export function sanitizeSVG('):src.index('function render(')])
+          PY
           test -f work/security/packages/compiler/index.mjs
           node --check work/security/adversarial.mjs
       - name: Reject tampered pinned assets
