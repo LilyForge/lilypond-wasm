@@ -29,3 +29,6 @@ jobs:
           assert.throws(()=>applySync({projectId:'other',token:1,files:request.files},request,{mode:'diff',base:1,token:2,changed:[],removed:[]},2));
           console.log('Protocol negative smoke passed');
           JS
+
+      - name: Controller adversarial message smoke
+        run: node --test tests/phase09-controller.test.mjs
