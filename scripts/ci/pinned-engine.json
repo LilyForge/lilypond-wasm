@@ -23,6 +23,14 @@
       "name": "phase07-preview-evidence",
       "zipSha256": "bf3f3c410cbe10699f9d4b03d25a078ea24f24e4a254bffd7a44fbc566eddb1e",
       "expiresAt": "2026-12-24T14:23:52Z"
+    },
+    {
+      "description": "Verified source rebuild (pinned-engine-rebuild.yml, commit 0777a50, host cache hit sha256:a86bc769\u2026): all assets byte-identical to the pin.",
+      "runId": 50248933973,
+      "artifactId": 17208956494,
+      "name": "pinned-engine-50248933973-1",
+      "zipSha256": "cc636b4fa866c6d0fedaa27ccc7fd29713e6cf76b841cd41c12ab28d5c701c31",
+      "expiresAt": "2026-12-25T07:32:24Z"
     }
   ]
 }
