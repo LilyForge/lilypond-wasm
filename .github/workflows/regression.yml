@@ -3,7 +3,7 @@ name: Phase regression
 # that do not need a source build. Tiers:
 #   unit       Python/Node/TypeScript/syntax, no engine (~minutes)
 #   phase07-09 real headless Chrome acceptance and runtime restart cost on the
-#   pinned, verified engine; phase 07/09 suites also on Playwright Chromium,
+#   pinned, verified engine; phase 07/08/09 suites also on Playwright Chromium,
 #   Firefox and WebKit desktop
 # Not per push (source build or native reference, minutes to hours): phase01
 # build, phase02 worker, phase04 HTTP, phase05 experiments, phase06 runtime,
@@ -64,7 +64,7 @@ jobs:
   restart:
     needs: unit
     uses: ./.github/workflows/runtime-restart.yml
-  # Same phase 07 and phase 09 browser suites on Playwright desktop engines (pinned in
+  # Same phase 07, 08 and 09 browser suites on Playwright desktop engines (pinned in
   # scripts/browsers). Chromium is the driver control next to Google Chrome above.
   # Desktop WebKit is not Safari, iPadOS Safari or WKWebView.
   phase07-browsers:
@@ -74,6 +74,15 @@ jobs:
       matrix:
         browser: [chromium, firefox, webkit]
     uses: ./.github/workflows/phase07-e2e.yml
+    with:
+      browser: ${{ matrix.browser }}
+  phase08-browsers:
+    needs: unit
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    uses: ./.github/workflows/phase08-offline.yml
     with:
       browser: ${{ matrix.browser }}
   phase09-browsers:

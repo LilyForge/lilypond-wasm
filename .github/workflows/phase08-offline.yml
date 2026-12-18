@@ -3,7 +3,18 @@ on:
   # Called by regression.yml on every phase-branch push/PR (single entry point,
   # no duplicate runs). Manual dispatch is available from the default branch.
   workflow_call:
+    inputs:
+      browser:
+        description: chrome (Google Chrome + ChromeDriver) or a Playwright desktop engine
+        type: string
+        default: chrome
   workflow_dispatch:
+    inputs:
+      browser:
+        description: chrome (Google Chrome + ChromeDriver) or a Playwright desktop engine
+        type: choice
+        options: [chrome, chromium, firefox, webkit]
+        default: chrome
 permissions:
   contents: read
   actions: read
@@ -30,6 +41,15 @@ jobs:
           path: evidence
       - name: Verify pinned engine content
         run: python3 scripts/ci/pinned_engine.py verify evidence
+      - name: Install pinned Playwright browser
+        if: inputs.browser != 'chrome'
+        env:
+          BROWSER: ${{ inputs.browser }}
+        run: |
+          set -eux
+          npm ci --prefix scripts/browsers --ignore-scripts --no-audit --no-fund
+          scripts/browsers/node_modules/.bin/playwright install --with-deps "$BROWSER"
+          scripts/browsers/node_modules/.bin/playwright --version
       - name: Regressions and real pinned asset staging
         run: |
           set -eux
@@ -64,14 +84,20 @@ jobs:
           (cd work/vite-src && npx --yes --package vite@7.2.2 vite build --base /vite/ --outDir ../site/vite)
           cp -r work/site/app work/site/native
       - name: Browser offline, recovery, upgrade and rollback
+        env:
+          BROWSER: ${{ inputs.browser }}
         run: |
-          command -v chromedriver
-          google-chrome --version || chromium --version
-          python3 scripts/phase08/browser_test.py work/site work/upgrade acceptance
+          if [ "$BROWSER" = chrome ]; then
+            command -v chromedriver
+            google-chrome --version || chromium --version
+            python3 scripts/phase08/browser_test.py work/site work/upgrade acceptance
+          else
+            node scripts/browsers/phase08.mjs "$BROWSER" work/site work/upgrade acceptance
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: phase08-offline-evidence
+          name: phase08-offline-evidence${{ inputs.browser != 'chrome' && format('-{0}', inputs.browser) || '' }}
           path: |
             acceptance/
             work/site/app/release.json
