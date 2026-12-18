@@ -1,0 +1,2375 @@
+{
+  "capabilities": {
+    "acceptInsecureCerts": false,
+    "browserName": "chrome",
+    "browserVersion": "158.0.8127.88",
+    "chrome": {
+      "chromedriverVersion": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+      "userDataDir": "/tmp/org.chromium.Chromium.scoped_dir.2oW1I4"
+    },
+    "fedcm:accounts": true,
+    "goog:chromeOptions": {
+      "debuggerAddress": "localhost:41357"
+    },
+    "goog:processID": 4209,
+    "networkConnectionEnabled": false,
+    "pageLoadStrategy": "normal",
+    "platformName": "linux",
+    "proxy": {},
+    "setWindowRect": true,
+    "strictFileInteractability": false,
+    "timeouts": {
+      "implicit": 0,
+      "pageLoad": 300000,
+      "script": 30000
+    },
+    "unhandledPromptBehavior": "dismiss and notify",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "webauthn:extension:cmtgKey": true,
+    "webauthn:extension:credBlob": true,
+    "webauthn:extension:largeBlob": true,
+    "webauthn:extension:minPinLength": true,
+    "webauthn:extension:prf": true,
+    "webauthn:virtualAuthenticators": true
+  },
+  "result": {
+    "status": "PASS",
+    "impl": "interleaved",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 4,
+    "checks": [
+      {
+        "name": "warm-up succeeded",
+        "ok": true,
+        "detail": "baseline"
+      },
+      {
+        "name": "warm-up succeeded",
+        "ok": true,
+        "detail": "baseline"
+      },
+      {
+        "name": "warm-up succeeded",
+        "ok": true,
+        "detail": "current"
+      },
+      {
+        "name": "warm-up succeeded",
+        "ok": true,
+        "detail": "current"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "monody"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "baseline",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      },
+      {
+        "name": "identical output across implementations",
+        "ok": true,
+        "detail": {
+          "k": "current",
+          "fixture": "quartet"
+        }
+      }
+    ],
+    "rows": [
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 0,
+        "totalMs": 1072.100000000035,
+        "workerJobMs": 1071.5,
+        "instantiateAndSetupMs": 82.59999999997672,
+        "fsSetupMs": 78,
+        "mainMs": 988.6000000000349
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 0,
+        "totalMs": 994.7000000000116,
+        "workerJobMs": 994.4000000000233,
+        "instantiateAndSetupMs": 31.70000000001164,
+        "fsSetupMs": 27.29999999998836,
+        "mainMs": 962.2999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 1,
+        "totalMs": 971,
+        "workerJobMs": 970.5,
+        "instantiateAndSetupMs": 30.199999999953434,
+        "fsSetupMs": 25.899999999965075,
+        "mainMs": 940.1000000000349
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 1,
+        "totalMs": 1040.899999999965,
+        "workerJobMs": 1040.4000000000233,
+        "instantiateAndSetupMs": 73.59999999997672,
+        "fsSetupMs": 68.5,
+        "mainMs": 966.5999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 2,
+        "totalMs": 1103.4000000000233,
+        "workerJobMs": 1102.5999999999767,
+        "instantiateAndSetupMs": 37.70000000001164,
+        "fsSetupMs": 33.699999999953434,
+        "mainMs": 1064.7000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 2,
+        "totalMs": 1208,
+        "workerJobMs": 1207.600000000035,
+        "instantiateAndSetupMs": 80.10000000003492,
+        "fsSetupMs": 75.59999999997672,
+        "mainMs": 1127.399999999965
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 3,
+        "totalMs": 1204.2000000000116,
+        "workerJobMs": 1203.5999999999767,
+        "instantiateAndSetupMs": 140.79999999998836,
+        "fsSetupMs": 136.70000000001164,
+        "mainMs": 1062.7000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 3,
+        "totalMs": 1093,
+        "workerJobMs": 1092.5,
+        "instantiateAndSetupMs": 48.600000000034925,
+        "fsSetupMs": 26.600000000034925,
+        "mainMs": 1043.7999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 4,
+        "totalMs": 1038.2000000000116,
+        "workerJobMs": 1037.6999999999534,
+        "instantiateAndSetupMs": 88,
+        "fsSetupMs": 64.69999999995343,
+        "mainMs": 949.3000000000466
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 4,
+        "totalMs": 985,
+        "workerJobMs": 984.0999999999767,
+        "instantiateAndSetupMs": 24.20000000001164,
+        "fsSetupMs": 20.800000000046566,
+        "mainMs": 959.7999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 5,
+        "totalMs": 977.7999999999884,
+        "workerJobMs": 977.2000000000116,
+        "instantiateAndSetupMs": 22.70000000001164,
+        "fsSetupMs": 19.70000000001164,
+        "mainMs": 954.4000000000233
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 5,
+        "totalMs": 1006.0999999999767,
+        "workerJobMs": 1005.5999999999767,
+        "instantiateAndSetupMs": 60.899999999965075,
+        "fsSetupMs": 57.800000000046566,
+        "mainMs": 944.7000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 6,
+        "totalMs": 1047.9000000000233,
+        "workerJobMs": 1047.4000000000233,
+        "instantiateAndSetupMs": 26.600000000034925,
+        "fsSetupMs": 23.400000000023283,
+        "mainMs": 1020.5999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 6,
+        "totalMs": 1135.899999999965,
+        "workerJobMs": 1135.5,
+        "instantiateAndSetupMs": 97.09999999997672,
+        "fsSetupMs": 94,
+        "mainMs": 1038.2000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 7,
+        "totalMs": 1111.3000000000466,
+        "workerJobMs": 1099.2999999999884,
+        "instantiateAndSetupMs": 67.20000000001164,
+        "fsSetupMs": 64.09999999997672,
+        "mainMs": 1032
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 7,
+        "totalMs": 1060,
+        "workerJobMs": 1059.5,
+        "instantiateAndSetupMs": 40.40000000002328,
+        "fsSetupMs": 35.90000000002328,
+        "mainMs": 1019.0999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 8,
+        "totalMs": 1030.6999999999534,
+        "workerJobMs": 1026.5,
+        "instantiateAndSetupMs": 88.89999999996508,
+        "fsSetupMs": 71,
+        "mainMs": 937.2999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 8,
+        "totalMs": 1001.9000000000233,
+        "workerJobMs": 1001.2999999999884,
+        "instantiateAndSetupMs": 35.79999999998836,
+        "fsSetupMs": 30.400000000023283,
+        "mainMs": 965.3999999999651
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 9,
+        "totalMs": 962.7999999999884,
+        "workerJobMs": 961.4000000000233,
+        "instantiateAndSetupMs": 25.100000000034925,
+        "fsSetupMs": 19.70000000001164,
+        "mainMs": 936.2000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 9,
+        "totalMs": 1030.7000000000116,
+        "workerJobMs": 1029.600000000035,
+        "instantiateAndSetupMs": 74.90000000002328,
+        "fsSetupMs": 71.30000000004657,
+        "mainMs": 954.5999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 10,
+        "totalMs": 1049.7000000000116,
+        "workerJobMs": 1049.3000000000466,
+        "instantiateAndSetupMs": 23.600000000034925,
+        "fsSetupMs": 20.20000000001164,
+        "mainMs": 1025.5
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 10,
+        "totalMs": 1098.899999999965,
+        "workerJobMs": 1098.5,
+        "instantiateAndSetupMs": 80.79999999998836,
+        "fsSetupMs": 69.5,
+        "mainMs": 1017.5999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 11,
+        "totalMs": 1112.5,
+        "workerJobMs": 1107,
+        "instantiateAndSetupMs": 74.09999999997672,
+        "fsSetupMs": 70.5,
+        "mainMs": 1032.7999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 11,
+        "totalMs": 1036.100000000035,
+        "workerJobMs": 1030.399999999965,
+        "instantiateAndSetupMs": 30,
+        "fsSetupMs": 23.29999999998836,
+        "mainMs": 1000.2000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 12,
+        "totalMs": 1020.2999999999884,
+        "workerJobMs": 1019.9000000000233,
+        "instantiateAndSetupMs": 66.5,
+        "fsSetupMs": 63.29999999998836,
+        "mainMs": 953.2999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 12,
+        "totalMs": 1002.2999999999884,
+        "workerJobMs": 1001.7999999999884,
+        "instantiateAndSetupMs": 45.399999999965075,
+        "fsSetupMs": 39.90000000002328,
+        "mainMs": 956.3000000000466
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 13,
+        "totalMs": 968.4000000000233,
+        "workerJobMs": 962.1000000000349,
+        "instantiateAndSetupMs": 23.5,
+        "fsSetupMs": 20.20000000001164,
+        "mainMs": 938.5
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 13,
+        "totalMs": 1055.7999999999884,
+        "workerJobMs": 1051,
+        "instantiateAndSetupMs": 73.79999999998836,
+        "fsSetupMs": 70.40000000002328,
+        "mainMs": 976.8999999999651
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 14,
+        "totalMs": 1044.2999999999884,
+        "workerJobMs": 1043.7999999999884,
+        "instantiateAndSetupMs": 24.70000000001164,
+        "fsSetupMs": 21.5,
+        "mainMs": 1019
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 14,
+        "totalMs": 1125.2000000000116,
+        "workerJobMs": 1124.2000000000116,
+        "instantiateAndSetupMs": 84,
+        "fsSetupMs": 79.90000000002328,
+        "mainMs": 1040.0999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 15,
+        "totalMs": 1119.4000000000233,
+        "workerJobMs": 1114.7999999999884,
+        "instantiateAndSetupMs": 74.89999999996508,
+        "fsSetupMs": 71.20000000001164,
+        "mainMs": 1039.8000000000466
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 15,
+        "totalMs": 1064.7999999999884,
+        "workerJobMs": 1064.4000000000233,
+        "instantiateAndSetupMs": 31,
+        "fsSetupMs": 24,
+        "mainMs": 1033.2000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 16,
+        "totalMs": 1000.2000000000116,
+        "workerJobMs": 999.6999999999534,
+        "instantiateAndSetupMs": 69.39999999996508,
+        "fsSetupMs": 58.29999999998836,
+        "mainMs": 930.2999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 16,
+        "totalMs": 959.5,
+        "workerJobMs": 958.3999999999651,
+        "instantiateAndSetupMs": 30.900000000023283,
+        "fsSetupMs": 27.20000000001164,
+        "mainMs": 927.3999999999651
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 17,
+        "totalMs": 973.1999999999534,
+        "workerJobMs": 968.5,
+        "instantiateAndSetupMs": 25.400000000023283,
+        "fsSetupMs": 22.199999999953434,
+        "mainMs": 942.8999999999651
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 17,
+        "totalMs": 1031.3000000000466,
+        "workerJobMs": 1026.2999999999884,
+        "instantiateAndSetupMs": 79.19999999995343,
+        "fsSetupMs": 75.20000000001164,
+        "mainMs": 947
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 18,
+        "totalMs": 1025.899999999965,
+        "workerJobMs": 1025.4000000000233,
+        "instantiateAndSetupMs": 24.29999999998836,
+        "fsSetupMs": 20.600000000034925,
+        "mainMs": 1001
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 18,
+        "totalMs": 1107.9000000000233,
+        "workerJobMs": 1107.4000000000233,
+        "instantiateAndSetupMs": 80.40000000002328,
+        "fsSetupMs": 72.29999999998836,
+        "mainMs": 1026.7999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 19,
+        "totalMs": 1092.399999999965,
+        "workerJobMs": 1087.5,
+        "instantiateAndSetupMs": 65.60000000003492,
+        "fsSetupMs": 61.899999999965075,
+        "mainMs": 1021.7999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 19,
+        "totalMs": 1065.2000000000116,
+        "workerJobMs": 1064.7999999999884,
+        "instantiateAndSetupMs": 36.90000000002328,
+        "fsSetupMs": 32,
+        "mainMs": 1027.7999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 20,
+        "totalMs": 1009.7999999999884,
+        "workerJobMs": 1009.2000000000116,
+        "instantiateAndSetupMs": 74.90000000002328,
+        "fsSetupMs": 71.30000000004657,
+        "mainMs": 934.0999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 20,
+        "totalMs": 955.9000000000233,
+        "workerJobMs": 955.1000000000349,
+        "instantiateAndSetupMs": 33.100000000034925,
+        "fsSetupMs": 28.300000000046566,
+        "mainMs": 921.8999999999651
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 21,
+        "totalMs": 958,
+        "workerJobMs": 948.6000000000349,
+        "instantiateAndSetupMs": 24.20000000001164,
+        "fsSetupMs": 20.300000000046566,
+        "mainMs": 924.2999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 21,
+        "totalMs": 1028.0999999999767,
+        "workerJobMs": 1022.5999999999767,
+        "instantiateAndSetupMs": 77.5,
+        "fsSetupMs": 73.5,
+        "mainMs": 945
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 22,
+        "totalMs": 1075,
+        "workerJobMs": 1074,
+        "instantiateAndSetupMs": 36.59999999997672,
+        "fsSetupMs": 31.800000000046566,
+        "mainMs": 1037.2999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 22,
+        "totalMs": 1106.5,
+        "workerJobMs": 1101.5,
+        "instantiateAndSetupMs": 73.5,
+        "fsSetupMs": 69.40000000002328,
+        "mainMs": 1027.7000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 23,
+        "totalMs": 1100.8000000000466,
+        "workerJobMs": 1100.399999999965,
+        "instantiateAndSetupMs": 67,
+        "fsSetupMs": 63.199999999953434,
+        "mainMs": 1033.0999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 23,
+        "totalMs": 1059.7999999999884,
+        "workerJobMs": 1059.2000000000116,
+        "instantiateAndSetupMs": 41,
+        "fsSetupMs": 36.20000000001164,
+        "mainMs": 1018
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 24,
+        "totalMs": 1037.899999999965,
+        "workerJobMs": 1032.399999999965,
+        "instantiateAndSetupMs": 79.29999999998836,
+        "fsSetupMs": 75,
+        "mainMs": 953.0999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 24,
+        "totalMs": 981.8000000000466,
+        "workerJobMs": 980.6999999999534,
+        "instantiateAndSetupMs": 42,
+        "fsSetupMs": 36.70000000001164,
+        "mainMs": 938.6999999999534
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 25,
+        "totalMs": 994.5999999999767,
+        "workerJobMs": 994.2000000000116,
+        "instantiateAndSetupMs": 42,
+        "fsSetupMs": 38,
+        "mainMs": 952.1000000000349
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 25,
+        "totalMs": 1050,
+        "workerJobMs": 1049.5,
+        "instantiateAndSetupMs": 70.79999999998836,
+        "fsSetupMs": 67.19999999995343,
+        "mainMs": 978.5999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 26,
+        "totalMs": 1080.9000000000233,
+        "workerJobMs": 1079.9000000000233,
+        "instantiateAndSetupMs": 35,
+        "fsSetupMs": 30,
+        "mainMs": 1044.7999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 26,
+        "totalMs": 1135.5999999999767,
+        "workerJobMs": 1130.9000000000233,
+        "instantiateAndSetupMs": 79.70000000001164,
+        "fsSetupMs": 71.5,
+        "mainMs": 1051.0999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 27,
+        "totalMs": 1129.4000000000233,
+        "workerJobMs": 1126.9000000000233,
+        "instantiateAndSetupMs": 87.60000000003492,
+        "fsSetupMs": 78.79999999998836,
+        "mainMs": 1038.7000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 27,
+        "totalMs": 1067,
+        "workerJobMs": 1066.399999999965,
+        "instantiateAndSetupMs": 28.5,
+        "fsSetupMs": 19.599999999976717,
+        "mainMs": 1037.6999999999534
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 28,
+        "totalMs": 1047.399999999965,
+        "workerJobMs": 1046.5,
+        "instantiateAndSetupMs": 76.90000000002328,
+        "fsSetupMs": 72.69999999995343,
+        "mainMs": 969.5
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 28,
+        "totalMs": 1012.7000000000116,
+        "workerJobMs": 1005.2999999999884,
+        "instantiateAndSetupMs": 34.20000000001164,
+        "fsSetupMs": 30.199999999953434,
+        "mainMs": 971
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 29,
+        "totalMs": 975.4000000000233,
+        "workerJobMs": 969.6999999999534,
+        "instantiateAndSetupMs": 21.900000000023283,
+        "fsSetupMs": 19,
+        "mainMs": 947.5999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 29,
+        "totalMs": 1046.6999999999534,
+        "workerJobMs": 1045.9000000000233,
+        "instantiateAndSetupMs": 76.30000000004657,
+        "fsSetupMs": 72.40000000002328,
+        "mainMs": 969.3999999999651
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 30,
+        "totalMs": 1065.3000000000466,
+        "workerJobMs": 1064.7999999999884,
+        "instantiateAndSetupMs": 28.20000000001164,
+        "fsSetupMs": 24.399999999965075,
+        "mainMs": 1036.5
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 30,
+        "totalMs": 1109.399999999965,
+        "workerJobMs": 1109,
+        "instantiateAndSetupMs": 78.70000000001164,
+        "fsSetupMs": 74.5,
+        "mainMs": 1030.100000000035
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 31,
+        "totalMs": 1090,
+        "workerJobMs": 1085.0999999999767,
+        "instantiateAndSetupMs": 64.79999999998836,
+        "fsSetupMs": 61.09999999997672,
+        "mainMs": 1020.2000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 31,
+        "totalMs": 1067,
+        "workerJobMs": 1066.1999999999534,
+        "instantiateAndSetupMs": 35.29999999998836,
+        "fsSetupMs": 25.199999999953434,
+        "mainMs": 1030.7000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 32,
+        "totalMs": 1046.5,
+        "workerJobMs": 1041.7999999999884,
+        "instantiateAndSetupMs": 83.29999999998836,
+        "fsSetupMs": 71.5,
+        "mainMs": 958.2000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 32,
+        "totalMs": 974.1000000000349,
+        "workerJobMs": 973.2999999999884,
+        "instantiateAndSetupMs": 28.5,
+        "fsSetupMs": 25,
+        "mainMs": 944.6000000000349
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 33,
+        "totalMs": 966,
+        "workerJobMs": 964.2999999999884,
+        "instantiateAndSetupMs": 23.100000000034925,
+        "fsSetupMs": 19.599999999976717,
+        "mainMs": 941.0999999999767
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 33,
+        "totalMs": 1018.6999999999534,
+        "workerJobMs": 1014,
+        "instantiateAndSetupMs": 76.40000000002328,
+        "fsSetupMs": 68.29999999998836,
+        "mainMs": 937.5
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 34,
+        "totalMs": 1058.8000000000466,
+        "workerJobMs": 1057.7000000000116,
+        "instantiateAndSetupMs": 27.5,
+        "fsSetupMs": 22.599999999976717,
+        "mainMs": 1030.2000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 34,
+        "totalMs": 1113,
+        "workerJobMs": 1111.399999999965,
+        "instantiateAndSetupMs": 72.70000000001164,
+        "fsSetupMs": 69.09999999997672,
+        "mainMs": 1038.5
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 35,
+        "totalMs": 1099.2999999999884,
+        "workerJobMs": 1098.7999999999884,
+        "instantiateAndSetupMs": 66.20000000001164,
+        "fsSetupMs": 62.5,
+        "mainMs": 1032.5
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 35,
+        "totalMs": 1055.399999999965,
+        "workerJobMs": 1054.600000000035,
+        "instantiateAndSetupMs": 35.5,
+        "fsSetupMs": 30.599999999976717,
+        "mainMs": 1019
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 36,
+        "totalMs": 1028.8000000000466,
+        "workerJobMs": 1022.8999999999651,
+        "instantiateAndSetupMs": 73.5,
+        "fsSetupMs": 66.40000000002328,
+        "mainMs": 949.2999999999884
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 36,
+        "totalMs": 965.9000000000233,
+        "workerJobMs": 964.7999999999884,
+        "instantiateAndSetupMs": 26.399999999965075,
+        "fsSetupMs": 21.70000000001164,
+        "mainMs": 938.4000000000233
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "monody",
+        "i": 37,
+        "totalMs": 954.3999999999651,
+        "workerJobMs": 953,
+        "instantiateAndSetupMs": 22.900000000023283,
+        "fsSetupMs": 19.199999999953434,
+        "mainMs": 929.9000000000233
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "monody",
+        "i": 37,
+        "totalMs": 1033.5,
+        "workerJobMs": 1028.899999999965,
+        "instantiateAndSetupMs": 77.79999999998836,
+        "fsSetupMs": 70.5,
+        "mainMs": 950.9000000000233
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 38,
+        "totalMs": 1050.5,
+        "workerJobMs": 1050,
+        "instantiateAndSetupMs": 29.599999999976717,
+        "fsSetupMs": 26.400000000023283,
+        "mainMs": 1020.2000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 38,
+        "totalMs": 1098.7999999999884,
+        "workerJobMs": 1097.3000000000466,
+        "instantiateAndSetupMs": 75.59999999997672,
+        "fsSetupMs": 72,
+        "mainMs": 1021.5
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "baseline",
+        "fixture": "quartet",
+        "i": 39,
+        "totalMs": 1110.0999999999767,
+        "workerJobMs": 1109.100000000035,
+        "instantiateAndSetupMs": 71,
+        "fsSetupMs": 67.09999999997672,
+        "mainMs": 1037.7000000000116
+      },
+      {
+        "scenario": "interleaved",
+        "impl": "current",
+        "fixture": "quartet",
+        "i": 39,
+        "totalMs": 1050,
+        "workerJobMs": 1049.2000000000116,
+        "instantiateAndSetupMs": 34.100000000034925,
+        "fsSetupMs": 28.400000000023283,
+        "mainMs": 1015
+      }
+    ],
+    "summary": {
+      "baseline/monody": {
+        "totalMs": {
+          "n": 20,
+          "min": 1000.2000000000116,
+          "p50": 1031.3000000000466,
+          "p95": 1055.7999999999884,
+          "max": 1072.100000000035
+        },
+        "workerJobMs": {
+          "n": 20,
+          "min": 999.6999999999534,
+          "p50": 1028.899999999965,
+          "p95": 1051,
+          "max": 1071.5
+        },
+        "instantiateAndSetupMs": {
+          "n": 20,
+          "min": 60.899999999965075,
+          "p50": 76.30000000004657,
+          "p95": 88,
+          "max": 88.89999999996508
+        },
+        "fsSetupMs": {
+          "n": 20,
+          "min": 57.800000000046566,
+          "p50": 70.5,
+          "p95": 75.20000000001164,
+          "max": 78
+        },
+        "mainMs": {
+          "n": 20,
+          "min": 930.2999999999884,
+          "p50": 950.9000000000233,
+          "p95": 978.5999999999767,
+          "max": 988.6000000000349
+        }
+      },
+      "baseline/quartet": {
+        "totalMs": {
+          "n": 20,
+          "min": 1090,
+          "p50": 1110.0999999999767,
+          "p95": 1204.2000000000116,
+          "max": 1208
+        },
+        "workerJobMs": {
+          "n": 20,
+          "min": 1085.0999999999767,
+          "p50": 1107.4000000000233,
+          "p95": 1203.5999999999767,
+          "max": 1207.600000000035
+        },
+        "instantiateAndSetupMs": {
+          "n": 20,
+          "min": 64.79999999998836,
+          "p50": 74.89999999996508,
+          "p95": 97.09999999997672,
+          "max": 140.79999999998836
+        },
+        "fsSetupMs": {
+          "n": 20,
+          "min": 61.09999999997672,
+          "p50": 70.5,
+          "p95": 94,
+          "max": 136.70000000001164
+        },
+        "mainMs": {
+          "n": 20,
+          "min": 1017.5999999999767,
+          "p50": 1032.7999999999884,
+          "p95": 1062.7000000000116,
+          "max": 1127.399999999965
+        }
+      },
+      "current/monody": {
+        "totalMs": {
+          "n": 20,
+          "min": 954.3999999999651,
+          "p50": 973.1999999999534,
+          "p95": 1002.2999999999884,
+          "max": 1012.7000000000116
+        },
+        "workerJobMs": {
+          "n": 20,
+          "min": 948.6000000000349,
+          "p50": 969.6999999999534,
+          "p95": 1001.7999999999884,
+          "max": 1005.2999999999884
+        },
+        "instantiateAndSetupMs": {
+          "n": 20,
+          "min": 21.900000000023283,
+          "p50": 26.399999999965075,
+          "p95": 42,
+          "max": 45.399999999965075
+        },
+        "fsSetupMs": {
+          "n": 20,
+          "min": 19,
+          "p50": 22.199999999953434,
+          "p95": 38,
+          "max": 39.90000000002328
+        },
+        "mainMs": {
+          "n": 20,
+          "min": 921.8999999999651,
+          "p50": 941.0999999999767,
+          "p95": 965.3999999999651,
+          "max": 971
+        }
+      },
+      "current/quartet": {
+        "totalMs": {
+          "n": 20,
+          "min": 1025.899999999965,
+          "p50": 1059.7999999999884,
+          "p95": 1093,
+          "max": 1103.4000000000233
+        },
+        "workerJobMs": {
+          "n": 20,
+          "min": 1025.4000000000233,
+          "p50": 1059.2000000000116,
+          "p95": 1092.5,
+          "max": 1102.5999999999767
+        },
+        "instantiateAndSetupMs": {
+          "n": 20,
+          "min": 23.600000000034925,
+          "p50": 31,
+          "p95": 41,
+          "max": 48.600000000034925
+        },
+        "fsSetupMs": {
+          "n": 20,
+          "min": 19.599999999976717,
+          "p50": 25.199999999953434,
+          "p95": 35.90000000002328,
+          "max": 36.20000000001164
+        },
+        "mainMs": {
+          "n": 20,
+          "min": 1000.2000000000116,
+          "p50": 1025.5,
+          "p95": 1044.7999999999884,
+          "max": 1064.7000000000116
+        }
+      }
+    }
+  }
+}

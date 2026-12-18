@@ -1,0 +1,1294 @@
+{
+  "capabilities": {
+    "acceptInsecureCerts": false,
+    "browserName": "chrome",
+    "browserVersion": "158.0.8127.88",
+    "chrome": {
+      "chromedriverVersion": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+      "userDataDir": "/tmp/org.chromium.Chromium.scoped_dir.3qeMb8"
+    },
+    "fedcm:accounts": true,
+    "goog:chromeOptions": {
+      "debuggerAddress": "localhost:37951"
+    },
+    "goog:processID": 3593,
+    "networkConnectionEnabled": false,
+    "pageLoadStrategy": "normal",
+    "platformName": "linux",
+    "proxy": {},
+    "setWindowRect": true,
+    "strictFileInteractability": false,
+    "timeouts": {
+      "implicit": 0,
+      "pageLoad": 300000,
+      "script": 30000
+    },
+    "unhandledPromptBehavior": "dismiss and notify",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "webauthn:extension:cmtgKey": true,
+    "webauthn:extension:credBlob": true,
+    "webauthn:extension:largeBlob": true,
+    "webauthn:extension:minPinLength": true,
+    "webauthn:extension:prf": true,
+    "webauthn:virtualAuthenticators": true
+  },
+  "result": {
+    "status": "PASS",
+    "impl": "baseline",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 4,
+    "checks": [
+      {
+        "name": "implementation selected",
+        "ok": true,
+        "detail": "baseline"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "first-job",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "first-job",
+          "fixture": "monody",
+          "i": 0
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 1
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 2
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 3
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 4
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 5
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 6
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 7
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 8
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 9
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 10
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 11
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 12
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 13
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 14
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 15
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 16
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 17
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 18
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 19
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 20
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "after-restart",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "after-restart",
+          "fixture": "monody",
+          "i": 100
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "after-restart",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "after-restart",
+          "fixture": "monody",
+          "i": 101
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "after-restart",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "after-restart",
+          "fixture": "monody",
+          "i": 102
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "hostile",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "hostile job observed the runtime",
+        "ok": true,
+        "detail": [
+          "Preprocessing graphical objects...",
+          "Finding the ideal number of pages...",
+          "Fitting music on 1 page...",
+          "Drawing systems...",
+          "Success: compilation successfully completed"
+        ]
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "integrity-guard",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "runtime file unchanged in next job",
+        "ok": true,
+        "detail": {
+          "before": "fonts.conf size: 281",
+          "after": "fonts.conf size: 281"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "after-hostile",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "after-hostile",
+          "fixture": "monody",
+          "i": 202
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "after-hostile",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "after-hostile",
+          "fixture": "quartet",
+          "i": 203
+        }
+      }
+    ],
+    "rows": [
+      {
+        "scenario": "first-job",
+        "fixture": "monody",
+        "i": 0,
+        "totalMs": 2377.899999999965,
+        "workerWasReady": false,
+        "preloadMs": 510.70000000001164,
+        "workerJobMs": 1865.7999999999884,
+        "instantiateAndSetupMs": 100.79999999998836,
+        "fsSetupMs": 82.20000000001164,
+        "mainMs": 1764.2000000000116,
+        "extractMs": 0.20000000001164153,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 1,
+        "totalMs": 1030,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1029.4000000000233,
+        "instantiateAndSetupMs": 79.70000000001164,
+        "fsSetupMs": 72.89999999996508,
+        "mainMs": 949.3999999999651,
+        "extractMs": 0.1000000000349246,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 2,
+        "totalMs": 1116,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1115.1999999999534,
+        "instantiateAndSetupMs": 77.59999999997672,
+        "fsSetupMs": 72.40000000002328,
+        "mainMs": 1037.3000000000466,
+        "extractMs": 0.09999999997671694,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 3,
+        "totalMs": 1001,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1000.6000000000349,
+        "instantiateAndSetupMs": 75.20000000001164,
+        "fsSetupMs": 70.20000000001164,
+        "mainMs": 925.2000000000116,
+        "extractMs": 0.20000000001164153,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 4,
+        "totalMs": 1092.5999999999767,
+        "workerWasReady": true,
+        "preloadMs": 0.09999999997671694,
+        "workerJobMs": 1092.0999999999767,
+        "instantiateAndSetupMs": 75.39999999996508,
+        "fsSetupMs": 71.5,
+        "mainMs": 1016.6000000000349,
+        "extractMs": 0.09999999997671694,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 5,
+        "totalMs": 991.9000000000233,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 991,
+        "instantiateAndSetupMs": 77.29999999998836,
+        "fsSetupMs": 73.69999999995343,
+        "mainMs": 913.5,
+        "extractMs": 0.09999999997671694,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 6,
+        "totalMs": 1089.2000000000116,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1083.5999999999767,
+        "instantiateAndSetupMs": 89.29999999998836,
+        "fsSetupMs": 86.09999999997672,
+        "mainMs": 994.1000000000349,
+        "extractMs": 0.09999999997671694,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 7,
+        "totalMs": 999.2999999999884,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 976.4000000000233,
+        "instantiateAndSetupMs": 72.90000000002328,
+        "fsSetupMs": 69.40000000002328,
+        "mainMs": 903.2999999999884,
+        "extractMs": 0,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 8,
+        "totalMs": 1083.600000000035,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1078.2999999999884,
+        "instantiateAndSetupMs": 76.40000000002328,
+        "fsSetupMs": 72.40000000002328,
+        "mainMs": 1001.7000000000116,
+        "extractMs": 0.09999999997671694,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 9,
+        "totalMs": 1019.5999999999767,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1014.5999999999767,
+        "instantiateAndSetupMs": 73.59999999997672,
+        "fsSetupMs": 69.89999999996508,
+        "mainMs": 940.7999999999884,
+        "extractMs": 0.1000000000349246,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 10,
+        "totalMs": 1207.7000000000116,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1198.5999999999767,
+        "instantiateAndSetupMs": 100.09999999997672,
+        "fsSetupMs": 95.89999999996508,
+        "mainMs": 1098.4000000000233,
+        "extractMs": 0.09999999997671694,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 11,
+        "totalMs": 972.4000000000233,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 967.3999999999651,
+        "instantiateAndSetupMs": 62,
+        "fsSetupMs": 58.899999999965075,
+        "mainMs": 905.2999999999884,
+        "extractMs": 0.09999999997671694,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 12,
+        "totalMs": 1052.2999999999884,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1051.8000000000466,
+        "instantiateAndSetupMs": 66,
+        "fsSetupMs": 62,
+        "mainMs": 985.6000000000349,
+        "extractMs": 0.20000000001164153,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 13,
+        "totalMs": 954.3999999999651,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 953.7000000000116,
+        "instantiateAndSetupMs": 66.09999999997672,
+        "fsSetupMs": 61.79999999998836,
+        "mainMs": 887.4000000000233,
+        "extractMs": 0,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 14,
+        "totalMs": 1097.8000000000466,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1097.5,
+        "instantiateAndSetupMs": 108.09999999997672,
+        "fsSetupMs": 104.40000000002328,
+        "mainMs": 989.2999999999884,
+        "extractMs": 0.1000000000349246,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 15,
+        "totalMs": 971.0999999999767,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 955.2000000000116,
+        "instantiateAndSetupMs": 66.20000000001164,
+        "fsSetupMs": 63.20000000001164,
+        "mainMs": 888.7999999999884,
+        "extractMs": 0.09999999997671694,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 16,
+        "totalMs": 1028.9000000000233,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1028.2999999999884,
+        "instantiateAndSetupMs": 60.29999999998836,
+        "fsSetupMs": 57.29999999998836,
+        "mainMs": 967.9000000000233,
+        "extractMs": 0.09999999997671694,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 17,
+        "totalMs": 995.7999999999884,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 995.5,
+        "instantiateAndSetupMs": 96.09999999997672,
+        "fsSetupMs": 92.79999999998836,
+        "mainMs": 899.2000000000116,
+        "extractMs": 0.1000000000349246,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 18,
+        "totalMs": 1088,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1073.5,
+        "instantiateAndSetupMs": 85.90000000002328,
+        "fsSetupMs": 82.70000000001164,
+        "mainMs": 987.5,
+        "extractMs": 0,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 19,
+        "totalMs": 988.5999999999767,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 983.3000000000466,
+        "instantiateAndSetupMs": 73.60000000003492,
+        "fsSetupMs": 70.59999999997672,
+        "mainMs": 909.7000000000116,
+        "extractMs": 0,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 20,
+        "totalMs": 1058,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1053.5999999999767,
+        "instantiateAndSetupMs": 74.19999999995343,
+        "fsSetupMs": 71.29999999998836,
+        "mainMs": 979.2000000000116,
+        "extractMs": 0.20000000001164153,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "after-restart",
+        "fixture": "monody",
+        "i": 100,
+        "totalMs": 1298.2999999999884,
+        "workerWasReady": false,
+        "preloadMs": 314.29999999998836,
+        "workerJobMs": 983.2999999999884,
+        "instantiateAndSetupMs": 78.79999999998836,
+        "fsSetupMs": 71.09999999997672,
+        "mainMs": 903.6000000000349,
+        "extractMs": 0.20000000001164153,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "after-restart",
+        "fixture": "monody",
+        "i": 101,
+        "totalMs": 1320.7000000000116,
+        "workerWasReady": false,
+        "preloadMs": 316.6000000000349,
+        "workerJobMs": 1003.7000000000116,
+        "instantiateAndSetupMs": 85.30000000004657,
+        "fsSetupMs": 77.20000000001164,
+        "mainMs": 917.3999999999651,
+        "extractMs": 0.20000000001164153,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "after-restart",
+        "fixture": "monody",
+        "i": 102,
+        "totalMs": 1320.2000000000116,
+        "workerWasReady": false,
+        "preloadMs": 320.29999999998836,
+        "workerJobMs": 999.5,
+        "instantiateAndSetupMs": 81.89999999996508,
+        "fsSetupMs": 73.79999999998836,
+        "mainMs": 916.7999999999884,
+        "extractMs": 0.20000000001164153,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "hostile",
+        "fixture": "monody",
+        "i": 200,
+        "totalMs": 768.7000000000116,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 768.2999999999884,
+        "instantiateAndSetupMs": 77.19999999995343,
+        "fsSetupMs": 71.40000000002328,
+        "mainMs": 690.8000000000466,
+        "extractMs": 0.19999999995343387,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "integrity-guard",
+        "fixture": "monody",
+        "i": 201,
+        "totalMs": 737.6999999999534,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 737.2000000000116,
+        "instantiateAndSetupMs": 69.80000000004657,
+        "fsSetupMs": 65.79999999998836,
+        "mainMs": 667.2999999999884,
+        "extractMs": 0.09999999997671694,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "after-hostile",
+        "fixture": "monody",
+        "i": 202,
+        "totalMs": 972,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 971.7000000000116,
+        "instantiateAndSetupMs": 72.70000000001164,
+        "fsSetupMs": 68.5,
+        "mainMs": 898.7999999999884,
+        "extractMs": 0.1000000000349246,
+        "milestones": null,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "after-hostile",
+        "fixture": "quartet",
+        "i": 203,
+        "totalMs": 1059.7000000000116,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1059.4000000000233,
+        "instantiateAndSetupMs": 74,
+        "fsSetupMs": 70.20000000001164,
+        "mainMs": 985.1999999999534,
+        "extractMs": 0,
+        "milestones": null,
+        "linearBytes": 134217728
+      }
+    ],
+    "summary": {
+      "first-job/monody": {
+        "totalMs": {
+          "n": 1,
+          "min": 2377.899999999965,
+          "p50": 2377.899999999965,
+          "p95": 2377.899999999965,
+          "max": 2377.899999999965
+        },
+        "workerJobMs": {
+          "n": 1,
+          "min": 1865.7999999999884,
+          "p50": 1865.7999999999884,
+          "p95": 1865.7999999999884,
+          "max": 1865.7999999999884
+        },
+        "instantiateAndSetupMs": {
+          "n": 1,
+          "min": 100.79999999998836,
+          "p50": 100.79999999998836,
+          "p95": 100.79999999998836,
+          "max": 100.79999999998836
+        },
+        "fsSetupMs": {
+          "n": 1,
+          "min": 82.20000000001164,
+          "p50": 82.20000000001164,
+          "p95": 82.20000000001164,
+          "max": 82.20000000001164
+        },
+        "mainMs": {
+          "n": 1,
+          "min": 1764.2000000000116,
+          "p50": 1764.2000000000116,
+          "p95": 1764.2000000000116,
+          "max": 1764.2000000000116
+        },
+        "extractMs": {
+          "n": 1,
+          "min": 0.20000000001164153,
+          "p50": 0.20000000001164153,
+          "p95": 0.20000000001164153,
+          "max": 0.20000000001164153
+        }
+      },
+      "warm/monody": {
+        "totalMs": {
+          "n": 10,
+          "min": 954.3999999999651,
+          "p50": 991.9000000000233,
+          "p95": 1030,
+          "max": 1030
+        },
+        "workerJobMs": {
+          "n": 10,
+          "min": 953.7000000000116,
+          "p50": 983.3000000000466,
+          "p95": 1029.4000000000233,
+          "max": 1029.4000000000233
+        },
+        "instantiateAndSetupMs": {
+          "n": 10,
+          "min": 62,
+          "p50": 73.59999999997672,
+          "p95": 96.09999999997672,
+          "max": 96.09999999997672
+        },
+        "fsSetupMs": {
+          "n": 10,
+          "min": 58.899999999965075,
+          "p50": 69.89999999996508,
+          "p95": 92.79999999998836,
+          "max": 92.79999999998836
+        },
+        "mainMs": {
+          "n": 10,
+          "min": 887.4000000000233,
+          "p50": 905.2999999999884,
+          "p95": 949.3999999999651,
+          "max": 949.3999999999651
+        },
+        "extractMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0.09999999997671694,
+          "p95": 0.20000000001164153,
+          "max": 0.20000000001164153
+        }
+      },
+      "warm/quartet": {
+        "totalMs": {
+          "n": 10,
+          "min": 1028.9000000000233,
+          "p50": 1088,
+          "p95": 1207.7000000000116,
+          "max": 1207.7000000000116
+        },
+        "workerJobMs": {
+          "n": 10,
+          "min": 1028.2999999999884,
+          "p50": 1078.2999999999884,
+          "p95": 1198.5999999999767,
+          "max": 1198.5999999999767
+        },
+        "instantiateAndSetupMs": {
+          "n": 10,
+          "min": 60.29999999998836,
+          "p50": 76.40000000002328,
+          "p95": 108.09999999997672,
+          "max": 108.09999999997672
+        },
+        "fsSetupMs": {
+          "n": 10,
+          "min": 57.29999999998836,
+          "p50": 72.40000000002328,
+          "p95": 104.40000000002328,
+          "max": 104.40000000002328
+        },
+        "mainMs": {
+          "n": 10,
+          "min": 967.9000000000233,
+          "p50": 989.2999999999884,
+          "p95": 1098.4000000000233,
+          "max": 1098.4000000000233
+        },
+        "extractMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0.09999999997671694,
+          "p95": 0.20000000001164153,
+          "max": 0.20000000001164153
+        }
+      },
+      "after-restart/monody": {
+        "totalMs": {
+          "n": 3,
+          "min": 1298.2999999999884,
+          "p50": 1320.2000000000116,
+          "p95": 1320.7000000000116,
+          "max": 1320.7000000000116
+        },
+        "workerJobMs": {
+          "n": 3,
+          "min": 983.2999999999884,
+          "p50": 999.5,
+          "p95": 1003.7000000000116,
+          "max": 1003.7000000000116
+        },
+        "instantiateAndSetupMs": {
+          "n": 3,
+          "min": 78.79999999998836,
+          "p50": 81.89999999996508,
+          "p95": 85.30000000004657,
+          "max": 85.30000000004657
+        },
+        "fsSetupMs": {
+          "n": 3,
+          "min": 71.09999999997672,
+          "p50": 73.79999999998836,
+          "p95": 77.20000000001164,
+          "max": 77.20000000001164
+        },
+        "mainMs": {
+          "n": 3,
+          "min": 903.6000000000349,
+          "p50": 916.7999999999884,
+          "p95": 917.3999999999651,
+          "max": 917.3999999999651
+        },
+        "extractMs": {
+          "n": 3,
+          "min": 0.20000000001164153,
+          "p50": 0.20000000001164153,
+          "p95": 0.20000000001164153,
+          "max": 0.20000000001164153
+        }
+      }
+    },
+    "milestones": {}
+  }
+}

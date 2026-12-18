@@ -70,3 +70,32 @@ Local cross-check (Apple silicon, 16 threads, Chromium in the app's browser pane
 | Measured improvement or baseline kept | PASS: Module retention improves restart load; adaptive supersede and background retention not improved on desktop, baseline defaults kept |
 | No unmotivated peak memory increase | PASS by construction (retained code is shared with the live worker; nothing kept on suspension by default); RSS NOT RUN |
 | Mobile restart cost, background memory, adaptive policy on devices | NOT RUN (phase 10) |
+
+## Per-pass profile and shared runtime files — 2026-12-18
+
+Starting commit `0c7d2fb`. Changed: `packages/compiler/engine.mjs` (runtime files written with `canOwn`; progress milestones), `contract.ts` (`PassTiming.milestones`); harness `scripts/phase06/profile.mjs`; steps in `.github/workflows/runtime-restart.yml`. Design: ADR amendment in `docs/adr/phase06-runtime.md`.
+
+Real headless Chrome 158 (Linux, 4 threads), pinned verified engine, run [50286458844](https://github.com/LilyForge/lilypond-wasm/actions/runs/50286458844), raw results in `benchmarks/archives/50286458844/`. The baseline is `packages/compiler` at 0c7d2fb (runtime copied into every pass). Interleaved session, 20 job pairs per fixture alternated ABBA, outputs identical across implementations:
+
+| p50 (ms) | monody copy | monody shared | quartet copy | quartet shared |
+|---|---:|---:|---:|---:|
+| Worker job | 1028.9 | 969.7 (−5.8%) | 1107.4 | 1059.2 (−4.4%) |
+| Instantiate and setup | 76.3 | 26.4 | 74.9 | 31.0 |
+| of which MEMFS setup | 70.5 | 22.2 | 70.5 | 25.2 |
+| LilyPond main() | 950.9 | 941.1 | 1032.8 | 1025.5 |
+
+Shared runtime files were faster in all 40 pairs (paired median −56.5 ms monody, −50.7 ms quartet). Run 50285423277, which measured the two implementations in consecutive sessions, had shown main() +44 ms for the new code; the interleaved run attributes that to session order and machine drift. Hostile writes to sealed runtime files (`/fonts.conf`, a Guile `.go` file: write, `r+` open, chmod, truncate, rename, delete) were denied in both implementations and the following job saw the runtime unchanged. Memory: about 70 MB less allocated per pass by construction (no copy); RSS and JS heap not measured.
+
+Where a pass spends its time (milestones, current implementation, same run, warm monody, ms from main()): `Processing` reached at 563 (Guile boot, LilyPond Scheme and `.ly` initialization, font configuration: 58% of main()); parsing to page breaking about 90; drawing systems and SVG output about 320 (33%). The first job of a session is slower in every phase (processing at 1162, drawing about 400), consistent with one-time engine warm-up spread across the code rather than one step.
+
+Local investigation (Apple silicon, debug log level, not evidence):
+- Fontconfig writes no cache file in MEMFS (cache directories stay empty after a pass), so carrying a cache between passes has nothing to carry; the 74–166 ms window after "Building font database" cannot be split between font scanning and `.ly` initialization from line-buffered logs. Isolating it needs an instrumented engine build.
+- In the SVG backend, `emmentaler-*.svg` font files are looked up repeatedly during drawing (about 45 ms the first time per file, about 9 ms per later lookup, about 170 ms of a 455 ms job locally). Reducing it would change LilyPond's Scheme output code: a source patch, a new engine pin and output equality evidence.
+
+| Criterion | Status |
+|---|---|
+| Measured improvement, same outputs | PASS (−4.4% to −5.8% per warm job, 40/40 pairs; identical SVG) |
+| Runtime integrity with shared bytes | PASS (hostile writes denied; next job unchanged) |
+| No unmotivated peak memory increase | PASS by construction (one 70 MB copy fewer per pass); RSS NOT RUN |
+| Startup and SVG font lookup costs | Identified, not changed (engine rebuild needed) |
+| Devices | NOT RUN (phase 10; milestones available in every result) |

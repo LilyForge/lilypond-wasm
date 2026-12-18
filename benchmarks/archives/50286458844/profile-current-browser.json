@@ -1,0 +1,2867 @@
+{
+  "capabilities": {
+    "acceptInsecureCerts": false,
+    "browserName": "chrome",
+    "browserVersion": "158.0.8127.88",
+    "chrome": {
+      "chromedriverVersion": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+      "userDataDir": "/tmp/org.chromium.Chromium.scoped_dir.XZT6Ey"
+    },
+    "fedcm:accounts": true,
+    "goog:chromeOptions": {
+      "debuggerAddress": "localhost:43607"
+    },
+    "goog:processID": 3900,
+    "networkConnectionEnabled": false,
+    "pageLoadStrategy": "normal",
+    "platformName": "linux",
+    "proxy": {},
+    "setWindowRect": true,
+    "strictFileInteractability": false,
+    "timeouts": {
+      "implicit": 0,
+      "pageLoad": 300000,
+      "script": 30000
+    },
+    "unhandledPromptBehavior": "dismiss and notify",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "webauthn:extension:cmtgKey": true,
+    "webauthn:extension:credBlob": true,
+    "webauthn:extension:largeBlob": true,
+    "webauthn:extension:minPinLength": true,
+    "webauthn:extension:prf": true,
+    "webauthn:virtualAuthenticators": true
+  },
+  "result": {
+    "status": "PASS",
+    "impl": "current",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 4,
+    "checks": [
+      {
+        "name": "implementation selected",
+        "ok": true,
+        "detail": "current"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "first-job",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "first-job",
+          "fixture": "monody",
+          "i": 0
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 1
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 2
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 3
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 4
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 5
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 6
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 7
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 8
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 9
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 10
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 11
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 12
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 13
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 14
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 15
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 16
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 17
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 18
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "monody",
+          "i": 19
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "warm",
+          "fixture": "quartet",
+          "i": 20
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "after-restart",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "after-restart",
+          "fixture": "monody",
+          "i": 100
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "after-restart",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "after-restart",
+          "fixture": "monody",
+          "i": 101
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "after-restart",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "after-restart",
+          "fixture": "monody",
+          "i": 102
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "hostile",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "hostile job observed the runtime",
+        "ok": true,
+        "detail": [
+          "Preprocessing graphical objects...",
+          "Finding the ideal number of pages...",
+          "Fitting music on 1 page...",
+          "Drawing systems...",
+          "Success: compilation successfully completed"
+        ]
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "integrity-guard",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "runtime file unchanged in next job",
+        "ok": true,
+        "detail": {
+          "before": "fonts.conf size: 281",
+          "after": "fonts.conf size: 281"
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "after-hostile",
+          "fixture": "monody",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "after-hostile",
+          "fixture": "monody",
+          "i": 202
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": {
+          "scenario": "after-hostile",
+          "fixture": "quartet",
+          "status": "succeeded",
+          "logs": [
+            "Fitting music on 1 page...",
+            "Drawing systems...",
+            "Success: compilation successfully completed"
+          ]
+        }
+      },
+      {
+        "name": "output identical",
+        "ok": true,
+        "detail": {
+          "scenario": "after-hostile",
+          "fixture": "quartet",
+          "i": 203
+        }
+      }
+    ],
+    "rows": [
+      {
+        "scenario": "first-job",
+        "fixture": "monody",
+        "i": 0,
+        "totalMs": 2321.399999999965,
+        "workerWasReady": false,
+        "preloadMs": 509.79999999998836,
+        "workerJobMs": 1809.7999999999884,
+        "instantiateAndSetupMs": 52.20000000001164,
+        "fsSetupMs": 33.100000000034925,
+        "mainMs": 1756.7999999999884,
+        "extractMs": 0.09999999997671694,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 8.5
+          },
+          {
+            "label": "processing",
+            "ms": 1077.7000000000116
+          },
+          {
+            "label": "parsing",
+            "ms": 1087.399999999965
+          },
+          {
+            "label": "interpreting",
+            "ms": 1121.0999999999767
+          },
+          {
+            "label": "preprocessing",
+            "ms": 1306.399999999965
+          },
+          {
+            "label": "output",
+            "ms": 1317.399999999965
+          },
+          {
+            "label": "page-breaking",
+            "ms": 1336.2000000000116
+          },
+          {
+            "label": "fitting",
+            "ms": 1339.899999999965
+          },
+          {
+            "label": "drawing",
+            "ms": 1755.2000000000116
+          },
+          {
+            "label": "success",
+            "ms": 1755.2999999999884
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 1,
+        "totalMs": 994.2999999999884,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 982.7000000000116,
+        "instantiateAndSetupMs": 35.699999999953434,
+        "fsSetupMs": 29.099999999976717,
+        "mainMs": 946.6000000000349,
+        "extractMs": 0.09999999997671694,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.20000000001164153
+          },
+          {
+            "label": "processing",
+            "ms": 541
+          },
+          {
+            "label": "parsing",
+            "ms": 548.1000000000349
+          },
+          {
+            "label": "interpreting",
+            "ms": 553.8000000000466
+          },
+          {
+            "label": "preprocessing",
+            "ms": 618.1000000000349
+          },
+          {
+            "label": "output",
+            "ms": 618.9000000000233
+          },
+          {
+            "label": "page-breaking",
+            "ms": 620.8000000000466
+          },
+          {
+            "label": "fitting",
+            "ms": 621.8000000000466
+          },
+          {
+            "label": "drawing",
+            "ms": 946.4000000000233
+          },
+          {
+            "label": "success",
+            "ms": 946.5
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 2,
+        "totalMs": 1072.4000000000233,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1071.7999999999884,
+        "instantiateAndSetupMs": 29.5,
+        "fsSetupMs": 24.600000000034925,
+        "mainMs": 1042.1999999999534,
+        "extractMs": 0.1000000000349246,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.09999999997671694
+          },
+          {
+            "label": "processing",
+            "ms": 535.5999999999767
+          },
+          {
+            "label": "parsing",
+            "ms": 562.3999999999651
+          },
+          {
+            "label": "interpreting",
+            "ms": 573.5999999999767
+          },
+          {
+            "label": "preprocessing",
+            "ms": 606.5
+          },
+          {
+            "label": "output",
+            "ms": 608
+          },
+          {
+            "label": "page-breaking",
+            "ms": 612
+          },
+          {
+            "label": "fitting",
+            "ms": 612
+          },
+          {
+            "label": "drawing",
+            "ms": 1042
+          },
+          {
+            "label": "success",
+            "ms": 1042
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 3,
+        "totalMs": 931.5,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 931,
+        "instantiateAndSetupMs": 28.79999999998836,
+        "fsSetupMs": 24.29999999998836,
+        "mainMs": 902,
+        "extractMs": 0.1000000000349246,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.1000000000349246
+          },
+          {
+            "label": "processing",
+            "ms": 507.9000000000233
+          },
+          {
+            "label": "parsing",
+            "ms": 514.8000000000466
+          },
+          {
+            "label": "interpreting",
+            "ms": 519.6000000000349
+          },
+          {
+            "label": "preprocessing",
+            "ms": 580.1000000000349
+          },
+          {
+            "label": "output",
+            "ms": 580.9000000000233
+          },
+          {
+            "label": "page-breaking",
+            "ms": 582.6000000000349
+          },
+          {
+            "label": "fitting",
+            "ms": 583.6000000000349
+          },
+          {
+            "label": "drawing",
+            "ms": 901.8000000000466
+          },
+          {
+            "label": "success",
+            "ms": 901.8000000000466
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 4,
+        "totalMs": 1073.5999999999767,
+        "workerWasReady": true,
+        "preloadMs": 0.1000000000349246,
+        "workerJobMs": 1073,
+        "instantiateAndSetupMs": 34.399999999965075,
+        "fsSetupMs": 30.400000000023283,
+        "mainMs": 1038.5,
+        "extractMs": 0.1000000000349246,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.1000000000349246
+          },
+          {
+            "label": "processing",
+            "ms": 523.8000000000466
+          },
+          {
+            "label": "parsing",
+            "ms": 533.8000000000466
+          },
+          {
+            "label": "interpreting",
+            "ms": 544.9000000000233
+          },
+          {
+            "label": "preprocessing",
+            "ms": 579
+          },
+          {
+            "label": "output",
+            "ms": 580.5
+          },
+          {
+            "label": "page-breaking",
+            "ms": 585.4000000000233
+          },
+          {
+            "label": "fitting",
+            "ms": 585.4000000000233
+          },
+          {
+            "label": "drawing",
+            "ms": 1038.3000000000466
+          },
+          {
+            "label": "success",
+            "ms": 1038.3000000000466
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 5,
+        "totalMs": 915.9000000000233,
+        "workerWasReady": true,
+        "preloadMs": 0.1000000000349246,
+        "workerJobMs": 915.2999999999884,
+        "instantiateAndSetupMs": 26.79999999998836,
+        "fsSetupMs": 23.20000000001164,
+        "mainMs": 888.4000000000233,
+        "extractMs": 0.09999999997671694,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.20000000001164153
+          },
+          {
+            "label": "processing",
+            "ms": 505.5
+          },
+          {
+            "label": "parsing",
+            "ms": 512.4000000000233
+          },
+          {
+            "label": "interpreting",
+            "ms": 517.8000000000466
+          },
+          {
+            "label": "preprocessing",
+            "ms": 579.3000000000466
+          },
+          {
+            "label": "output",
+            "ms": 580
+          },
+          {
+            "label": "page-breaking",
+            "ms": 581.8000000000466
+          },
+          {
+            "label": "fitting",
+            "ms": 582.7000000000116
+          },
+          {
+            "label": "drawing",
+            "ms": 888.3000000000466
+          },
+          {
+            "label": "success",
+            "ms": 888.3000000000466
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 6,
+        "totalMs": 1040.0999999999767,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1017.2000000000116,
+        "instantiateAndSetupMs": 23.400000000023283,
+        "fsSetupMs": 20.20000000001164,
+        "mainMs": 993.5999999999767,
+        "extractMs": 0.20000000001164153,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.09999999997671694
+          },
+          {
+            "label": "processing",
+            "ms": 510.70000000001164
+          },
+          {
+            "label": "parsing",
+            "ms": 517.9000000000233
+          },
+          {
+            "label": "interpreting",
+            "ms": 526.5999999999767
+          },
+          {
+            "label": "preprocessing",
+            "ms": 561
+          },
+          {
+            "label": "output",
+            "ms": 562.2999999999884
+          },
+          {
+            "label": "page-breaking",
+            "ms": 567.0999999999767
+          },
+          {
+            "label": "fitting",
+            "ms": 567.0999999999767
+          },
+          {
+            "label": "drawing",
+            "ms": 993.5
+          },
+          {
+            "label": "success",
+            "ms": 993.5
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 7,
+        "totalMs": 901.8000000000466,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 901.2999999999884,
+        "instantiateAndSetupMs": 26.399999999965075,
+        "fsSetupMs": 23.100000000034925,
+        "mainMs": 874.6000000000349,
+        "extractMs": 0.09999999997671694,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0
+          },
+          {
+            "label": "processing",
+            "ms": 494.4000000000233
+          },
+          {
+            "label": "parsing",
+            "ms": 501
+          },
+          {
+            "label": "interpreting",
+            "ms": 505.79999999998836
+          },
+          {
+            "label": "preprocessing",
+            "ms": 566.2999999999884
+          },
+          {
+            "label": "output",
+            "ms": 567.2999999999884
+          },
+          {
+            "label": "page-breaking",
+            "ms": 569
+          },
+          {
+            "label": "fitting",
+            "ms": 569.7999999999884
+          },
+          {
+            "label": "drawing",
+            "ms": 874.5
+          },
+          {
+            "label": "success",
+            "ms": 874.5
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 8,
+        "totalMs": 1002.8999999999651,
+        "workerWasReady": true,
+        "preloadMs": 0.09999999997671694,
+        "workerJobMs": 1002.4000000000233,
+        "instantiateAndSetupMs": 22.100000000034925,
+        "fsSetupMs": 18.900000000023283,
+        "mainMs": 980.2000000000116,
+        "extractMs": 0.09999999997671694,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.20000000001164153
+          },
+          {
+            "label": "processing",
+            "ms": 498.5
+          },
+          {
+            "label": "parsing",
+            "ms": 505.5999999999767
+          },
+          {
+            "label": "interpreting",
+            "ms": 513.5999999999767
+          },
+          {
+            "label": "preprocessing",
+            "ms": 547.0999999999767
+          },
+          {
+            "label": "output",
+            "ms": 548.2000000000116
+          },
+          {
+            "label": "page-breaking",
+            "ms": 551.7000000000116
+          },
+          {
+            "label": "fitting",
+            "ms": 551.7000000000116
+          },
+          {
+            "label": "drawing",
+            "ms": 980
+          },
+          {
+            "label": "success",
+            "ms": 980
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 9,
+        "totalMs": 906.2000000000116,
+        "workerWasReady": true,
+        "preloadMs": 0.1000000000349246,
+        "workerJobMs": 905.7000000000116,
+        "instantiateAndSetupMs": 20.800000000046566,
+        "fsSetupMs": 17.79999999998836,
+        "mainMs": 884.6999999999534,
+        "extractMs": 0.1000000000349246,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0
+          },
+          {
+            "label": "processing",
+            "ms": 494.29999999998836
+          },
+          {
+            "label": "parsing",
+            "ms": 501
+          },
+          {
+            "label": "interpreting",
+            "ms": 505.5
+          },
+          {
+            "label": "preprocessing",
+            "ms": 569.7999999999884
+          },
+          {
+            "label": "output",
+            "ms": 570.6999999999534
+          },
+          {
+            "label": "page-breaking",
+            "ms": 572.2999999999884
+          },
+          {
+            "label": "fitting",
+            "ms": 573.1999999999534
+          },
+          {
+            "label": "drawing",
+            "ms": 884.3999999999651
+          },
+          {
+            "label": "success",
+            "ms": 884.3999999999651
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 10,
+        "totalMs": 1113.5,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1113.0999999999767,
+        "instantiateAndSetupMs": 25.400000000023283,
+        "fsSetupMs": 21.099999999976717,
+        "mainMs": 1087.399999999965,
+        "extractMs": 0.20000000001164153,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.20000000001164153
+          },
+          {
+            "label": "processing",
+            "ms": 492.70000000001164
+          },
+          {
+            "label": "parsing",
+            "ms": 499.3999999999651
+          },
+          {
+            "label": "interpreting",
+            "ms": 506.5999999999767
+          },
+          {
+            "label": "preprocessing",
+            "ms": 541.5999999999767
+          },
+          {
+            "label": "output",
+            "ms": 542.7000000000116
+          },
+          {
+            "label": "page-breaking",
+            "ms": 546.5999999999767
+          },
+          {
+            "label": "fitting",
+            "ms": 546.5999999999767
+          },
+          {
+            "label": "drawing",
+            "ms": 1087.2000000000116
+          },
+          {
+            "label": "success",
+            "ms": 1087.2000000000116
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 11,
+        "totalMs": 923.9000000000233,
+        "workerWasReady": true,
+        "preloadMs": 0.09999999997671694,
+        "workerJobMs": 922.5999999999767,
+        "instantiateAndSetupMs": 32.20000000001164,
+        "fsSetupMs": 28.400000000023283,
+        "mainMs": 890.2000000000116,
+        "extractMs": 0.09999999997671694,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.1000000000349246
+          },
+          {
+            "label": "processing",
+            "ms": 503.4000000000233
+          },
+          {
+            "label": "parsing",
+            "ms": 509.6000000000349
+          },
+          {
+            "label": "interpreting",
+            "ms": 513.9000000000233
+          },
+          {
+            "label": "preprocessing",
+            "ms": 574.7999999999884
+          },
+          {
+            "label": "output",
+            "ms": 575.5
+          },
+          {
+            "label": "page-breaking",
+            "ms": 577.2999999999884
+          },
+          {
+            "label": "fitting",
+            "ms": 578.2000000000116
+          },
+          {
+            "label": "drawing",
+            "ms": 890.1000000000349
+          },
+          {
+            "label": "success",
+            "ms": 890.1000000000349
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 12,
+        "totalMs": 992.2999999999884,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 991.9000000000233,
+        "instantiateAndSetupMs": 26.599999999976717,
+        "fsSetupMs": 23,
+        "mainMs": 965.1000000000349,
+        "extractMs": 0.20000000001164153,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.1000000000349246
+          },
+          {
+            "label": "processing",
+            "ms": 489.20000000001164
+          },
+          {
+            "label": "parsing",
+            "ms": 496.5
+          },
+          {
+            "label": "interpreting",
+            "ms": 504.80000000004657
+          },
+          {
+            "label": "preprocessing",
+            "ms": 536.3000000000466
+          },
+          {
+            "label": "output",
+            "ms": 537.3000000000466
+          },
+          {
+            "label": "page-breaking",
+            "ms": 540.8000000000466
+          },
+          {
+            "label": "fitting",
+            "ms": 540.8000000000466
+          },
+          {
+            "label": "drawing",
+            "ms": 965
+          },
+          {
+            "label": "success",
+            "ms": 965
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 13,
+        "totalMs": 921,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 887.2999999999884,
+        "instantiateAndSetupMs": 22.600000000034925,
+        "fsSetupMs": 19.199999999953434,
+        "mainMs": 864.5999999999767,
+        "extractMs": 0,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.19999999995343387
+          },
+          {
+            "label": "processing",
+            "ms": 489
+          },
+          {
+            "label": "parsing",
+            "ms": 495.69999999995343
+          },
+          {
+            "label": "interpreting",
+            "ms": 500.0999999999767
+          },
+          {
+            "label": "preprocessing",
+            "ms": 557.6999999999534
+          },
+          {
+            "label": "output",
+            "ms": 558.5
+          },
+          {
+            "label": "page-breaking",
+            "ms": 560.2999999999884
+          },
+          {
+            "label": "fitting",
+            "ms": 561.0999999999767
+          },
+          {
+            "label": "drawing",
+            "ms": 864.3999999999651
+          },
+          {
+            "label": "success",
+            "ms": 864.3999999999651
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 14,
+        "totalMs": 1011.2000000000116,
+        "workerWasReady": true,
+        "preloadMs": 0.09999999997671694,
+        "workerJobMs": 1006,
+        "instantiateAndSetupMs": 23.100000000034925,
+        "fsSetupMs": 19.79999999998836,
+        "mainMs": 982.5999999999767,
+        "extractMs": 0.09999999997671694,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.19999999995343387
+          },
+          {
+            "label": "processing",
+            "ms": 496.8999999999651
+          },
+          {
+            "label": "parsing",
+            "ms": 504.0999999999767
+          },
+          {
+            "label": "interpreting",
+            "ms": 511.29999999998836
+          },
+          {
+            "label": "preprocessing",
+            "ms": 541.8999999999651
+          },
+          {
+            "label": "output",
+            "ms": 543
+          },
+          {
+            "label": "page-breaking",
+            "ms": 546.5999999999767
+          },
+          {
+            "label": "fitting",
+            "ms": 546.6999999999534
+          },
+          {
+            "label": "drawing",
+            "ms": 982.5
+          },
+          {
+            "label": "success",
+            "ms": 982.5
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 15,
+        "totalMs": 905.8999999999651,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 900.4000000000233,
+        "instantiateAndSetupMs": 23.600000000034925,
+        "fsSetupMs": 20.100000000034925,
+        "mainMs": 876.7000000000116,
+        "extractMs": 0.09999999997671694,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.09999999997671694
+          },
+          {
+            "label": "processing",
+            "ms": 491.20000000001164
+          },
+          {
+            "label": "parsing",
+            "ms": 497.79999999998836
+          },
+          {
+            "label": "interpreting",
+            "ms": 501.8999999999651
+          },
+          {
+            "label": "preprocessing",
+            "ms": 562.7000000000116
+          },
+          {
+            "label": "output",
+            "ms": 563.5999999999767
+          },
+          {
+            "label": "page-breaking",
+            "ms": 565.8999999999651
+          },
+          {
+            "label": "fitting",
+            "ms": 567.0999999999767
+          },
+          {
+            "label": "drawing",
+            "ms": 876.3999999999651
+          },
+          {
+            "label": "success",
+            "ms": 876.3999999999651
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 16,
+        "totalMs": 1008.1000000000349,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1006.7999999999884,
+        "instantiateAndSetupMs": 28.5,
+        "fsSetupMs": 24.800000000046566,
+        "mainMs": 978,
+        "extractMs": 0.20000000001164153,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.1000000000349246
+          },
+          {
+            "label": "processing",
+            "ms": 503.70000000001164
+          },
+          {
+            "label": "parsing",
+            "ms": 510.70000000001164
+          },
+          {
+            "label": "interpreting",
+            "ms": 518.9000000000233
+          },
+          {
+            "label": "preprocessing",
+            "ms": 549.9000000000233
+          },
+          {
+            "label": "output",
+            "ms": 551.1000000000349
+          },
+          {
+            "label": "page-breaking",
+            "ms": 555
+          },
+          {
+            "label": "fitting",
+            "ms": 555
+          },
+          {
+            "label": "drawing",
+            "ms": 977.9000000000233
+          },
+          {
+            "label": "success",
+            "ms": 977.9000000000233
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 17,
+        "totalMs": 921.3999999999651,
+        "workerWasReady": true,
+        "preloadMs": 0.09999999997671694,
+        "workerJobMs": 904.6999999999534,
+        "instantiateAndSetupMs": 27.899999999965075,
+        "fsSetupMs": 24.29999999998836,
+        "mainMs": 876.7999999999884,
+        "extractMs": 0,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.1000000000349246
+          },
+          {
+            "label": "processing",
+            "ms": 502
+          },
+          {
+            "label": "parsing",
+            "ms": 508.4000000000233
+          },
+          {
+            "label": "interpreting",
+            "ms": 512.7000000000116
+          },
+          {
+            "label": "preprocessing",
+            "ms": 570.4000000000233
+          },
+          {
+            "label": "output",
+            "ms": 571
+          },
+          {
+            "label": "page-breaking",
+            "ms": 572.5
+          },
+          {
+            "label": "fitting",
+            "ms": 573.2000000000116
+          },
+          {
+            "label": "drawing",
+            "ms": 876.7000000000116
+          },
+          {
+            "label": "success",
+            "ms": 876.7000000000116
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 18,
+        "totalMs": 1009.7999999999884,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 1008.1000000000349,
+        "instantiateAndSetupMs": 42,
+        "fsSetupMs": 26.399999999965075,
+        "mainMs": 966.1000000000349,
+        "extractMs": 0,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.1000000000349246
+          },
+          {
+            "label": "processing",
+            "ms": 492.9000000000233
+          },
+          {
+            "label": "parsing",
+            "ms": 499.70000000001164
+          },
+          {
+            "label": "interpreting",
+            "ms": 506.4000000000233
+          },
+          {
+            "label": "preprocessing",
+            "ms": 538.3000000000466
+          },
+          {
+            "label": "output",
+            "ms": 539.3000000000466
+          },
+          {
+            "label": "page-breaking",
+            "ms": 542.8000000000466
+          },
+          {
+            "label": "fitting",
+            "ms": 542.8000000000466
+          },
+          {
+            "label": "drawing",
+            "ms": 965.9000000000233
+          },
+          {
+            "label": "success",
+            "ms": 965.9000000000233
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "monody",
+        "i": 19,
+        "totalMs": 915.2000000000116,
+        "workerWasReady": true,
+        "preloadMs": 0.1000000000349246,
+        "workerJobMs": 909.2000000000116,
+        "instantiateAndSetupMs": 27.600000000034925,
+        "fsSetupMs": 23.5,
+        "mainMs": 881.5,
+        "extractMs": 0.09999999997671694,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.09999999997671694
+          },
+          {
+            "label": "processing",
+            "ms": 497.79999999998836
+          },
+          {
+            "label": "parsing",
+            "ms": 504.29999999998836
+          },
+          {
+            "label": "interpreting",
+            "ms": 509.0999999999767
+          },
+          {
+            "label": "preprocessing",
+            "ms": 568.7999999999884
+          },
+          {
+            "label": "output",
+            "ms": 569.3999999999651
+          },
+          {
+            "label": "page-breaking",
+            "ms": 571
+          },
+          {
+            "label": "fitting",
+            "ms": 571.7999999999884
+          },
+          {
+            "label": "drawing",
+            "ms": 881.2999999999884
+          },
+          {
+            "label": "success",
+            "ms": 881.2999999999884
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "warm",
+        "fixture": "quartet",
+        "i": 20,
+        "totalMs": 1003,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 997.2000000000116,
+        "instantiateAndSetupMs": 23,
+        "fsSetupMs": 19.400000000023283,
+        "mainMs": 974.0999999999767,
+        "extractMs": 0.1000000000349246,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0
+          },
+          {
+            "label": "processing",
+            "ms": 496.70000000001164
+          },
+          {
+            "label": "parsing",
+            "ms": 503.8999999999651
+          },
+          {
+            "label": "interpreting",
+            "ms": 511.5
+          },
+          {
+            "label": "preprocessing",
+            "ms": 542.8999999999651
+          },
+          {
+            "label": "output",
+            "ms": 544.0999999999767
+          },
+          {
+            "label": "page-breaking",
+            "ms": 548.0999999999767
+          },
+          {
+            "label": "fitting",
+            "ms": 548.2000000000116
+          },
+          {
+            "label": "drawing",
+            "ms": 974
+          },
+          {
+            "label": "success",
+            "ms": 974
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "after-restart",
+        "fixture": "monody",
+        "i": 100,
+        "totalMs": 1243,
+        "workerWasReady": false,
+        "preloadMs": 311.5,
+        "workerJobMs": 930.5999999999767,
+        "instantiateAndSetupMs": 36.199999999953434,
+        "fsSetupMs": 29.20000000001164,
+        "mainMs": 893.5,
+        "extractMs": 0.20000000001164153,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 5.7000000000116415
+          },
+          {
+            "label": "processing",
+            "ms": 503.9000000000233
+          },
+          {
+            "label": "parsing",
+            "ms": 510.70000000001164
+          },
+          {
+            "label": "interpreting",
+            "ms": 514.7000000000116
+          },
+          {
+            "label": "preprocessing",
+            "ms": 570.9000000000233
+          },
+          {
+            "label": "output",
+            "ms": 571.5
+          },
+          {
+            "label": "page-breaking",
+            "ms": 573.7000000000116
+          },
+          {
+            "label": "fitting",
+            "ms": 574.5
+          },
+          {
+            "label": "drawing",
+            "ms": 893.2000000000116
+          },
+          {
+            "label": "success",
+            "ms": 893.2000000000116
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "after-restart",
+        "fixture": "monody",
+        "i": 101,
+        "totalMs": 1223.3000000000466,
+        "workerWasReady": false,
+        "preloadMs": 304.80000000004657,
+        "workerJobMs": 917.9000000000233,
+        "instantiateAndSetupMs": 33.90000000002328,
+        "fsSetupMs": 26.20000000001164,
+        "mainMs": 883.0999999999767,
+        "extractMs": 0.30000000004656613,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.7999999999883585
+          },
+          {
+            "label": "processing",
+            "ms": 496.70000000001164
+          },
+          {
+            "label": "parsing",
+            "ms": 503.20000000001164
+          },
+          {
+            "label": "interpreting",
+            "ms": 507.5999999999767
+          },
+          {
+            "label": "preprocessing",
+            "ms": 566.7000000000116
+          },
+          {
+            "label": "output",
+            "ms": 567.4000000000233
+          },
+          {
+            "label": "page-breaking",
+            "ms": 569.4000000000233
+          },
+          {
+            "label": "fitting",
+            "ms": 570.2000000000116
+          },
+          {
+            "label": "drawing",
+            "ms": 882.7000000000116
+          },
+          {
+            "label": "success",
+            "ms": 882.7000000000116
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "after-restart",
+        "fixture": "monody",
+        "i": 102,
+        "totalMs": 1230.1999999999534,
+        "workerWasReady": false,
+        "preloadMs": 307.70000000001164,
+        "workerJobMs": 921.7000000000116,
+        "instantiateAndSetupMs": 33.5,
+        "fsSetupMs": 25.600000000034925,
+        "mainMs": 887.5,
+        "extractMs": 0.20000000001164153,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.7000000000116415
+          },
+          {
+            "label": "processing",
+            "ms": 514.7000000000116
+          },
+          {
+            "label": "parsing",
+            "ms": 521.2999999999884
+          },
+          {
+            "label": "interpreting",
+            "ms": 525.2999999999884
+          },
+          {
+            "label": "preprocessing",
+            "ms": 582.9000000000233
+          },
+          {
+            "label": "output",
+            "ms": 583.6000000000349
+          },
+          {
+            "label": "page-breaking",
+            "ms": 585.6000000000349
+          },
+          {
+            "label": "fitting",
+            "ms": 586.2999999999884
+          },
+          {
+            "label": "drawing",
+            "ms": 887.1000000000349
+          },
+          {
+            "label": "success",
+            "ms": 887.1000000000349
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "hostile",
+        "fixture": "monody",
+        "i": 200,
+        "totalMs": 723.2000000000116,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 719.9000000000233,
+        "instantiateAndSetupMs": 32.20000000001164,
+        "fsSetupMs": 25.399999999965075,
+        "mainMs": 687.5,
+        "extractMs": 0.09999999997671694,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.19999999995343387
+          },
+          {
+            "label": "processing",
+            "ms": 519.8999999999651
+          },
+          {
+            "label": "parsing",
+            "ms": 525.5999999999767
+          },
+          {
+            "label": "interpreting",
+            "ms": 530
+          },
+          {
+            "label": "preprocessing",
+            "ms": 558.8999999999651
+          },
+          {
+            "label": "page-breaking",
+            "ms": 561.5999999999767
+          },
+          {
+            "label": "fitting",
+            "ms": 561.6999999999534
+          },
+          {
+            "label": "drawing",
+            "ms": 687.3999999999651
+          },
+          {
+            "label": "success",
+            "ms": 687.3999999999651
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "integrity-guard",
+        "fixture": "monody",
+        "i": 201,
+        "totalMs": 707.2999999999884,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 706.7999999999884,
+        "instantiateAndSetupMs": 32.300000000046566,
+        "fsSetupMs": 28.099999999976717,
+        "mainMs": 674.3999999999651,
+        "extractMs": 0,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0.19999999995343387
+          },
+          {
+            "label": "processing",
+            "ms": 512.6999999999534
+          },
+          {
+            "label": "parsing",
+            "ms": 516.5999999999767
+          },
+          {
+            "label": "interpreting",
+            "ms": 520.8999999999651
+          },
+          {
+            "label": "preprocessing",
+            "ms": 548.6999999999534
+          },
+          {
+            "label": "page-breaking",
+            "ms": 551.5
+          },
+          {
+            "label": "fitting",
+            "ms": 551.5
+          },
+          {
+            "label": "drawing",
+            "ms": 674.0999999999767
+          },
+          {
+            "label": "success",
+            "ms": 674.0999999999767
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "after-hostile",
+        "fixture": "monody",
+        "i": 202,
+        "totalMs": 918.7000000000116,
+        "workerWasReady": true,
+        "preloadMs": 0,
+        "workerJobMs": 918.2999999999884,
+        "instantiateAndSetupMs": 31.5,
+        "fsSetupMs": 27.5,
+        "mainMs": 886.5,
+        "extractMs": 0.19999999995343387,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0
+          },
+          {
+            "label": "processing",
+            "ms": 498.5999999999767
+          },
+          {
+            "label": "parsing",
+            "ms": 505.29999999998836
+          },
+          {
+            "label": "interpreting",
+            "ms": 509.5
+          },
+          {
+            "label": "preprocessing",
+            "ms": 570
+          },
+          {
+            "label": "output",
+            "ms": 570.6999999999534
+          },
+          {
+            "label": "page-breaking",
+            "ms": 572.7999999999884
+          },
+          {
+            "label": "fitting",
+            "ms": 574.0999999999767
+          },
+          {
+            "label": "drawing",
+            "ms": 886.2999999999884
+          },
+          {
+            "label": "success",
+            "ms": 886.3999999999651
+          }
+        ],
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "after-hostile",
+        "fixture": "quartet",
+        "i": 203,
+        "totalMs": 1007.1999999999534,
+        "workerWasReady": true,
+        "preloadMs": 0.09999999997671694,
+        "workerJobMs": 1006.8000000000466,
+        "instantiateAndSetupMs": 32.20000000001164,
+        "fsSetupMs": 28.399999999965075,
+        "mainMs": 974.4000000000233,
+        "extractMs": 0.09999999997671694,
+        "milestones": [
+          {
+            "label": "banner",
+            "ms": 0
+          },
+          {
+            "label": "processing",
+            "ms": 513.9000000000233
+          },
+          {
+            "label": "parsing",
+            "ms": 520.9000000000233
+          },
+          {
+            "label": "interpreting",
+            "ms": 528.1000000000349
+          },
+          {
+            "label": "preprocessing",
+            "ms": 558.4000000000233
+          },
+          {
+            "label": "output",
+            "ms": 559.5
+          },
+          {
+            "label": "page-breaking",
+            "ms": 562.9000000000233
+          },
+          {
+            "label": "fitting",
+            "ms": 562.9000000000233
+          },
+          {
+            "label": "drawing",
+            "ms": 974.2000000000116
+          },
+          {
+            "label": "success",
+            "ms": 974.2000000000116
+          }
+        ],
+        "linearBytes": 134217728
+      }
+    ],
+    "summary": {
+      "first-job/monody": {
+        "totalMs": {
+          "n": 1,
+          "min": 2321.399999999965,
+          "p50": 2321.399999999965,
+          "p95": 2321.399999999965,
+          "max": 2321.399999999965
+        },
+        "workerJobMs": {
+          "n": 1,
+          "min": 1809.7999999999884,
+          "p50": 1809.7999999999884,
+          "p95": 1809.7999999999884,
+          "max": 1809.7999999999884
+        },
+        "instantiateAndSetupMs": {
+          "n": 1,
+          "min": 52.20000000001164,
+          "p50": 52.20000000001164,
+          "p95": 52.20000000001164,
+          "max": 52.20000000001164
+        },
+        "fsSetupMs": {
+          "n": 1,
+          "min": 33.100000000034925,
+          "p50": 33.100000000034925,
+          "p95": 33.100000000034925,
+          "max": 33.100000000034925
+        },
+        "mainMs": {
+          "n": 1,
+          "min": 1756.7999999999884,
+          "p50": 1756.7999999999884,
+          "p95": 1756.7999999999884,
+          "max": 1756.7999999999884
+        },
+        "extractMs": {
+          "n": 1,
+          "min": 0.09999999997671694,
+          "p50": 0.09999999997671694,
+          "p95": 0.09999999997671694,
+          "max": 0.09999999997671694
+        }
+      },
+      "warm/monody": {
+        "totalMs": {
+          "n": 10,
+          "min": 901.8000000000466,
+          "p50": 915.9000000000233,
+          "p95": 994.2999999999884,
+          "max": 994.2999999999884
+        },
+        "workerJobMs": {
+          "n": 10,
+          "min": 887.2999999999884,
+          "p50": 905.7000000000116,
+          "p95": 982.7000000000116,
+          "max": 982.7000000000116
+        },
+        "instantiateAndSetupMs": {
+          "n": 10,
+          "min": 20.800000000046566,
+          "p50": 26.79999999998836,
+          "p95": 35.699999999953434,
+          "max": 35.699999999953434
+        },
+        "fsSetupMs": {
+          "n": 10,
+          "min": 17.79999999998836,
+          "p50": 23.20000000001164,
+          "p95": 29.099999999976717,
+          "max": 29.099999999976717
+        },
+        "mainMs": {
+          "n": 10,
+          "min": 864.5999999999767,
+          "p50": 881.5,
+          "p95": 946.6000000000349,
+          "max": 946.6000000000349
+        },
+        "extractMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0.09999999997671694,
+          "p95": 0.1000000000349246,
+          "max": 0.1000000000349246
+        }
+      },
+      "warm/quartet": {
+        "totalMs": {
+          "n": 10,
+          "min": 992.2999999999884,
+          "p50": 1009.7999999999884,
+          "p95": 1113.5,
+          "max": 1113.5
+        },
+        "workerJobMs": {
+          "n": 10,
+          "min": 991.9000000000233,
+          "p50": 1006.7999999999884,
+          "p95": 1113.0999999999767,
+          "max": 1113.0999999999767
+        },
+        "instantiateAndSetupMs": {
+          "n": 10,
+          "min": 22.100000000034925,
+          "p50": 25.400000000023283,
+          "p95": 42,
+          "max": 42
+        },
+        "fsSetupMs": {
+          "n": 10,
+          "min": 18.900000000023283,
+          "p50": 21.099999999976717,
+          "p95": 30.400000000023283,
+          "max": 30.400000000023283
+        },
+        "mainMs": {
+          "n": 10,
+          "min": 965.1000000000349,
+          "p50": 980.2000000000116,
+          "p95": 1087.399999999965,
+          "max": 1087.399999999965
+        },
+        "extractMs": {
+          "n": 10,
+          "min": 0,
+          "p50": 0.1000000000349246,
+          "p95": 0.20000000001164153,
+          "max": 0.20000000001164153
+        }
+      },
+      "after-restart/monody": {
+        "totalMs": {
+          "n": 3,
+          "min": 1223.3000000000466,
+          "p50": 1230.1999999999534,
+          "p95": 1243,
+          "max": 1243
+        },
+        "workerJobMs": {
+          "n": 3,
+          "min": 917.9000000000233,
+          "p50": 921.7000000000116,
+          "p95": 930.5999999999767,
+          "max": 930.5999999999767
+        },
+        "instantiateAndSetupMs": {
+          "n": 3,
+          "min": 33.5,
+          "p50": 33.90000000002328,
+          "p95": 36.199999999953434,
+          "max": 36.199999999953434
+        },
+        "fsSetupMs": {
+          "n": 3,
+          "min": 25.600000000034925,
+          "p50": 26.20000000001164,
+          "p95": 29.20000000001164,
+          "max": 29.20000000001164
+        },
+        "mainMs": {
+          "n": 3,
+          "min": 883.0999999999767,
+          "p50": 887.5,
+          "p95": 893.5,
+          "max": 893.5
+        },
+        "extractMs": {
+          "n": 3,
+          "min": 0.20000000001164153,
+          "p50": 0.20000000001164153,
+          "p95": 0.30000000004656613,
+          "max": 0.30000000004656613
+        }
+      }
+    },
+    "milestones": {
+      "first-job/monody": {
+        "banner": {
+          "n": 1,
+          "min": 8.5,
+          "p50": 8.5,
+          "p95": 8.5,
+          "max": 8.5
+        },
+        "processing": {
+          "n": 1,
+          "min": 1077.7000000000116,
+          "p50": 1077.7000000000116,
+          "p95": 1077.7000000000116,
+          "max": 1077.7000000000116
+        },
+        "parsing": {
+          "n": 1,
+          "min": 1087.399999999965,
+          "p50": 1087.399999999965,
+          "p95": 1087.399999999965,
+          "max": 1087.399999999965
+        },
+        "interpreting": {
+          "n": 1,
+          "min": 1121.0999999999767,
+          "p50": 1121.0999999999767,
+          "p95": 1121.0999999999767,
+          "max": 1121.0999999999767
+        },
+        "preprocessing": {
+          "n": 1,
+          "min": 1306.399999999965,
+          "p50": 1306.399999999965,
+          "p95": 1306.399999999965,
+          "max": 1306.399999999965
+        },
+        "output": {
+          "n": 1,
+          "min": 1317.399999999965,
+          "p50": 1317.399999999965,
+          "p95": 1317.399999999965,
+          "max": 1317.399999999965
+        },
+        "page-breaking": {
+          "n": 1,
+          "min": 1336.2000000000116,
+          "p50": 1336.2000000000116,
+          "p95": 1336.2000000000116,
+          "max": 1336.2000000000116
+        },
+        "fitting": {
+          "n": 1,
+          "min": 1339.899999999965,
+          "p50": 1339.899999999965,
+          "p95": 1339.899999999965,
+          "max": 1339.899999999965
+        },
+        "drawing": {
+          "n": 1,
+          "min": 1755.2000000000116,
+          "p50": 1755.2000000000116,
+          "p95": 1755.2000000000116,
+          "max": 1755.2000000000116
+        },
+        "success": {
+          "n": 1,
+          "min": 1755.2999999999884,
+          "p50": 1755.2999999999884,
+          "p95": 1755.2999999999884,
+          "max": 1755.2999999999884
+        }
+      },
+      "warm/monody": {
+        "banner": {
+          "n": 10,
+          "min": 0,
+          "p50": 0.1000000000349246,
+          "p95": 0.20000000001164153,
+          "max": 0.20000000001164153
+        },
+        "processing": {
+          "n": 10,
+          "min": 489,
+          "p50": 497.79999999998836,
+          "p95": 541,
+          "max": 541
+        },
+        "parsing": {
+          "n": 10,
+          "min": 495.69999999995343,
+          "p50": 504.29999999998836,
+          "p95": 548.1000000000349,
+          "max": 548.1000000000349
+        },
+        "interpreting": {
+          "n": 10,
+          "min": 500.0999999999767,
+          "p50": 509.0999999999767,
+          "p95": 553.8000000000466,
+          "max": 553.8000000000466
+        },
+        "preprocessing": {
+          "n": 10,
+          "min": 557.6999999999534,
+          "p50": 569.7999999999884,
+          "p95": 618.1000000000349,
+          "max": 618.1000000000349
+        },
+        "output": {
+          "n": 10,
+          "min": 558.5,
+          "p50": 570.6999999999534,
+          "p95": 618.9000000000233,
+          "max": 618.9000000000233
+        },
+        "page-breaking": {
+          "n": 10,
+          "min": 560.2999999999884,
+          "p50": 572.2999999999884,
+          "p95": 620.8000000000466,
+          "max": 620.8000000000466
+        },
+        "fitting": {
+          "n": 10,
+          "min": 561.0999999999767,
+          "p50": 573.1999999999534,
+          "p95": 621.8000000000466,
+          "max": 621.8000000000466
+        },
+        "drawing": {
+          "n": 10,
+          "min": 864.3999999999651,
+          "p50": 881.2999999999884,
+          "p95": 946.4000000000233,
+          "max": 946.4000000000233
+        },
+        "success": {
+          "n": 10,
+          "min": 864.3999999999651,
+          "p50": 881.2999999999884,
+          "p95": 946.5,
+          "max": 946.5
+        }
+      },
+      "warm/quartet": {
+        "banner": {
+          "n": 10,
+          "min": 0,
+          "p50": 0.1000000000349246,
+          "p95": 0.20000000001164153,
+          "max": 0.20000000001164153
+        },
+        "processing": {
+          "n": 10,
+          "min": 489.20000000001164,
+          "p50": 496.8999999999651,
+          "p95": 535.5999999999767,
+          "max": 535.5999999999767
+        },
+        "parsing": {
+          "n": 10,
+          "min": 496.5,
+          "p50": 504.0999999999767,
+          "p95": 562.3999999999651,
+          "max": 562.3999999999651
+        },
+        "interpreting": {
+          "n": 10,
+          "min": 504.80000000004657,
+          "p50": 511.5,
+          "p95": 573.5999999999767,
+          "max": 573.5999999999767
+        },
+        "preprocessing": {
+          "n": 10,
+          "min": 536.3000000000466,
+          "p50": 542.8999999999651,
+          "p95": 606.5,
+          "max": 606.5
+        },
+        "output": {
+          "n": 10,
+          "min": 537.3000000000466,
+          "p50": 544.0999999999767,
+          "p95": 608,
+          "max": 608
+        },
+        "page-breaking": {
+          "n": 10,
+          "min": 540.8000000000466,
+          "p50": 548.0999999999767,
+          "p95": 612,
+          "max": 612
+        },
+        "fitting": {
+          "n": 10,
+          "min": 540.8000000000466,
+          "p50": 548.2000000000116,
+          "p95": 612,
+          "max": 612
+        },
+        "drawing": {
+          "n": 10,
+          "min": 965,
+          "p50": 980,
+          "p95": 1087.2000000000116,
+          "max": 1087.2000000000116
+        },
+        "success": {
+          "n": 10,
+          "min": 965,
+          "p50": 980,
+          "p95": 1087.2000000000116,
+          "max": 1087.2000000000116
+        }
+      },
+      "after-restart/monody": {
+        "banner": {
+          "n": 3,
+          "min": 0.7000000000116415,
+          "p50": 0.7999999999883585,
+          "p95": 5.7000000000116415,
+          "max": 5.7000000000116415
+        },
+        "processing": {
+          "n": 3,
+          "min": 496.70000000001164,
+          "p50": 503.9000000000233,
+          "p95": 514.7000000000116,
+          "max": 514.7000000000116
+        },
+        "parsing": {
+          "n": 3,
+          "min": 503.20000000001164,
+          "p50": 510.70000000001164,
+          "p95": 521.2999999999884,
+          "max": 521.2999999999884
+        },
+        "interpreting": {
+          "n": 3,
+          "min": 507.5999999999767,
+          "p50": 514.7000000000116,
+          "p95": 525.2999999999884,
+          "max": 525.2999999999884
+        },
+        "preprocessing": {
+          "n": 3,
+          "min": 566.7000000000116,
+          "p50": 570.9000000000233,
+          "p95": 582.9000000000233,
+          "max": 582.9000000000233
+        },
+        "output": {
+          "n": 3,
+          "min": 567.4000000000233,
+          "p50": 571.5,
+          "p95": 583.6000000000349,
+          "max": 583.6000000000349
+        },
+        "page-breaking": {
+          "n": 3,
+          "min": 569.4000000000233,
+          "p50": 573.7000000000116,
+          "p95": 585.6000000000349,
+          "max": 585.6000000000349
+        },
+        "fitting": {
+          "n": 3,
+          "min": 570.2000000000116,
+          "p50": 574.5,
+          "p95": 586.2999999999884,
+          "max": 586.2999999999884
+        },
+        "drawing": {
+          "n": 3,
+          "min": 882.7000000000116,
+          "p50": 887.1000000000349,
+          "p95": 893.2000000000116,
+          "max": 893.2000000000116
+        },
+        "success": {
+          "n": 3,
+          "min": 882.7000000000116,
+          "p50": 887.1000000000349,
+          "p95": 893.2000000000116,
+          "max": 893.2000000000116
+        }
+      },
+      "after-hostile/monody": {
+        "banner": {
+          "n": 1,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "processing": {
+          "n": 1,
+          "min": 498.5999999999767,
+          "p50": 498.5999999999767,
+          "p95": 498.5999999999767,
+          "max": 498.5999999999767
+        },
+        "parsing": {
+          "n": 1,
+          "min": 505.29999999998836,
+          "p50": 505.29999999998836,
+          "p95": 505.29999999998836,
+          "max": 505.29999999998836
+        },
+        "interpreting": {
+          "n": 1,
+          "min": 509.5,
+          "p50": 509.5,
+          "p95": 509.5,
+          "max": 509.5
+        },
+        "preprocessing": {
+          "n": 1,
+          "min": 570,
+          "p50": 570,
+          "p95": 570,
+          "max": 570
+        },
+        "output": {
+          "n": 1,
+          "min": 570.6999999999534,
+          "p50": 570.6999999999534,
+          "p95": 570.6999999999534,
+          "max": 570.6999999999534
+        },
+        "page-breaking": {
+          "n": 1,
+          "min": 572.7999999999884,
+          "p50": 572.7999999999884,
+          "p95": 572.7999999999884,
+          "max": 572.7999999999884
+        },
+        "fitting": {
+          "n": 1,
+          "min": 574.0999999999767,
+          "p50": 574.0999999999767,
+          "p95": 574.0999999999767,
+          "max": 574.0999999999767
+        },
+        "drawing": {
+          "n": 1,
+          "min": 886.2999999999884,
+          "p50": 886.2999999999884,
+          "p95": 886.2999999999884,
+          "max": 886.2999999999884
+        },
+        "success": {
+          "n": 1,
+          "min": 886.3999999999651,
+          "p50": 886.3999999999651,
+          "p95": 886.3999999999651,
+          "max": 886.3999999999651
+        }
+      },
+      "after-hostile/quartet": {
+        "banner": {
+          "n": 1,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0
+        },
+        "processing": {
+          "n": 1,
+          "min": 513.9000000000233,
+          "p50": 513.9000000000233,
+          "p95": 513.9000000000233,
+          "max": 513.9000000000233
+        },
+        "parsing": {
+          "n": 1,
+          "min": 520.9000000000233,
+          "p50": 520.9000000000233,
+          "p95": 520.9000000000233,
+          "max": 520.9000000000233
+        },
+        "interpreting": {
+          "n": 1,
+          "min": 528.1000000000349,
+          "p50": 528.1000000000349,
+          "p95": 528.1000000000349,
+          "max": 528.1000000000349
+        },
+        "preprocessing": {
+          "n": 1,
+          "min": 558.4000000000233,
+          "p50": 558.4000000000233,
+          "p95": 558.4000000000233,
+          "max": 558.4000000000233
+        },
+        "output": {
+          "n": 1,
+          "min": 559.5,
+          "p50": 559.5,
+          "p95": 559.5,
+          "max": 559.5
+        },
+        "page-breaking": {
+          "n": 1,
+          "min": 562.9000000000233,
+          "p50": 562.9000000000233,
+          "p95": 562.9000000000233,
+          "max": 562.9000000000233
+        },
+        "fitting": {
+          "n": 1,
+          "min": 562.9000000000233,
+          "p50": 562.9000000000233,
+          "p95": 562.9000000000233,
+          "max": 562.9000000000233
+        },
+        "drawing": {
+          "n": 1,
+          "min": 974.2000000000116,
+          "p50": 974.2000000000116,
+          "p95": 974.2000000000116,
+          "max": 974.2000000000116
+        },
+        "success": {
+          "n": 1,
+          "min": 974.2000000000116,
+          "p50": 974.2000000000116,
+          "p95": 974.2000000000116,
+          "max": 974.2000000000116
+        }
+      }
+    }
+  }
+}
