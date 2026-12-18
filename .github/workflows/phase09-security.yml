@@ -44,6 +44,9 @@ jobs:
       - name: Resolve pinned engine archive
         id: engine
         shell: bash
+        env:
+          # Read-only: lists verified-rebuild artifacts (permissions: actions: read).
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/ci/pinned_engine.py resolve | tee -a "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:

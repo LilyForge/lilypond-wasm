@@ -16,6 +16,7 @@ on:
       - 'scripts/phase05/profiles.py'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: pinned-engine-rebuild-${{ github.ref }}
   cancel-in-progress: false
@@ -36,6 +37,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Pin and verifier self-tests
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 -m unittest tests.test_pinned_engine -v
           python3 scripts/ci/pinned_engine.py resolve || echo 'No unexpired archive: rebuild is the recovery path'

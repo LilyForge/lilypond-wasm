@@ -134,20 +134,27 @@ retention is capped at 7 days, so every archive expires.
     python3 scripts/ci/pinned_engine.py verify evidence  # exact content check
 
 Workflows resolve the archive, download it and verify the content before any
-use; when no archive is unexpired they fail closed. Recovery is a verified
-source rebuild: `.github/workflows/pinned-engine-rebuild.yml` runs the clean
-phase 01 build and the phase 05 relink, stages the phase 07 layout and uploads
-`pinned-engine-<run>-<attempt>` only if every asset is byte-identical to the
-pin (a mismatch fails and uploads diagnostics, never an archive). Add the
-successful run to `archives` with the artifact's `expiresAt` and SHA-256 digest
-(`gh api repos/LilyForge/lilypond-wasm/actions/runs/RUN/artifacts`). Before the
-newest archive expires, re-run that workflow (`gh run rerun RUN`) and record the
-new attempt. Never edit the digests to accept a different engine: that is a new
-engine and requires the full phase 05-09 review. The rebuild restores the
-pinned host image from the main-branch cache when present (each rebuild
-refreshes its 7-day idle eviction); on a miss it reprovisions the host from the
-pinned recipe, and only the engine digests decide acceptance. A maintainer copy
-of the original ZIP is kept outside Git in the ignored `engine-archive/`
+use; when no archive is unexpired they fail closed. Copies are refreshed by a
+verified source rebuild: `.github/workflows/pinned-engine-rebuild.yml` runs the
+clean phase 01 build and the phase 05 relink, stages the phase 07 layout and
+uploads `pinned-engine-<run>-<attempt>` only if every asset is byte-identical to
+the pin (a mismatch fails and uploads diagnostics, never an archive). In CI,
+`resolve` discovers those artifacts through the GitHub API (read-only token;
+same-repository runs of the rebuild workflow only) and picks the one that lives
+longest, together with the static `archives` in the pin. Discovery chooses
+only the download source; `verify` still decides. No commit is needed to
+refresh:
+
+    gh run rerun 50248933973   # before the newest copy expires (7-day cap)
+
+GitHub allows re-running a workflow run for 30 days after it started; after
+that, start a new rebuild by pushing a change to one of its trigger paths. Never
+edit the digests to accept a different engine: that is a new engine and
+requires the full phase 05-09 review. The rebuild restores the pinned host
+image from the main-branch cache when present (each rebuild refreshes its
+7-day idle eviction); on a miss it reprovisions the host from the pinned
+recipe, and only the engine digests decide acceptance. A maintainer copy of
+the original ZIP is kept outside Git in the ignored `engine-archive/`
 directory.
 
 ## Phase 08 — experimental offline distribution

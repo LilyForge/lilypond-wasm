@@ -6,13 +6,23 @@ GitHub run that happens to store it. CI artifacts expire (repository maximum:
 7 days), so `archives` lists interchangeable retrieval sources; every copy is
 verified against the same digests and fails closed on any difference.
 
-  resolve          print GitHub step outputs for the newest unexpired archive
+  resolve          print GitHub step outputs for the unexpired archive that
+                   lives longest: the static `archives` plus, when GITHUB_TOKEN
+                   and GITHUB_REPOSITORY are set, verified-rebuild artifacts
+                   discovered through the GitHub API (no pin commit needed)
   verify ROOT      locate the pinned dist under ROOT, verify it, print dist/stage
+
+Discovery only chooses where to download from. Trust still comes from `verify`:
+a discovered copy with different bytes fails closed exactly like a static one.
 """
 import argparse
 import hashlib
 import json
+import os
+import re
 import sys
+import urllib.error
+import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -22,9 +32,14 @@ WASM_MAGIC = b'\0asm\1\0\0\0'
 HEX64 = frozenset('0123456789abcdef')
 # A job may start shortly before expiry and download minutes later.
 EXPIRY_MARGIN = timedelta(hours=1)
-RECOVERY = ('No unexpired archive of the pinned engine. Recover a verified copy '
-            '(see "Pinned engine" in README.md), add it to scripts/ci/pinned-engine.json '
-            'and rerun. Do not change the digests to accept a different engine.')
+# Only the verified rebuild uploads this name, after `verify` passed.
+REBUILD_WORKFLOW = '.github/workflows/pinned-engine-rebuild.yml'
+REBUILD_EVENTS = frozenset({'push', 'workflow_dispatch'})
+REBUILD_NAME = re.compile(r'^pinned-engine-([1-9][0-9]*)-([1-9][0-9]*)$')
+API_PAGES = 10
+RECOVERY = ('No unexpired archive of the pinned engine. Re-run the verified rebuild '
+            '(.github/workflows/pinned-engine-rebuild.yml; see "Pinned engine" in README.md); '
+            'CI discovers its artifact automatically. Do not change the digests to accept a different engine.')
 
 
 class PinError(ValueError):
@@ -73,10 +88,63 @@ def load_pin(path=PIN_PATH):
     return pin
 
 
-def resolve(pin, now=None):
+def _api_time(value):
+    """GitHub API timestamps (with or without fractional seconds) to UTC."""
+    return datetime.fromisoformat(value.replace('Z', '+00:00')).astimezone(timezone.utc)
+
+
+def discovered_archives(artifacts, run_info):
+    """Select verified-rebuild artifacts from API listings.
+
+    artifacts: items of GET /repos/R/actions/artifacts.
+    run_info:  callable(run_id) -> item of GET /repos/R/actions/runs/ID.
+    Same-repository runs of the rebuild workflow only; never fork uploads.
+    """
+    found, runs = [], {}
+    for a in artifacts:
+        m = REBUILD_NAME.match(a.get('name') or '')
+        wr = a.get('workflow_run') or {}
+        if not m or a.get('expired') or not a.get('expires_at'):
+            continue
+        run_id = int(m.group(1))
+        if wr.get('id') != run_id or not wr.get('repository_id') or wr.get('head_repository_id') != wr.get('repository_id'):
+            continue
+        if run_id not in runs:
+            runs[run_id] = run_info(run_id)
+        run = runs[run_id]
+        if run.get('path') != REBUILD_WORKFLOW or run.get('event') not in REBUILD_EVENTS:
+            continue
+        expires = _api_time(a['expires_at'])
+        found.append({'runId': run_id, 'name': a['name'], 'artifactId': a.get('id'),
+                      'expiresAt': expires.strftime('%Y-%m-%dT%H:%M:%SZ'), 'source': 'discovered'})
+    return found
+
+
+def _github(path, token):
+    request = urllib.request.Request(
+        'https://api.github.com' + path,
+        headers={'Authorization': f'Bearer {token}', 'Accept': 'application/vnd.github+json',
+                 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'lilypond-wasm-ci'})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def discover(repository, token):
+    if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository or ''):
+        raise PinError('Invalid GITHUB_REPOSITORY')
+    artifacts = []
+    for page in range(1, API_PAGES + 1):
+        batch = _github(f'/repos/{repository}/actions/artifacts?per_page=100&page={page}', token)['artifacts']
+        artifacts += batch
+        if len(batch) < 100:
+            break
+    return discovered_archives(artifacts, lambda run_id: _github(f'/repos/{repository}/actions/runs/{run_id}', token))
+
+
+def resolve(pin, now=None, extra=()):
     """Return the unexpired archive that lives longest (fail closed if none)."""
     now = now or datetime.now(timezone.utc)
-    usable = [a for a in pin['archives'] if _time(a['expiresAt']) - EXPIRY_MARGIN > now]
+    usable = [a for a in [*pin['archives'], *extra] if _time(a['expiresAt']) - EXPIRY_MARGIN > now]
     if not usable:
         raise PinError(RECOVERY)
     return max(usable, key=lambda a: _time(a['expiresAt']))
@@ -126,7 +194,18 @@ def main(argv=None):
     try:
         pin = load_pin(args.pin)
         if args.command == 'resolve':
-            archive = resolve(pin)
+            extra = []
+            token, repository = os.environ.get('GITHUB_TOKEN'), os.environ.get('GITHUB_REPOSITORY')
+            if token and repository:
+                try:
+                    extra = discover(repository, token)
+                    print(f'Discovered {len(extra)} verified-rebuild archive(s)', file=sys.stderr)
+                except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:
+                    # Static archives remain usable; content is verified either way.
+                    print(f'warning: archive discovery failed ({e}); using static archives', file=sys.stderr)
+            else:
+                print('Discovery disabled (no GITHUB_TOKEN/GITHUB_REPOSITORY); static archives only', file=sys.stderr)
+            archive = resolve(pin, extra=extra)
             print(f"run_id={archive['runId']}")
             print(f"artifact_name={archive['name']}")
             print(f"expires_at={archive['expiresAt']}")

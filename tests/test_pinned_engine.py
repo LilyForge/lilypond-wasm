@@ -52,6 +52,8 @@ class RepositoryPin(unittest.TestCase):
             text = (ROOT / f'.github/workflows/{name}.yml').read_text()
             self.assertIn('pinned_engine.py resolve', text, name)
             self.assertIn('pinned_engine.py verify evidence', text, name)
+            self.assertIn('GITHUB_TOKEN: ${{ github.token }}', text, name)
+            self.assertIn('actions: read', text, name)
             for archive in pe.load_pin()['archives']:
                 self.assertNotIn(str(archive['runId']), text, name)
 
@@ -84,6 +86,70 @@ class Resolve(unittest.TestCase):
             path.write_text(json.dumps(pin))
             with self.assertRaises(pe.PinError):
                 pe.load_pin(path)
+
+
+REPO = 1491317425
+
+
+def artifact(run_id, attempt=1, expires='2026-12-30T08:00:00Z', head_repo=REPO, name=None, expired=False):
+    return {'id': run_id + attempt, 'name': name or f'pinned-engine-{run_id}-{attempt}', 'expired': expired,
+            'expires_at': expires, 'workflow_run': {'id': run_id, 'repository_id': REPO, 'head_repository_id': head_repo}}
+
+
+def runs(**overrides):
+    def lookup(run_id):
+        info = {'path': pe.REBUILD_WORKFLOW, 'event': 'push'}
+        info.update(overrides.get(str(run_id), {}))
+        return info
+    return lookup
+
+
+class Discovery(unittest.TestCase):
+    def test_same_repository_rebuild_artifacts_are_discovered(self):
+        found = pe.discovered_archives([artifact(7, 2, '2026-12-31T01:02:03.456Z')], runs())
+        self.assertEqual(found, [{'runId': 7, 'name': 'pinned-engine-7-2', 'artifactId': 9,
+                                  'expiresAt': '2026-12-31T01:02:03Z', 'source': 'discovered'}])
+
+    def test_untrusted_or_unusable_artifacts_ignored(self):
+        candidates = [
+            artifact(1, head_repo=999),                               # fork upload
+            artifact(2),                                               # other workflow (below)
+            artifact(3, name='pinned-engine-mismatch-3-1'),           # diagnostics only
+            artifact(4, name='pinned-engine-5-1'),                    # name/run disagreement
+            artifact(6, expired=True),                                # already expired
+            artifact(8),                                               # pull_request event (below)
+            {'name': 'pinned-engine-9-1', 'expires_at': '2026-12-30T08:00:00Z'},  # no run metadata
+        ]
+        found = pe.discovered_archives(candidates, runs(**{
+            '2': {'path': '.github/workflows/other.yml'}, '8': {'event': 'pull_request'}}))
+        self.assertEqual(found, [])
+
+    def test_run_metadata_fetched_once_per_run(self):
+        calls = []
+        def lookup(run_id):
+            calls.append(run_id)
+            return {'path': pe.REBUILD_WORKFLOW, 'event': 'push'}
+        pe.discovered_archives([artifact(7, 1), artifact(7, 2)], lookup)
+        self.assertEqual(calls, [7])
+
+    def test_discovered_archive_preferred_when_it_lives_longer(self):
+        pin = pe.load_pin()
+        later = pe.discovered_archives([artifact(77, 1, '2027-01-01T00:00:00Z')], runs())
+        self.assertEqual(pe.resolve(pin, NOW, later)['name'], 'pinned-engine-77-1')
+        earlier = pe.discovered_archives([artifact(78, 1, '2026-12-20T00:00:00Z')], runs())
+        self.assertEqual(pe.resolve(pin, NOW, earlier)['runId'], pe.resolve(pin, NOW)['runId'])
+
+    def test_discovery_keeps_service_after_static_archives_expire(self):
+        pin = pe.load_pin()
+        late = datetime(2026, 12, 28, tzinfo=timezone.utc)
+        with self.assertRaises(pe.PinError):
+            pe.resolve(pin, late)
+        fresh = pe.discovered_archives([artifact(80, 3, '2027-01-04T00:00:00Z')], runs())
+        self.assertEqual(pe.resolve(pin, late, fresh)['name'], 'pinned-engine-80-3')
+
+    def test_invalid_repository_rejected_before_network(self):
+        with self.assertRaises(pe.PinError):
+            pe.discover('owner/repo?x=1', 'token')
 
 
 class Verify(unittest.TestCase):
