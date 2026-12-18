@@ -47,6 +47,10 @@ jobs:
         run: node --test tests/phase02/*.test.mjs tests/phase03/*.test.mjs tests/phase06/*.test.mjs tests/phase08/*.test.mjs tests/phase09-controller.test.mjs
       - name: TypeScript public contract
         run: npx --yes --package typescript@5.8.3 tsc --strict --noEmit --target ES2022 --module nodenext --lib ES2022,DOM packages/compiler/contract.ts packages/compiler/index.d.mts tests/phase02/consumer.mts tests/phase06/consumer.mts
+      - name: Formatting of packages/compiler (pinned Prettier)
+        run: |
+          npm ci --prefix scripts/format --no-audit --no-fund --ignore-scripts
+          npm --prefix scripts/format run -s check
       - name: Syntax of every tracked script
         run: |
           git ls-files -z '*.mjs' | xargs -0 -n1 node --check
