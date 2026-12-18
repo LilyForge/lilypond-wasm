@@ -1,6 +1,10 @@
-# Status — phase 08 experimental implementation; strict graphical parity remains FAIL
+# Status — phase 09 experimental hardening; release blocked
 
 Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; same-host repeatability passed on run 48767604094; independent host reconstruction and remaining gates pending. Desktop repository unchanged.
+
+## Phase 09 (experimental branch)
+
+Security smoke and supply-chain inventory CI PASS at f9ff15a, run 50241889348. Tested browser controls pass; exhaustive host capability audit, linked SBOM, full vulnerability coverage and legal compliance remain open. No release, no main merge. Research-only phase 10 testing may proceed without waiving previous gates. See [report](reports/09-security.md) and [ADR](adr/phase09-security.md).
 
 ## Phase 08 (experimental branch)
 
