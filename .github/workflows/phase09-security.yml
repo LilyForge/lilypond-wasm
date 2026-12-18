@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   protocol:
     runs-on: ubuntu-latest
@@ -32,3 +33,67 @@ jobs:
 
       - name: Controller adversarial message smoke
         run: node --test tests/phase09-controller.test.mjs
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: phase07-preview-evidence
+          run-id: 50075003325
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Stage verified engine and adversarial harness
+        run: |
+          set -eux
+          dist=$(dirname "$(find evidence -path '*/dist/manifest.json' -print -quit)")
+          test -f "$dist/lilypond.wasm"
+          python3 scripts/phase08/stage.py "$dist" work/security
+          cat > work/security/browser.html <<'HTML'
+          <!doctype html><meta charset="utf-8"><pre id="result"></pre><script type="module" src="./adversarial.mjs"></script>
+          HTML
+          cat > work/security/adversarial.mjs <<'JS'
+          import {createCompiler} from './packages/compiler/index.mjs';
+          const out=document.querySelector('#result'), checks=[];
+          const c=createCompiler({distURL:new URL('./dist/',location.href)});
+          const enc=new TextEncoder();
+          const req=(source,extra={})=>({entry:'score.ly',files:[{path:'score.ly',bytes:enc.encode(source)}],formats:['svg'],timeoutMs:60000,pointAndClick:false,...extra});
+          const check=(name,ok,detail)=>{checks.push({name,ok,detail});if(!ok)throw Error(name);};
+          const good=async()=>{const r=await c.compile(req("{ c'4 }"));check('healthy compilation',r.status.startsWith('succeeded')&&r.artifacts.some(a=>a.format==='svg'),r.status);};
+          try{
+            await c.preload();
+            await good();
+            const r=await c.compile(req('#(let loop () (loop))\n{ c\'4 }',{timeoutMs:3000}));
+            check('infinite Scheme deadline',r.status==='timed-out'&&r.errorKind==='timeout',r.status);
+            await good();
+            const ac=new AbortController();
+            const pending=c.compile(req('#(let loop () (loop))\n{ c\'4 }'),ac.signal);
+            setTimeout(()=>ac.abort(),1000);
+            const cancelled=await pending;
+            check('hard cancellation',cancelled.status==='cancelled',cancelled.status);
+            await good();
+            for(const path of ['../escape.ly','/escape.ly','a/../escape.ly']){
+              let rejected=false;
+              try{await c.compile(req("{ c'4 }",{files:[{path:'score.ly',bytes:enc.encode("{ c'4 }")},{path,bytes:enc.encode('x')}]}));}catch{rejected=true;}
+              check('reject '+path,rejected);
+            }
+            await good();
+            out.dataset.status='PASS';
+          }catch(e){checks.push({error:String(e),stack:e.stack});out.dataset.status='FAIL';}
+          finally{c.dispose();out.textContent=JSON.stringify(checks);}
+          JS
+          test -f work/security/packages/compiler/index.mjs
+          node --check work/security/adversarial.mjs
+      - name: Real browser security checks
+        run: python3 scripts/phase01/browser_test.py work/security acceptance --timeout 240
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase09-browser-security-evidence
+          path: acceptance/
+          if-no-files-found: warn
+          retention-days: 7
