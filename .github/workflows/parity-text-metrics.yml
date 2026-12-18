@@ -89,7 +89,7 @@ jobs:
         run: |
           set -eux
           mkdir -p work/archived && cd work/archived
-          unzip -q ../../benchmarks/archives/49892642492/phase02-evidence.zip 'phase01-runs/worker-1/evidence/phase04/native/*' 'phase01-runs/worker-1/evidence/phase04/candidate/*'
+          unzip -q ../../benchmarks/archives/49892642492/phase02-evidence.zip 'phase01-runs/worker-1/evidence/phase04/native/*' 'phase01-runs/worker-1/evidence/phase04/candidate/*' 'phase01-runs/worker-1/evidence/phase04/reference/*'
           cd ../..
           A=work/archived/phase01-runs/worker-1/evidence/phase04
           F=work/lilypond-2.26.0/share/lilypond/2.26.0/fonts/otf
@@ -99,6 +99,27 @@ jobs:
             echo "### $c vs Wasm candidate"; python3 scripts/phase04/text_metrics.py work/out-$c/native work/cmp-candidate --fonts $F --json evidence/$c-vs-candidate.json
           done
           for c in default minimal hinting-off hintfull hintslight; do mkdir -p evidence/svg-$c && cp -r work/out-$c/native/. evidence/svg-$c/; done
+      - name: Full phase 04 comparator, archived Wasm vs native with and without runner system fonts
+        run: |
+          set -eux
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils > /dev/null
+          N=$PWD/work/lilypond-2.26.0/bin/lilypond
+          A=$PWD/work/archived/phase01-runs/worker-1/evidence/phase04
+          for c in default minimal; do
+            O=$PWD/work/full-$c; mkdir -p $O
+            cp -r $A/candidate $A/reference $O/
+            if [ $c = default ]; then python3 scripts/phase04/native.py "$N" $PWD/tests/phase04 $O
+            else FONTCONFIG_FILE=$PWD/work/minimal.conf python3 scripts/phase04/native.py "$N" $PWD/tests/phase04 $O; fi
+            python3 scripts/phase04/compare.py tests/phase04 $O > /dev/null || true
+            python3 - "$O/comparison.json" "$c" <<'PY2' | tee -a evidence/full-comparator.txt
+          import json, sys, collections
+          r = json.load(open(sys.argv[1])); d = r['differences']
+          print(f"## native {sys.argv[2]}: strict {r['status']}, {len(d)} differences")
+          for k, v in sorted(collections.Counter((x['engine'], x['format'], x['severity']) for x in d).items()): print('  ', k, v)
+          for x in d: print('   ', x['fixture'], x['format'], x['engine'], x.get('reason'))
+          PY2
+            cp $O/comparison.json evidence/full-comparator-$c.json
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
