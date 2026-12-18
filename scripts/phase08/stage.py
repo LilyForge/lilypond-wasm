@@ -2,18 +2,16 @@
 import argparse, gzip, hashlib, json, shutil
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
-PIN = {
-    'lilypond.mjs': 'b6cd94af9c856465896eb41a6dd1393f96dd5d055cf8d182e6edafc0394b93c1',
-    'lilypond.wasm': '511c5832e9534330657305882e368291edbea4fb5d70530f7f14d0138713db1e',
-    'runtime.data.bin': '00ed44c35194be89c9350ff7f195f6a55a96f9fe8b45b782aa6d2ce3823abe2b',
-}
+# Engine identity comes from the single CI pin (scripts/ci/pinned-engine.json).
+ENGINE_PIN = json.loads((ROOT/'scripts/ci/pinned-engine.json').read_text())
+PIN = dict(sorted(ENGINE_PIN['assets'].items()))
 MIME = {'.mjs':'text/javascript', '.html':'text/html', '.json':'application/json',
         '.webmanifest':'application/manifest+json', '.wasm':'application/wasm', '.bin':'application/octet-stream', '.png':'image/png'}
 def digest(data): return hashlib.sha256(data).hexdigest()
 def encode(obj): return (json.dumps(obj, sort_keys=True, indent=2)+'\n').encode()
 def verify_engine(dist):
     raw = (dist/'manifest.json').read_bytes()
-    if digest(raw) != '0e55b713c31a44bbacd366584d8378d2ddb468a29f0ae08e42530be51b97822c':
+    if digest(raw) != ENGINE_PIN['manifestSha256']:
         raise ValueError('Pinned engine manifest mismatch')
     manifest = json.loads(raw)
     if manifest['schemaVersion'] != 1 or manifest['lilypond'] != '2.26.0':
@@ -55,7 +53,7 @@ def stage(dist, target, variant='initial'):
     sw = (ROOT/'scripts/phase08/sw.js').read_text()
     release = {'schemaVersion':1,'engine':{'lilypond':'2.26.0','profile':'oz-memory-128',
                'emscripten':'6.0.9-git (4e4223852a0835923411059a3929907d7df1232e)',
-               'binaryen':'132 (132-49-gd03c25ea4)','artifactRun':50075003325,
+               'binaryen':'132 (132-49-gd03c25ea4)','artifactRun':ENGINE_PIN['origin']['buildRunId'],
                'runtimeUnpackedBytes':manifest['files'][-1]['unpackedBytes'],
                'formats':['svg','pdf','midi'],'dependencies':['runtime.data.bin','lilypond.mjs','lilypond.wasm']},
                'variant':variant,'workerTemplateSha256':digest(sw.encode()),'files':files}

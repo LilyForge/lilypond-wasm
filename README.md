@@ -121,9 +121,38 @@ scheduler.dispose();
 
 `scheduler.export(request, signal)` prioritizes explicit exports; pending previews coalesce, bounded queues reject with resource errors. The caller retains persistent document snapshots and resubmits on page restoration. Existing `createCompiler` remains usable with optional recycling policy. See [runtime ADR](docs/adr/phase06-runtime.md) and [phase06 report](docs/reports/06-runtime-scheduling.md). Local tests: `node --test tests/phase06/*.test.mjs`. Real benchmark: `bash scripts/phase06/run.sh /absolute/path/to/experiments` after validated phase05 source build, relinks and corpus steps. Experimental profile only; no release.
 
+## Pinned engine
+
+Phase 07-09 CI and `scripts/phase08/stage.py` consume one experimental engine
+(-Oz final link, 128 MiB initial memory) identified by content only:
+`scripts/ci/pinned-engine.json` holds the manifest and asset SHA-256 and the
+original build run (provenance). The GitHub artifacts that store it are
+interchangeable retrieval sources listed under `archives`; repository artifact
+retention is capped at 7 days, so every archive expires.
+
+    python3 scripts/ci/pinned_engine.py resolve        # newest unexpired archive
+    python3 scripts/ci/pinned_engine.py verify evidence  # exact content check
+
+Workflows resolve the archive, download it and verify the content before any
+use; when no archive is unexpired they fail closed. Recovery is a verified
+source rebuild: `.github/workflows/pinned-engine-rebuild.yml` runs the clean
+phase 01 build and the phase 05 relink, stages the phase 07 layout and uploads
+`pinned-engine-<run>-<attempt>` only if every asset is byte-identical to the
+pin (a mismatch fails and uploads diagnostics, never an archive). Add the
+successful run to `archives` with the artifact's `expiresAt` and SHA-256 digest
+(`gh api repos/LilyForge/lilypond-wasm/actions/runs/RUN/artifacts`). Before the
+newest archive expires, re-run that workflow (`gh run rerun RUN`) and record the
+new attempt. Never edit the digests to accept a different engine: that is a new
+engine and requires the full phase 05-09 review. The rebuild restores the
+pinned host image from the main-branch cache when present (each rebuild
+refreshes its 7-day idle eviction); on a miss it reprovisions the host from the
+pinned recipe, and only the engine digests decide acceptance. A maintainer copy
+of the original ZIP is kept outside Git in the ignored `engine-archive/`
+directory.
+
 ## Phase 08 — experimental offline distribution
 
-Use the phase07 evidence ZIP from run 50075003325 (artifact 17134530183, SHA-256 bf3f3c410cbe10699f9d4b03d25a078ea24f24e4a254bffd7a44fbc566eddb1e). This stage intentionally refuses different engine bytes. Extract it locally, then:
+Use the phase07 evidence ZIP from run 50075003325 (artifact 17134530183, SHA-256 bf3f3c410cbe10699f9d4b03d25a078ea24f24e4a254bffd7a44fbc566eddb1e; see [Pinned engine](#pinned-engine)). This stage intentionally refuses different engine bytes. Extract it locally, then:
 
     python3 scripts/phase08/stage.py evidence/phase07-browser/dist work/offline-app
     python3 -m http.server 8000 --bind 127.0.0.1 --directory work/offline-app

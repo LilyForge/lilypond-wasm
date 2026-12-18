@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "profile": "oz-memory-128",
+  "lilypond": "2.26.0",
+  "origin": {
+    "description": "Source-built experimental engine (phase05b -Oz final link, 128 MiB initial memory) validated by phase 07-09 CI. Provenance identity: never changes when the engine is re-archived.",
+    "buildRunId": 50075003325,
+    "buildCommit": "6333dafa577a78a6f4e0e1b11df050f4a2d64da5",
+    "emscripten": "6.0.9-git (4e4223852a0835923411059a3929907d7df1232e)",
+    "binaryen": "132 (132-49-gd03c25ea4)"
+  },
+  "manifestSha256": "0e55b713c31a44bbacd366584d8378d2ddb468a29f0ae08e42530be51b97822c",
+  "assets": {
+    "lilypond.mjs": "b6cd94af9c856465896eb41a6dd1393f96dd5d055cf8d182e6edafc0394b93c1",
+    "lilypond.wasm": "511c5832e9534330657305882e368291edbea4fb5d70530f7f14d0138713db1e",
+    "runtime.data.bin": "00ed44c35194be89c9350ff7f195f6a55a96f9fe8b45b782aa6d2ce3823abe2b"
+  },
+  "archives": [
+    {
+      "description": "Original phase 07 CI evidence artifact. Retrieval source only; content is verified against manifestSha256 and assets.",
+      "runId": 50075003325,
+      "artifactId": 17134530183,
+      "name": "phase07-preview-evidence",
+      "zipSha256": "bf3f3c410cbe10699f9d4b03d25a078ea24f24e4a254bffd7a44fbc566eddb1e",
+      "expiresAt": "2026-12-24T14:23:52Z"
+    }
+  ]
+}

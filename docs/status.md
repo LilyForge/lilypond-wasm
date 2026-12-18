@@ -2,6 +2,10 @@
 
 Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; same-host repeatability passed on run 48767604094; independent host reconstruction and remaining gates pending. Desktop repository unchanged.
 
+## Pinned engine maintenance (2026-12-18)
+
+Original engine artifact 17134530183 (run 50075003325, expires 2026-12-24T14:23:52Z) downloaded; ZIP SHA-256 matches GitHub's digest, `unzip -t` PASS, all three assets match manifest and existing stage pin; local copy kept in ignored `engine-archive/`. Phase 07-09 workflows now resolve archives from `scripts/ci/pinned-engine.json` and verify content (phase 07 previously did not). Staged release digest unchanged (1c9336ec…). Local regressions PASS (46 Python incl. 9 new, 7 phase05, 2 phase08 on actual engine, 25 Node). CI NOT RUN. Owner chose verified source rebuild as the durable CI source: `pinned-engine-rebuild.yml` accepts only byte-identical assets; first actual rebuild NOT RUN at implementation. No new engine, no release.
+
 ## Phase 09 (experimental branch)
 
 Security smoke and supply-chain inventory CI PASS at f9ff15a, run 50241889348. Tested browser controls pass; exhaustive host capability audit, linked SBOM, full vulnerability coverage and legal compliance remain open. No release, no main merge. Research-only phase 10 testing may proceed without waiving previous gates. See [report](reports/09-security.md) and [ADR](adr/phase09-security.md).

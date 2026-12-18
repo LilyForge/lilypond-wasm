@@ -1,0 +1,100 @@
+name: Pinned engine verified rebuild
+# Rebuilds the pinned experimental engine from source and accepts the result
+# only if every asset is byte-identical to scripts/ci/pinned-engine.json.
+# The verified copy is a new retrieval archive (7-day artifact retention cap);
+# it is never a new engine. A mismatch fails and uploads diagnostics only.
+on:
+  push:
+    branches: [phase09-security]
+    paths:
+      - '.github/workflows/pinned-engine-rebuild.yml'
+      - 'scripts/ci/pinned_engine.py'
+      - 'build/**'
+      - 'patches/**'
+      - 'scripts/phase01/**'
+      - 'scripts/phase05/relink.sh'
+      - 'scripts/phase05/profiles.py'
+permissions:
+  contents: read
+concurrency:
+  group: pinned-engine-rebuild-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    defaults:
+      run:
+        # Explicit bash enables -o pipefail: a failed verifier must fail its tee pipeline.
+        shell: bash
+    env:
+      JOBS: '2'
+      PINNED_RUN: work/phase01-runs/pinned
+      PINNED_OUT: work/pinned-archive
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pin and verifier self-tests
+        run: |
+          python3 -m unittest tests.test_pinned_engine -v
+          python3 scripts/ci/pinned_engine.py resolve || echo 'No unexpired archive: rebuild is the recovery path'
+      - name: Fetch pinned source inputs (hash-verified)
+        run: bash scripts/phase01/driver.sh fetch
+      - uses: actions/cache/restore@5a3ec84eff668545956fd18022155c47e93e2684
+        id: host-cache
+        with:
+          path: work/phase01-host-cache
+          key: phase01-host-main-amd64-v2-${{ hashFiles('build/phase01/Dockerfile', 'build/phase01/provision-apt.sh') }}
+      - name: Provision host toolchain image
+        env:
+          PHASE01_RESTORE_HOST_CACHE: ${{ steps.host-cache.outputs.cache-hit == 'true' }}
+        run: |
+          # On a cache miss the image is rebuilt from the pinned recipe. The host
+          # image is a build tool only; acceptance is decided by the engine digests.
+          bash scripts/phase01/driver.sh provision
+          echo "cache-hit=${{ steps.host-cache.outputs.cache-hit }}" | tee work/host-provision.txt
+          cat work/phase01-inputs/host-image.txt | tee -a work/host-provision.txt
+      - name: Clean source build, original settings
+        run: |
+          start=$(date +%s%N)
+          bash scripts/phase01/driver.sh build pinned
+          printf '%s\n' "$(( ($(date +%s%N)-start)/1000000 ))" > "$PINNED_RUN/evidence/full-build-ms.txt"
+      - name: Guarded offline relinks of the same objects (phase 05 recipe)
+        run: |
+          image=$(cat work/phase01-inputs/host-image.txt)
+          docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
+            --cap-drop ALL --security-opt no-new-privileges -e HOME=/work/home -e JOBS="$JOBS" \
+            -v "$PWD:/project:ro" -v "$PWD/work/phase01-inputs:/inputs:ro" -v "$PWD/$PINNED_RUN:/work:rw" \
+            "$image" bash /project/scripts/phase05/relink.sh
+          test "$(cat "$PINNED_RUN/phase05-evidence/oz-memory-128/build-status.txt")" = PASS
+      - name: Stage with the original phase 07 layout
+        run: |
+          mkdir -p "$PINNED_OUT/evidence"
+          bash scripts/phase02/stage.sh "$PINNED_RUN/profiles/oz-memory-128" "$PINNED_OUT/phase07-browser"
+          cp scripts/phase07/demo.* "$PINNED_OUT/phase07-browser/"
+          cp work/host-provision.txt "$PINNED_RUN/evidence/full-build-ms.txt" "$PINNED_RUN/phase05-evidence/toolchain.txt" "$PINNED_OUT/evidence/"
+          for p in baseline oz-memory-128; do cp "$PINNED_RUN/phase05-evidence/$p/assets.sha256" "$PINNED_OUT/evidence/$p-assets.sha256"; done
+          git rev-parse HEAD > "$PINNED_OUT/evidence/commit.txt"
+      - name: Accept only a byte-identical engine
+        run: |
+          (cd "$PINNED_OUT/phase07-browser/dist" && sha256sum manifest.json lilypond.mjs lilypond.wasm runtime.data.bin) | tee "$PINNED_OUT/evidence/rebuilt.sha256"
+          python3 scripts/ci/pinned_engine.py verify "$PINNED_OUT" | tee "$PINNED_OUT/evidence/verify.txt"
+          python3 scripts/phase08/stage.py "$PINNED_OUT/phase07-browser/dist" work/stage-check | tee -a "$PINNED_OUT/evidence/verify.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pinned-engine-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PINNED_OUT }}/
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: pinned-engine-mismatch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.PINNED_OUT }}/
+            ${{ env.PINNED_RUN }}/phase05-evidence/
+            ${{ env.PINNED_RUN }}/build.log
+            work/host-provision.txt
+          if-no-files-found: warn
+          retention-days: 7

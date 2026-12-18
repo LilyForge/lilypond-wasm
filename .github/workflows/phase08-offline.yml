@@ -2,7 +2,7 @@ name: Phase 08 offline acceptance
 on:
   push:
     branches: [phase08-offline]
-    paths: ['packages/compiler/**', 'scripts/phase07/**', 'scripts/phase08/**', 'tests/phase08/**', '.github/workflows/phase08-offline.yml']
+    paths: ['packages/compiler/**', 'scripts/phase07/**', 'scripts/phase08/**', 'tests/phase08/**', '.github/workflows/phase08-offline.yml', 'scripts/ci/pinned-engine.json', 'scripts/ci/pinned_engine.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,12 +18,18 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - name: Resolve pinned engine archive
+        id: engine
+        shell: bash
+        run: python3 scripts/ci/pinned_engine.py resolve | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: phase07-preview-evidence
-          run-id: 50075003325
+          name: ${{ steps.engine.outputs.artifact_name }}
+          run-id: ${{ steps.engine.outputs.run_id }}
           github-token: ${{ github.token }}
           path: evidence
+      - name: Verify pinned engine content
+        run: python3 scripts/ci/pinned_engine.py verify evidence
       - name: Regressions and real pinned asset staging
         run: |
           set -eux
