@@ -142,6 +142,41 @@ jobs:
           done
       - name: Real browser security checks
         run: python3 scripts/phase01/browser_test.py work/security acceptance --timeout 240
+      - name: Real cache tampering and repair
+        run: |
+          cat > work/security/browser.html <<'HTML'
+          <!doctype html><meta charset="utf-8"><pre id="result"></pre><script type="module">
+          const out=document.querySelector('#result'),checks=[];
+          const check=(name,ok,detail)=>{checks.push({name,ok,detail});if(!ok)throw Error(name);};
+          const url=p=>new URL(p,location.href).href;
+          const rpc=type=>new Promise((resolve,reject)=>{const ch=new MessageChannel();const timer=setTimeout(()=>reject(Error('RPC timeout')),90000);ch.port1.onmessage=e=>{clearTimeout(timer);ch.port1.close();resolve(e.data);};navigator.serviceWorker.controller.postMessage({type},[ch.port2]);});
+          try{
+            const start=performance.now();
+            await navigator.serviceWorker.register('./sw.js');
+            await navigator.serviceWorker.ready;
+            if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
+            check('install and claim',!!navigator.serviceWorker.controller,performance.now()-start);
+            const names=await caches.keys();
+            const cache=await caches.open(names.find(n=>n.startsWith('lilyforge-offline:')));
+            for(const path of ['demo.mjs','dist/lilypond.wasm','release.json']){
+              const t=performance.now(),healthy=await fetch(url(path));
+              check('healthy cached '+path,healthy.ok,{ms:performance.now()-t,bytes:(await healthy.arrayBuffer()).byteLength});
+              await cache.put(url(path),new Response('tampered'));
+              const bad=await fetch(url(path));
+              check('tampered asset refused '+path,bad.status===503,bad.status);
+              check('ready marker invalidated',!(await cache.match(url('__offline_ready__'))));
+              const repair=await rpc('offline-repair');
+              check('repair succeeds '+path,repair.ready,repair);
+              check('repaired asset served '+path,(await fetch(url(path))).ok);
+            }
+            await cache.put(url('unlisted.mjs'),new Response('unexpected'));
+            check('unlisted cache entry refused',(await fetch(url('unlisted.mjs'))).status===404);
+            out.dataset.status='PASS';
+          }catch(e){checks.push({error:String(e),stack:e.stack});out.dataset.status='FAIL';}
+          finally{out.textContent=JSON.stringify(checks);}
+          </script>
+          HTML
+          python3 scripts/phase01/browser_test.py work/security acceptance/cache --timeout 360
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
