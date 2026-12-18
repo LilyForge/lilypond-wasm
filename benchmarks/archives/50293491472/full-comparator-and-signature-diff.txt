@@ -1,0 +1,433 @@
+## native default: strict FAIL, 40 differences
+   ('candidate', 'pdf', 'unclassified') 4
+   ('candidate', 'svg', 'unclassified') 12
+   ('reference', 'pdf', 'unclassified') 12
+   ('reference', 'svg', 'unclassified') 12
+    monody svg reference Native signature differs
+    monody svg candidate Native signature differs
+    monody pdf reference Native signature differs
+    piano svg reference Native signature differs
+    piano svg candidate Native signature differs
+    piano pdf reference Native signature differs
+    quartet svg reference Native signature differs
+    quartet svg candidate Native signature differs
+    quartet pdf reference Native signature differs
+    chamber svg reference Native signature differs
+    chamber svg candidate Native signature differs
+    chamber pdf reference Native signature differs
+    chamber pdf candidate Native signature differs
+    orchestra svg reference Native signature differs
+    orchestra svg candidate Native signature differs
+    orchestra pdf reference Native signature differs
+    orchestra pdf candidate Native signature differs
+    rhythm svg reference Native signature differs
+    rhythm svg candidate Native signature differs
+    rhythm pdf reference Native signature differs
+    contemporary svg reference Native signature differs
+    contemporary svg candidate Native signature differs
+    contemporary pdf reference Native signature differs
+    contemporary pdf candidate Native signature differs
+    unicode svg reference Native signature differs
+    unicode svg candidate Native signature differs
+    unicode pdf reference Native signature differs
+    book svg reference Native signature differs
+    book svg candidate Native signature differs
+    book pdf reference Native signature differs
+    includes svg reference Native signature differs
+    includes svg candidate Native signature differs
+    includes pdf reference Native signature differs
+    scheme svg reference Native signature differs
+    scheme svg candidate Native signature differs
+    scheme pdf reference Native signature differs
+    scheme pdf candidate Native signature differs
+    warning svg reference Native signature differs
+    warning svg candidate Native signature differs
+    warning pdf reference Native signature differs
+== diff-book-svg-candidate.json: g:transform x38, rect:y x5, path:d x4, rect:d,height,ry,transform,width,x,y x2, path:d,height,ry,transform,width,x,y x2, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:height,ry,width,x,y x1, rect:height,y x1, rect:height,width,y x1
+    paint-order-only: False (0/2 pages)
+    score-1: 18 native-only, 18 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(54.2025, 12.2363)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "3.4923"]
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(17.0717, 18.5618)"]], "", [["{http://www.w3.org/2000/svg}line", [["stroke", "currentColor"], ["stroke-linecap", "round"], ["stroke-linejoin"
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(54.4415, 12.2119)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "3.4923"]
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 19.5402)"]], "", [["{http://www.w3.org/2000/svg}rect", [["fill", "currentColor"], ["height", "0.2000"], ["ry", "0.1000"], ["width", 
+    score-2: 20 native-only, 20 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 7.3234)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"], 
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(53.3831, 12.2363)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "3.4923"]
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 7.2394)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"], 
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(53.6733, 12.2119)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "3.4923"]
+== diff-chamber-pdf-candidate.json: raster72dpi x1
+    raster 72 dpi page 1: 1 of 501832 pixels differ, max delta 1/255
+    raster 300 dpi page 1: 0 of 8716356 pixels differ, max delta 0/255
+    score raster pages differing: [1]
+== diff-chamber-svg-candidate.json: g:transform x55, g:d,fill,transform x9, path:d,fill,transform x9, g:fill,height,ry,transform,width,x,y x7, rect:d,height,ry,transform,width,x,y x5, path:d,height,ry,transform,width,x,y x5, rect:height,y x4, line:stroke,stroke-linecap,stroke-linejoin,stroke-width,transform,x1,x2,y1,y2 x4, rect:fill,height,ry,transform,width,x,y x4, path:d,fill,stroke,stroke-linecap,stroke-linejoin,stroke-width,tran
+    paint-order-only: False (0/1 pages)
+    score: 8 native-only, 8 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(27.5491, 15.5283)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"]
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(25.5432, 15.2203)"]], "", [["{http://www.w3.org/2000/svg}line", [["stroke", "currentColor"], ["stroke-linecap", "round"], ["stroke-linejoin"
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(27.6344, 15.4942)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"]
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(25.5432, 15.2203)"]], "", [["{http://www.w3.org/2000/svg}line", [["stroke", "currentColor"], ["stroke-linecap", "round"], ["stroke-linejoin"
+== diff-contemporary-pdf-candidate.json: text x1
+    raster 72 dpi page 1: 0 of 501832 pixels differ, max delta 0/255
+    raster 300 dpi page 1: 0 of 8716356 pixels differ, max delta 0/255
+    score text '-          \ue05e \ue070\ue02f \ue01d\ue0fe\ue070\ue02e \ue0fe   \ue0fe \ue0fd'
+    score text '+          \ue05e \ue070\ue02f \ue01d \ue0fe\ue070\ue02e \ue0fe   \ue0fe \ue0fd'
+    score text '-                        sul pont.'
+    score text '+                         sul pont.'
+    score text '-                               LilyPond v2.26.0'
+    score text '+                                LilyPond v2.26.0'
+== diff-contemporary-svg-candidate.json: g:transform x31, path:d,fill,transform x6, rect:d,height,ry,transform,width,x,y x5, g:fill,height,ry,transform,width,x,y x4, line:x2 x3, g:d,fill,transform x3, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x2, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x2, path:d,transform x2, path:d,height,ry,transfor
+    paint-order-only: False (0/1 pages)
+    score: 36 native-only, 36 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(17.0717, 15.3317)"]], "", [["{http://www.w3.org/2000/svg}line", [["stroke", "currentColor"], ["stroke-linecap", "round"], ["stroke-linejoin"
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(17.0717, 14.3317)"]], "", [["{http://www.w3.org/2000/svg}line", [["stroke", "currentColor"], ["stroke-linecap", "round"], ["stroke-linejoin"
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 10.2614)"]], "", [["{http://www.w3.org/2000/svg}rect", [["fill", "currentColor"], ["height", "0.2000"], ["ry", "0.1000"], ["width", 
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 10.2614)"]], "", [["{http://www.w3.org/2000/svg}rect", [["fill", "currentColor"], ["height", "0.2000"], ["ry", "0.1000"], ["width", 
+== diff-includes-svg-candidate.json: g:transform x19, rect:y x3, path:d x2, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:height,ry,width,x,y x1, rect:d,height,ry,transform,width,x,y x1, path:d,height,ry,transform,width,x,y x1, rect:height,width,y x1
+    paint-order-only: False (0/1 pages)
+    score: 2 native-only, 2 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(50.4638, 162.8300)"]], "", [["{http://www.w3.org/2000/svg}a", [["{http://www.w3.org/1999/xlink}href", "https://lilypond.org"]], "", [["{http
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(50.4638, 162.8300)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(51.2491, 162.8656)"]], "", [["{http://www.w3.org/2000/svg}a", [["{http://www.w3.org/1999/xlink}href", "https://lilypond.org"]], "", [["{http
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(51.2491, 162.8656)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"
+== diff-monody-svg-candidate.json: g:transform x26, path:d x4, rect:d,height,ry,transform,width,x,y x3, path:d,fill,transform x2, g:fill,height,ry,transform,width,x,y x2, rect:fill,height,ry,transform,width,x,y x2, g:d,fill,transform x2, path:d,height,ry,transform,width,x,y x2, rect:height,y x2, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:fill,height,ry,stroke,stroke-linecap
+    paint-order-only: False (0/1 pages)
+    score: 27 native-only, 27 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(17.0717, 14.7331)"]], "", [["{http://www.w3.org/2000/svg}line", [["stroke", "currentColor"], ["stroke-linecap", "round"], ["stroke-linejoin"
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(17.0717, 13.7331)"]], "", [["{http://www.w3.org/2000/svg}line", [["stroke", "currentColor"], ["stroke-linecap", "round"], ["stroke-linejoin"
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 15.7350)"]], "", [["{http://www.w3.org/2000/svg}rect", [["fill", "currentColor"], ["height", "0.2000"], ["ry", "0.1000"], ["width", 
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(17.0717, 14.7350)"]], "", [["{http://www.w3.org/2000/svg}line", [["stroke", "currentColor"], ["stroke-linecap", "round"], ["stroke-linejoin"
+== diff-orchestra-pdf-candidate.json: raster72dpi x1
+    raster 72 dpi page 1: 189 of 501832 pixels differ, max delta 1/255
+    raster 72 dpi page 2: 225 of 501832 pixels differ, max delta 220/255
+    raster 72 dpi page 3: 225 of 501832 pixels differ, max delta 220/255
+    raster 72 dpi page 4: 294 of 501832 pixels differ, max delta 1/255
+    raster 72 dpi page 5: 294 of 501832 pixels differ, max delta 1/255
+    raster 72 dpi page 6: 294 of 501832 pixels differ, max delta 1/255
+    raster 72 dpi page 7: 294 of 501832 pixels differ, max delta 1/255
+    raster 72 dpi page 8: 294 of 501832 pixels differ, max delta 1/255
+    raster 72 dpi page 9: 294 of 501832 pixels differ, max delta 1/255
+    raster 300 dpi page 1: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 2: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 3: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 4: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 5: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 6: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 7: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 8: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 9: 0 of 8716356 pixels differ, max delta 0/255
+    score raster pages differing: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+== diff-orchestra-svg-candidate.json: g:transform x4792, g:d,fill,transform x3000, g:fill,height,ry,transform,width,x,y x2904, path:d,fill,transform x2471, rect:fill,height,ry,transform,width,x,y x2303, polygon:fill,points,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform x1760, rect:height,points,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,y x657, g:fill,points,stroke,stroke-linecap,stroke-linejoin,stroke
+    paint-order-only: False (0/9 pages)
+    score-1: 10 native-only, 10 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(7.7623, 137.3508)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"]
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(7.8306, 124.0527)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"]
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.1038, 137.3248)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"]
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.0355, 124.0267)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"]
+    score-2: 2 native-only, 2 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 7.3234)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"], 
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(7.4091, 13.7735)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 7.2394)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"], 
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(7.5798, 13.7720)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+    score-3: 2 native-only, 2 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(109.5659, 7.3234)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"]
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(7.4091, 13.7735)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(109.7366, 7.2394)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"]
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(7.5798, 13.7720)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+    score-4: 2 native-only, 2 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 7.3234)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"], 
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(7.4091, 13.7982)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 7.2394)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"], 
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(7.5798, 13.7738)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+    score-5: 2 native-only, 2 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(109.5659, 7.2944)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"]
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(6.2824, 13.7735)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(109.7366, 7.2394)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"]
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(6.6238, 13.7720)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+    score-6: 2 native-only, 2 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 7.3234)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"], 
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(6.2824, 13.7735)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 7.2394)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"], 
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(6.6238, 13.7720)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+    score-7: 2 native-only, 2 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(109.5659, 7.2944)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"]
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(6.2824, 13.7735)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(109.7366, 7.2394)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"]
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(6.6238, 13.7720)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+    score-8: 2 native-only, 2 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 7.3234)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"], 
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(6.2824, 13.7735)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 7.2394)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"], 
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(6.6238, 13.7720)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+    score-9: 4 native-only, 4 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(109.5659, 7.3234)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"]
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(6.2824, 13.7982)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(109.7366, 7.2394)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"]
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(6.6238, 13.7982)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "1.7459"],
+== diff-piano-svg-candidate.json: g:transform x32, rect:d,height,ry,transform,width,x,y x6, path:d,height,ry,transform,width,x,y x6, path:d x5, rect:y x2, rect:height,ry,width,x,y x2, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:height,y x1, rect:height,width,y x1
+    paint-order-only: False (0/1 pages)
+    score: 2 native-only, 2 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(50.4638, 162.8300)"]], "", [["{http://www.w3.org/2000/svg}a", [["{http://www.w3.org/1999/xlink}href", "https://lilypond.org"]], "", [["{http
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(50.4638, 162.8300)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(51.2491, 162.8656)"]], "", [["{http://www.w3.org/2000/svg}a", [["{http://www.w3.org/1999/xlink}href", "https://lilypond.org"]], "", [["{http
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(51.2491, 162.8656)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"
+== diff-quartet-svg-candidate.json: g:transform x60, path:d x13, rect:d,height,ry,transform,width,x,y x8, path:d,height,ry,transform,width,x,y x8, rect:height,y x5, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x4, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x4, rect:height,ry,width,x,y x3, rect:y x1, rect:height,width,y x1
+    paint-order-only: False (0/1 pages)
+    score: 2 native-only, 2 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(50.4638, 162.8300)"]], "", [["{http://www.w3.org/2000/svg}a", [["{http://www.w3.org/1999/xlink}href", "https://lilypond.org"]], "", [["{http
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(50.4638, 162.8300)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(51.2491, 162.8656)"]], "", [["{http://www.w3.org/2000/svg}a", [["{http://www.w3.org/1999/xlink}href", "https://lilypond.org"]], "", [["{http
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(51.2491, 162.8656)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"
+== diff-rhythm-svg-candidate.json: g:transform x37, g:d,fill,transform x11, path:d,fill,transform x10, rect:fill,height,ry,transform,width,x,y x7, g:fill,height,ry,transform,width,x,y x7, path:d,height,ry,transform,width,x,y x4, path:d x4, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x3, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x3, r
+    paint-order-only: False (0/1 pages)
+    score: 58 native-only, 58 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(17.0717, 19.0326)"]], "", [["{http://www.w3.org/2000/svg}line", [["stroke", "currentColor"], ["stroke-linecap", "round"], ["stroke-linejoin"
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(17.0717, 18.0326)"]], "", [["{http://www.w3.org/2000/svg}line", [["stroke", "currentColor"], ["stroke-linecap", "round"], ["stroke-linejoin"
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 13.9125)"]], "", [["{http://www.w3.org/2000/svg}rect", [["fill", "currentColor"], ["height", "0.2000"], ["ry", "0.1000"], ["width", 
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 13.9125)"]], "", [["{http://www.w3.org/2000/svg}rect", [["fill", "currentColor"], ["height", "0.2000"], ["ry", "0.1000"], ["width", 
+== diff-scheme-pdf-candidate.json: raster72dpi x1
+    raster 72 dpi page 1: 1 of 501832 pixels differ, max delta 1/255
+    raster 300 dpi page 1: 0 of 8716356 pixels differ, max delta 0/255
+    score raster pages differing: [1]
+== diff-scheme-svg-candidate.json: g:transform x15, g:d,fill,transform x9, path:d,fill,transform x9, rect:fill,height,ry,transform,width,x,y x7, g:fill,height,ry,transform,width,x,y x7, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x4, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x4, text:fill,font-family,font-size,font-weight,text-anchor
+    paint-order-only: False (0/1 pages)
+    score: 2 native-only, 2 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(50.4638, 162.8300)"]], "", [["{http://www.w3.org/2000/svg}a", [["{http://www.w3.org/1999/xlink}href", "https://lilypond.org"]], "", [["{http
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(50.4638, 162.8300)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(51.2491, 162.8656)"]], "", [["{http://www.w3.org/2000/svg}a", [["{http://www.w3.org/1999/xlink}href", "https://lilypond.org"]], "", [["{http
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(51.2491, 162.8656)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"
+== diff-unicode-svg-candidate.json: g:transform x20, line:x2 x4, tspan:transform x2, g:d,fill,transform x2, rect:fill,height,ry,transform,width,x,y x2, g:fill,font-family,font-size,text-anchor,transform x2, path:d,fill,transform x2, tspan:text x2, rect:y x2, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x
+    paint-order-only: False (0/1 pages)
+    score: 24 native-only, 24 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(48.5347, 12.9286)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "3.4923"]
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(17.0717, 19.9310)"]], "", [["{http://www.w3.org/2000/svg}line", [["stroke", "currentColor"], ["stroke-linecap", "round"], ["stroke-linejoin"
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(49.3371, 12.9871)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "3.4923"]
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(8.5358, 20.9685)"]], "", [["{http://www.w3.org/2000/svg}rect", [["fill", "currentColor"], ["height", "0.2000"], ["ry", "0.1000"], ["width", 
+== diff-warning-svg-candidate.json: g:transform x10, path:d x2, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:height,width,y x1
+    paint-order-only: False (0/1 pages)
+    score: 2 native-only, 2 candidate-only top-level elements
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(50.4638, 162.8300)"]], "", [["{http://www.w3.org/2000/svg}a", [["{http://www.w3.org/1999/xlink}href", "https://lilypond.org"]], "", [["{http
+      native-only  ["{http://www.w3.org/2000/svg}g", [["transform", "translate(50.4638, 162.8300)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(51.2491, 162.8656)"]], "", [["{http://www.w3.org/2000/svg}a", [["{http://www.w3.org/1999/xlink}href", "https://lilypond.org"]], "", [["{http
+      candidate-only ["{http://www.w3.org/2000/svg}g", [["transform", "translate(51.2491, 162.8656)"]], "", [["{http://www.w3.org/2000/svg}text", [["fill", "currentColor"], ["font-family", "serif"], ["font-size", "2.2000"
+== totals
+   svg g:transform: 5135
+   svg g:d,fill,transform: 3036
+   svg g:fill,height,ry,transform,width,x,y: 2931
+   svg path:d,fill,transform: 2509
+   svg rect:fill,height,ry,transform,width,x,y: 2326
+   svg polygon:fill,points,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform: 1761
+   svg rect:height,points,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,y: 661
+   svg g:fill,points,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform: 629
+   svg path:d,points,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform: 621
+   svg rect:d,height,ry,transform,width,x,y: 535
+   svg rect:height,y: 517
+   svg path:d,height,ry,transform,width,x,y: 516
+   svg line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2: 371
+   svg rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2: 371
+   svg rect:height,ry,width,x,y: 298
+   svg rect:width,x: 186
+   svg rect:x: 138
+   svg path:d: 79
+   svg polygon:d,points,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform: 75
+   svg polygon:height,points,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,y: 75
+   svg path:text: 71
+   svg rect:y: 26
+   svg pages: 21
+   svg text:fill,font-family,font-size,text-anchor,transform: 17
+   svg tspan:fill,height,ry,width,x,y: 14
+   svg rect:height,width,y: 12
+   svg tspan:transform: 12
+   svg rect:height: 12
+   svg rect:font-family,font-size,height,ry,text-anchor,width,x,y: 11
+   svg polygon:points: 10
+   svg g:fill,font-family,font-size,text-anchor,transform: 9
+   svg line:stroke,stroke-linecap,stroke-linejoin,stroke-width,transform,x1,x2,y1,y2: 7
+   svg line:x2: 7
+   svg rect:fill,height,ry,width,x,y: 6
+   svg path:d,font-family,font-size,text-anchor,transform: 6
+   svg text:d,font-family,font-size,text-anchor,transform: 6
+   svg tspan:d,fill,transform: 5
+   svg path:d,fill,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform,x1,x2,y1,y2: 4
+   pdf raster72dpi: 3
+   svg g:fill,font-family,font-size,font-style,text-anchor,transform: 3
+   svg path:d,transform: 3
+   svg text:font-family,font-size,height,ry,text-anchor,width,x,y: 3
+   svg text:d,font-family,font-size,font-style,text-anchor,transform: 2
+   svg text:fill,font-family,font-size,font-style,text-anchor,transform: 2
+   svg path:d,font-family,font-size,font-style,text-anchor,transform: 2
+   svg rect:text: 2
+   svg g:stroke,stroke-linecap,stroke-linejoin,stroke-width,transform,x1,x2,y1,y2: 2
+   svg text:fill,font-family,font-size,font-weight,text-anchor,transform: 2
+   svg tspan:text: 2
+   pdf text: 1
+   svg circle:d,fill,r,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform: 1
+   svg path:d,fill,r,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform: 1
+   svg line:stroke,stroke-linecap,stroke-linejoin,stroke-width,x1,x2,y1,y2: 1
+   svg tspan:stroke,stroke-linecap,stroke-linejoin,stroke-width,x1,x2,y1,y2: 1
+   svg text:fill,font-family,font-size,font-style,stroke,stroke-linecap,stroke-linejoin,stroke-width,text-anchor,x1,x2,y1,y2: 1
+   svg path:d,font-family,font-size,font-weight,text-anchor,transform: 1
+   svg tspan:fill,font-family,font-size,font-weight,text-anchor: 1
+   svg pages equal up to paint order: 0
+## native minimal: strict FAIL, 40 differences
+   ('candidate', 'pdf', 'unclassified') 4
+   ('candidate', 'svg', 'unclassified') 12
+   ('reference', 'pdf', 'unclassified') 12
+   ('reference', 'svg', 'unclassified') 12
+    monody svg reference Native signature differs
+    monody svg candidate Native signature differs
+    monody pdf reference Native signature differs
+    piano svg reference Native signature differs
+    piano svg candidate Native signature differs
+    piano pdf reference Native signature differs
+    quartet svg reference Native signature differs
+    quartet svg candidate Native signature differs
+    quartet pdf reference Native signature differs
+    chamber svg reference Native signature differs
+    chamber svg candidate Native signature differs
+    chamber pdf reference Native signature differs
+    chamber pdf candidate Native signature differs
+    orchestra svg reference Native signature differs
+    orchestra svg candidate Native signature differs
+    orchestra pdf reference Native signature differs
+    orchestra pdf candidate Native signature differs
+    rhythm svg reference Native signature differs
+    rhythm svg candidate Native signature differs
+    rhythm pdf reference Native signature differs
+    contemporary svg reference Native signature differs
+    contemporary svg candidate Native signature differs
+    contemporary pdf reference Native signature differs
+    contemporary pdf candidate Native signature differs
+    unicode svg reference Native signature differs
+    unicode svg candidate Native signature differs
+    unicode pdf reference Native signature differs
+    book svg reference Native signature differs
+    book svg candidate Native signature differs
+    book pdf reference Native signature differs
+    includes svg reference Native signature differs
+    includes svg candidate Native signature differs
+    includes pdf reference Native signature differs
+    scheme svg reference Native signature differs
+    scheme svg candidate Native signature differs
+    scheme pdf reference Native signature differs
+    scheme pdf candidate Native signature differs
+    warning svg reference Native signature differs
+    warning svg candidate Native signature differs
+    warning pdf reference Native signature differs
+== diff-book-svg-candidate.json: g:transform x27, rect:y x5, path:d x4, rect:d,height,ry,transform,width,x,y x2, path:d,height,ry,transform,width,x,y x2, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:height,ry,width,x,y x1, rect:height,y x1
+    paint-order-only: True (2/2 pages)
+== diff-chamber-pdf-candidate.json: raster72dpi x1
+    raster 72 dpi page 1: 1 of 501832 pixels differ, max delta 1/255
+    raster 300 dpi page 1: 0 of 8716356 pixels differ, max delta 0/255
+    score raster pages differing: [1]
+== diff-chamber-svg-candidate.json: g:transform x53, g:d,fill,transform x9, path:d,fill,transform x9, g:fill,height,ry,transform,width,x,y x7, rect:d,height,ry,transform,width,x,y x5, path:d,height,ry,transform,width,x,y x5, rect:height,y x4, line:stroke,stroke-linecap,stroke-linejoin,stroke-width,transform,x1,x2,y1,y2 x4, rect:fill,height,ry,transform,width,x,y x4, path:d,fill,stroke,stroke-linecap,stroke-linejoin,stroke-width,tran
+    paint-order-only: True (1/1 pages)
+== diff-contemporary-pdf-candidate.json: text x1
+    raster 72 dpi page 1: 0 of 501832 pixels differ, max delta 0/255
+    raster 300 dpi page 1: 0 of 8716356 pixels differ, max delta 0/255
+    score text '-          \ue05e \ue070\ue02f \ue01d\ue0fe\ue070\ue02e \ue0fe   \ue0fe \ue0fd'
+    score text '+          \ue05e \ue070\ue02f \ue01d \ue0fe\ue070\ue02e \ue0fe   \ue0fe \ue0fd'
+    score text '-                        sul pont.'
+    score text '+                         sul pont.'
+    score text '-                               LilyPond v2.26.0'
+    score text '+                                LilyPond v2.26.0'
+== diff-contemporary-svg-candidate.json: g:transform x29, path:d,fill,transform x6, rect:d,height,ry,transform,width,x,y x5, g:fill,height,ry,transform,width,x,y x4, g:d,fill,transform x3, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x2, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x2, path:d,transform x2, path:d,height,ry,transform,width,x,y 
+    paint-order-only: True (1/1 pages)
+== diff-includes-svg-candidate.json: g:transform x17, rect:y x3, path:d x2, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:height,ry,width,x,y x1, rect:d,height,ry,transform,width,x,y x1, path:d,height,ry,transform,width,x,y x1
+    paint-order-only: True (1/1 pages)
+== diff-monody-svg-candidate.json: g:transform x24, path:d x4, rect:d,height,ry,transform,width,x,y x3, path:d,fill,transform x2, g:fill,height,ry,transform,width,x,y x2, rect:fill,height,ry,transform,width,x,y x2, g:d,fill,transform x2, path:d,height,ry,transform,width,x,y x2, rect:height,y x2, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:fill,height,ry,stroke,stroke-linecap
+    paint-order-only: True (1/1 pages)
+== diff-orchestra-pdf-candidate.json: raster72dpi x1
+    raster 72 dpi page 1: 189 of 501832 pixels differ, max delta 1/255
+    raster 72 dpi page 2: 225 of 501832 pixels differ, max delta 220/255
+    raster 72 dpi page 3: 225 of 501832 pixels differ, max delta 220/255
+    raster 72 dpi page 4: 294 of 501832 pixels differ, max delta 1/255
+    raster 72 dpi page 5: 294 of 501832 pixels differ, max delta 1/255
+    raster 72 dpi page 6: 294 of 501832 pixels differ, max delta 1/255
+    raster 72 dpi page 7: 294 of 501832 pixels differ, max delta 1/255
+    raster 72 dpi page 8: 294 of 501832 pixels differ, max delta 1/255
+    raster 72 dpi page 9: 294 of 501832 pixels differ, max delta 1/255
+    raster 300 dpi page 1: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 2: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 3: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 4: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 5: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 6: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 7: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 8: 0 of 8716356 pixels differ, max delta 0/255
+    raster 300 dpi page 9: 0 of 8716356 pixels differ, max delta 0/255
+    score raster pages differing: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+== diff-orchestra-svg-candidate.json: g:transform x4782, g:d,fill,transform x3000, g:fill,height,ry,transform,width,x,y x2904, path:d,fill,transform x2471, rect:fill,height,ry,transform,width,x,y x2303, polygon:fill,points,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform x1760, rect:height,points,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,y x657, g:fill,points,stroke,stroke-linecap,stroke-linejoin,stroke
+    paint-order-only: True (9/9 pages)
+== diff-piano-svg-candidate.json: g:transform x30, rect:d,height,ry,transform,width,x,y x6, path:d,height,ry,transform,width,x,y x6, path:d x5, rect:y x2, rect:height,ry,width,x,y x2, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:height,y x1
+    paint-order-only: True (1/1 pages)
+== diff-quartet-svg-candidate.json: g:transform x58, path:d x13, rect:d,height,ry,transform,width,x,y x8, path:d,height,ry,transform,width,x,y x8, rect:height,y x5, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x4, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x4, rect:height,ry,width,x,y x3, rect:y x1
+    paint-order-only: True (1/1 pages)
+== diff-rhythm-svg-candidate.json: g:transform x35, g:d,fill,transform x11, path:d,fill,transform x10, rect:fill,height,ry,transform,width,x,y x7, g:fill,height,ry,transform,width,x,y x7, path:d,height,ry,transform,width,x,y x4, path:d x4, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x3, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x3, r
+    paint-order-only: True (1/1 pages)
+== diff-scheme-pdf-candidate.json: raster72dpi x1
+    raster 72 dpi page 1: 1 of 501832 pixels differ, max delta 1/255
+    raster 300 dpi page 1: 0 of 8716356 pixels differ, max delta 0/255
+    score raster pages differing: [1]
+== diff-scheme-svg-candidate.json: g:transform x13, g:d,fill,transform x9, path:d,fill,transform x9, rect:fill,height,ry,transform,width,x,y x7, g:fill,height,ry,transform,width,x,y x7, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x4, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x4, text:fill,font-family,font-size,font-weight,text-anchor
+    paint-order-only: True (1/1 pages)
+== diff-unicode-svg-candidate.json: g:transform x16, tspan:transform x2, g:d,fill,transform x2, rect:fill,height,ry,transform,width,x,y x2, g:fill,font-family,font-size,text-anchor,transform x2, path:d,fill,transform x2, tspan:text x2, rect:y x2, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2
+    paint-order-only: True (1/1 pages)
+== diff-warning-svg-candidate.json: g:transform x8, path:d x2, line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1, rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2 x1
+    paint-order-only: True (1/1 pages)
+== totals
+   svg g:transform: 5092
+   svg g:d,fill,transform: 3036
+   svg g:fill,height,ry,transform,width,x,y: 2931
+   svg path:d,fill,transform: 2509
+   svg rect:fill,height,ry,transform,width,x,y: 2326
+   svg polygon:fill,points,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform: 1761
+   svg rect:height,points,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,y: 661
+   svg g:fill,points,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform: 629
+   svg path:d,points,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform: 621
+   svg rect:d,height,ry,transform,width,x,y: 535
+   svg rect:height,y: 517
+   svg path:d,height,ry,transform,width,x,y: 516
+   svg line:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2: 371
+   svg rect:fill,height,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,x1,x2,y,y1,y2: 371
+   svg rect:height,ry,width,x,y: 298
+   svg rect:width,x: 186
+   svg rect:x: 138
+   svg path:d: 79
+   svg polygon:d,points,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform: 75
+   svg polygon:height,points,ry,stroke,stroke-linecap,stroke-linejoin,stroke-width,width,x,y: 75
+   svg path:text: 71
+   svg rect:y: 26
+   svg pages: 21
+   svg pages equal up to paint order: 21
+   svg text:fill,font-family,font-size,text-anchor,transform: 17
+   svg tspan:fill,height,ry,width,x,y: 14
+   svg tspan:transform: 12
+   svg rect:height: 12
+   svg rect:font-family,font-size,height,ry,text-anchor,width,x,y: 11
+   svg polygon:points: 10
+   svg g:fill,font-family,font-size,text-anchor,transform: 9
+   svg line:stroke,stroke-linecap,stroke-linejoin,stroke-width,transform,x1,x2,y1,y2: 7
+   svg rect:fill,height,ry,width,x,y: 6
+   svg path:d,font-family,font-size,text-anchor,transform: 6
+   svg text:d,font-family,font-size,text-anchor,transform: 6
+   svg tspan:d,fill,transform: 5
+   svg path:d,fill,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform,x1,x2,y1,y2: 4
+   pdf raster72dpi: 3
+   svg g:fill,font-family,font-size,font-style,text-anchor,transform: 3
+   svg path:d,transform: 3
+   svg text:font-family,font-size,height,ry,text-anchor,width,x,y: 3
+   svg text:d,font-family,font-size,font-style,text-anchor,transform: 2
+   svg text:fill,font-family,font-size,font-style,text-anchor,transform: 2
+   svg path:d,font-family,font-size,font-style,text-anchor,transform: 2
+   svg rect:text: 2
+   svg g:stroke,stroke-linecap,stroke-linejoin,stroke-width,transform,x1,x2,y1,y2: 2
+   svg text:fill,font-family,font-size,font-weight,text-anchor,transform: 2
+   svg tspan:text: 2
+   pdf text: 1
+   svg circle:d,fill,r,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform: 1
+   svg path:d,fill,r,stroke,stroke-linecap,stroke-linejoin,stroke-width,transform: 1
+   svg line:stroke,stroke-linecap,stroke-linejoin,stroke-width,x1,x2,y1,y2: 1
+   svg tspan:stroke,stroke-linecap,stroke-linejoin,stroke-width,x1,x2,y1,y2: 1
+   svg text:fill,font-family,font-size,font-style,stroke,stroke-linecap,stroke-linejoin,stroke-width,text-anchor,x1,x2,y1,y2: 1
+   svg path:d,font-family,font-size,font-weight,text-anchor,transform: 1
+   svg tspan:fill,font-family,font-size,font-weight,text-anchor: 1

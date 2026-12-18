@@ -1,0 +1,60 @@
+### default vs archived native
+work/cmp-native vs work/out-default/native: 44 texts, 44 identical positions
+### default vs Wasm candidate
+work/out-default/native vs work/cmp-candidate: 44 texts, 1 identical positions
+  book/svg/score-1.svg         'Part I'                 natural   10.637  reference  +4.32%  candidate  -0.18%
+  book/svg/score-2.svg         'Part II'                natural   12.188  reference  +4.49%  candidate  -0.27%
+  book/svg/score-2.svg         'LilyPond v2.26.0'       natural   17.118  reference  +8.50%  candidate  -0.67%
+  chamber/svg/score.svg        'LilyPond v2.26.0'       natural   17.118  reference  +8.50%  candidate  -0.67%
+  monody/svg/score.svg         'LilyPond v2.26.0'       natural   17.118  reference  +8.50%  candidate  -0.67%
+  orchestra/svg/score-9.svg    'LilyPond v2.26.0'       natural   17.118  reference  +8.50%  candidate  -0.67%
+  unicode/svg/score.svg        'Étude — αβ'             natural   20.863  reference  +7.52%  candidate  -0.17%
+  unicode/svg/score.svg        'LilyPond v2.26.0'       natural   17.118  reference  +8.50%  candidate  -0.67%
+### minimal vs archived native
+work/cmp-native vs work/out-minimal/native: 44 texts, 1 identical positions
+### minimal vs Wasm candidate
+work/out-minimal/native vs work/cmp-candidate: 44 texts, 44 identical positions
+  book/svg/score-1.svg         'Part I'                 natural   10.637  reference  -0.18%  candidate  -0.18%
+  book/svg/score-2.svg         'Part II'                natural   12.188  reference  -0.27%  candidate  -0.27%
+  book/svg/score-2.svg         'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  chamber/svg/score.svg        'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  monody/svg/score.svg         'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  orchestra/svg/score-9.svg    'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  unicode/svg/score.svg        'Étude — αβ'             natural   20.863  reference  -0.17%  candidate  -0.17%
+  unicode/svg/score.svg        'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+### hinting-off vs archived native
+work/cmp-native vs work/out-hinting-off/native: 44 texts, 1 identical positions
+### hinting-off vs Wasm candidate
+work/out-hinting-off/native vs work/cmp-candidate: 44 texts, 44 identical positions
+  book/svg/score-1.svg         'Part I'                 natural   10.637  reference  -0.18%  candidate  -0.18%
+  book/svg/score-2.svg         'Part II'                natural   12.188  reference  -0.27%  candidate  -0.27%
+  book/svg/score-2.svg         'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  chamber/svg/score.svg        'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  monody/svg/score.svg         'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  orchestra/svg/score-9.svg    'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  unicode/svg/score.svg        'Étude — αβ'             natural   20.863  reference  -0.17%  candidate  -0.17%
+  unicode/svg/score.svg        'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+### hintfull vs archived native
+work/cmp-native vs work/out-hintfull/native: 44 texts, 1 identical positions
+### hintfull vs Wasm candidate
+work/out-hintfull/native vs work/cmp-candidate: 44 texts, 44 identical positions
+  book/svg/score-1.svg         'Part I'                 natural   10.637  reference  -0.18%  candidate  -0.18%
+  book/svg/score-2.svg         'Part II'                natural   12.188  reference  -0.27%  candidate  -0.27%
+  book/svg/score-2.svg         'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  chamber/svg/score.svg        'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  monody/svg/score.svg         'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  orchestra/svg/score-9.svg    'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  unicode/svg/score.svg        'Étude — αβ'             natural   20.863  reference  -0.17%  candidate  -0.17%
+  unicode/svg/score.svg        'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+### hintslight vs archived native
+work/cmp-native vs work/out-hintslight/native: 44 texts, 1 identical positions
+### hintslight vs Wasm candidate
+work/out-hintslight/native vs work/cmp-candidate: 44 texts, 44 identical positions
+  book/svg/score-1.svg         'Part I'                 natural   10.637  reference  -0.18%  candidate  -0.18%
+  book/svg/score-2.svg         'Part II'                natural   12.188  reference  -0.27%  candidate  -0.27%
+  book/svg/score-2.svg         'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  chamber/svg/score.svg        'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  monody/svg/score.svg         'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  orchestra/svg/score-9.svg    'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%
+  unicode/svg/score.svg        'Étude — αβ'             natural   20.863  reference  -0.17%  candidate  -0.17%
+  unicode/svg/score.svg        'LilyPond v2.26.0'       natural   17.118  reference  -0.67%  candidate  -0.67%

@@ -1,0 +1,8 @@
+## default svg
+      4 file: "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
+## default pdf
+      4 file: "/home/runner/work/lilypond-wasm/lilypond-wasm/work/lilypond-2.26.0/share/lilypond/2.26.0/fonts/otf/C059-Roman.otf"
+## minimal svg
+      4 file: "/home/runner/work/lilypond-wasm/lilypond-wasm/work/lilypond-2.26.0/share/lilypond/2.26.0/fonts/otf/texgyreschola-regular.otf"
+## minimal pdf
+      4 file: "/home/runner/work/lilypond-wasm/lilypond-wasm/work/lilypond-2.26.0/share/lilypond/2.26.0/fonts/otf/C059-Roman.otf"
