@@ -69,10 +69,12 @@ jobs:
         run: python3 scripts/phase01/browser_test.py work/restart acceptance/profile-baseline --query impl=baseline --timeout 600 --cache
       - name: Real browser per-pass profile, shared runtime files
         run: python3 scripts/phase01/browser_test.py work/restart acceptance/profile-current --query impl=current --timeout 600 --cache
+      - name: Real browser interleaved A/B, both implementations in one session
+        run: python3 scripts/phase01/browser_test.py work/restart acceptance/profile-interleaved --query impl=interleaved --timeout 600 --cache
       - name: Summarize profile
         if: always()
         run: |
-          for m in baseline current; do
+          for m in baseline current interleaved; do
             f=acceptance/profile-$m/browser.json
             test -f $f && python3 -c "import json,sys;r=json.load(open(sys.argv[1]))['result'];print(sys.argv[1]);print(json.dumps({k:{a:(b or {}).get('p50') for a,b in v.items()} for k,v in r.get('summary',{}).items()},indent=1) if r.get('summary') else r.get('error'))" $f || true
           done
