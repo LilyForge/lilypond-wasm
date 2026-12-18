@@ -235,9 +235,18 @@ load host.html on an appropriate app-local origin. The probe tests origin,
 secure context, MIME, module Worker, fetch, actual SVG/PDF/MIDI and capability
 availability without requiring a service worker. For Android, test the
 AndroidX WebViewAssetLoader HTTPS asset origin; do not use universal file access.
-For WKWebView, test the packaged static loopback origin bound only to localhost
-with no compilation API or remote assets (custom schemes and file URLs are not
-assumed to support module workers/fetch). Bundled resource-serving implementation
+For WKWebView, test both the packaged static loopback origin bound only to
+localhost (no compilation API or remote assets) and an app scheme served by a
+`WKURLSchemeHandler`: `createCompiler({distURL, allowedSchemes: ['app:']})`
+accepts a scheme other than http/https only when listed, and only for a dist
+with the page's own scheme, host and port; `file:`, `data:`, `blob:` and similar
+are always refused. host.html opts in its own page scheme. Whether module
+workers, fetch and MIME types work on a custom scheme is what the probe answers on
+the device; nothing is assumed. `memory.html` checks that the host accepts the
+engine's memory declaration (128 MiB initial, 4 GiB maximum, read from
+`dist/lilypond.wasm`), fresh instances per pass, several live instances and
+touched growth up to `?ceilingMiB=` (default 1024); the last state survives a
+crash or page kill in localStorage. Bundled resource-serving implementation
 and actual host policies must be independently tested on devices; these are
 probe instructions, not a native app or store approval. Do not enable broad
 transport security exceptions. See the [phase08 report](docs/reports/08-offline-storage-distribuzione.md).

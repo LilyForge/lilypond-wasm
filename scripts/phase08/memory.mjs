@@ -41,7 +41,7 @@ const touch = (memory, fromBytes) => { const v = new Uint8Array(memory.buffer); 
 const tick = () => new Promise(r => setTimeout(r, 0));
 
 const report = {probe: 'memory', version: 1, userAgent: navigator.userAgent, deviceMemoryGiB: navigator.deviceMemory ?? null,
-  crossOriginIsolated: globalThis.crossOriginIsolated ?? null, started: new Date().toISOString(), steps: []};
+  crossOriginIsolated: globalThis.crossOriginIsolated ?? null, started: new Date().toISOString()};
 try {
   const prior = localStorage.getItem(KEY);
   if (prior) previous.textContent = 'Previous run (last saved state):\n' + prior;
