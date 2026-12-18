@@ -67,11 +67,12 @@ async function install(){
       const {m,bytes}=await manifest(await fetch(manifestURL,{cache:'no-store',redirect:'error',credentials:'same-origin'}));
       const total=m.files.reduce((sum,f)=>sum+f.bytes,0);let loaded=0;
       for(const f of m.files){
-        let response;
-        try{response=await validated(await cache.match(url(f.path)),f);}catch{
-          response=await validated(await fetch(url(f.path),{cache:'no-store',redirect:'error',credentials:'same-origin'}),f);
-        }
-        await cache.put(url(f.path),response);loaded+=f.bytes;
+        // Keep an entry that is already present and valid; write only missing or invalid ones.
+        // Rewriting a valid entry under the same key lost it on WebKit 27.2 (phase 08 report).
+        let present=false;
+        try{await validated(await cache.match(url(f.path)),f);present=true;}catch{}
+        if(!present)await cache.put(url(f.path),await validated(await fetch(url(f.path),{cache:'no-store',redirect:'error',credentials:'same-origin'}),f));
+        loaded+=f.bytes;
         await announce({type:'offline-progress',release,loaded,total,asset:f.path});
       }
       await cache.put(manifestURL,new Response(bytes,{headers:{'Content-Type':'application/json'}}));
