@@ -1,4 +1,8 @@
-"""Run actual Chromium via WebDriver; no Selenium package or browser download."""
+"""Run actual Chromium via WebDriver; no Selenium package or browser download.
+
+--browser chrome (default) keeps this ChromeDriver path. chromium, firefox and webkit
+delegate to scripts/browsers/run.mjs (Playwright desktop engines, same page contract).
+"""
 import argparse, json, shutil, socket, subprocess, sys, time, urllib.request
 from pathlib import Path
 
@@ -11,7 +15,11 @@ def call(base,path,method='GET',body=None):
     with urllib.request.urlopen(req,timeout=240) as r: return json.load(r)['value']
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('root',type=Path);p.add_argument('evidence',type=Path);p.add_argument('--offline-after-preload',action='store_true');p.add_argument('--timeout',type=int,default=300);p.add_argument('--query',default='');p.add_argument('--cache',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('root',type=Path);p.add_argument('evidence',type=Path);p.add_argument('--offline-after-preload',action='store_true');p.add_argument('--timeout',type=int,default=300);p.add_argument('--query',default='');p.add_argument('--cache',action='store_true');p.add_argument('--browser',choices=('chrome','chromium','firefox','webkit'),default='chrome');a=p.parse_args()
+    if a.browser!='chrome':
+        args=['node',str(Path(__file__).resolve().parents[1]/'browsers'/'run.mjs'),a.browser,str(a.root),str(a.evidence),'--timeout',str(a.timeout)]
+        args+=(['--offline-after-preload'] if a.offline_after_preload else [])+(['--query',a.query] if a.query else [])+(['--cache'] if a.cache else [])
+        raise SystemExit(subprocess.run(args).returncode)
     driver=shutil.which('chromedriver'); browser=shutil.which('google-chrome') or shutil.which('chromium')
     if not driver or not browser: raise SystemExit('BLOCKED: install matched Chromium/Chrome and ChromeDriver')
     a.evidence.mkdir(parents=True,exist_ok=True)

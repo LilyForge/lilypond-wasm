@@ -3,14 +3,25 @@ on:
   # Called by regression.yml on every phase-branch push/PR (single entry point,
   # no duplicate runs). Manual dispatch is available from the default branch.
   workflow_call:
+    inputs:
+      browser:
+        description: chrome (Google Chrome + ChromeDriver) or a Playwright desktop engine
+        type: string
+        default: chrome
   workflow_dispatch:
+    inputs:
+      browser:
+        description: chrome (Google Chrome + ChromeDriver) or a Playwright desktop engine
+        type: choice
+        options: [chrome, chromium, firefox, webkit]
+        default: chrome
 permissions:
   contents: read
   actions: read
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Resolve pinned engine archive
@@ -28,9 +39,20 @@ jobs:
           path: evidence
       - name: Verify pinned engine content
         run: python3 scripts/ci/pinned_engine.py verify evidence
+      - name: Install pinned Playwright browser
+        if: inputs.browser != 'chrome'
+        env:
+          BROWSER: ${{ inputs.browser }}
+        run: |
+          set -eux
+          npm ci --prefix scripts/browsers --ignore-scripts --no-audit --no-fund
+          scripts/browsers/node_modules/.bin/playwright install --with-deps "$BROWSER"
+          scripts/browsers/node_modules/.bin/playwright --version
       - name: Controller regressions
         run: node --test tests/phase02/*.test.mjs tests/phase03/*.test.mjs tests/phase06/*.test.mjs
       - name: Stage and test
+        env:
+          BROWSER: ${{ inputs.browser }}
         run: |
           stage=$(dirname "$(find evidence -name demo.html -print -quit)")
           test -f "$stage/demo.html"
@@ -39,9 +61,9 @@ jobs:
           sed 's@src="./demo.mjs"@src="./e2e.mjs"@' "$stage/demo.html" > "$stage/browser.html"
           node --check "$stage/demo.mjs"
           node --check "$stage/e2e.mjs"
-          python3 scripts/phase01/browser_test.py "$stage" acceptance --timeout 900 --cache
+          python3 scripts/phase01/browser_test.py "$stage" acceptance --timeout 900 --cache --browser "$BROWSER"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: phase07-acceptance
+          name: phase07-acceptance${{ inputs.browser != 'chrome' && format('-{0}', inputs.browser) || '' }}
           path: acceptance/

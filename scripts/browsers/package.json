@@ -1,0 +1,9 @@
+{
+  "name": "lilyforge-browser-matrix",
+  "private": true,
+  "description": "CI-only test driver dependency: Playwright desktop Chromium, Firefox and WebKit. Not shipped.",
+  "license": "GPL-3.0-or-later",
+  "dependencies": {
+    "playwright": "1.66.1"
+  }
+}
