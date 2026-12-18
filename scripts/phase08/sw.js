@@ -96,7 +96,15 @@ self.addEventListener('fetch',event=>{
     if(!(await cache.match(marker)))return new Response('Offline installation incomplete; open recover.html online.',{status:503});
     const key=path===''||path==='index.html'?url('index.html'):url(path);
     if(parsed.search||(!path&&event.request.mode!=='navigate'))return new Response('Unknown release resource',{status:404});
-    const response=await cache.match(key);
-    return response??new Response('Offline asset missing; repair installation online.',{status:503});
+    try{
+      const {m}=await manifest(await cache.match(manifestURL));
+      if(key===manifestURL)return validated(await cache.match(key),{path:'release.json',bytes:manifestBytes,sha256:release,mime:'application/json'});
+      const descriptor=m.files.find(f=>url(f.path)===key);
+      if(!descriptor)return new Response('Unknown release resource',{status:404});
+      return await validated(await cache.match(key),descriptor);
+    }catch(error){
+      await cache.delete(marker);
+      return new Response('Offline asset integrity failure; repair installation online.',{status:503});
+    }
   })());
 });
