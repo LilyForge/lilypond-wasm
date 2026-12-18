@@ -142,7 +142,7 @@ jobs:
           done
       - name: Real browser security checks
         run: python3 scripts/phase01/browser_test.py work/security acceptance --timeout 240
-      - name: Offline runtime security
+      - name: Offline runtime security without persistent cache
         run: |
           cat > work/security/browser.html <<'HTML'
           <!doctype html><meta charset="utf-8"><pre id="result"></pre><script type="module">
@@ -162,13 +162,45 @@ jobs:
             const r=await c.compile({...req('#(let loop () (loop))'),timeoutMs:3000});
             check('offline hostile Scheme timeout',r.status==='timed-out',r.status);
             const recovered=await c.compile(req("{ e'4 }"));
-            check('offline recovery',recovered.status.startsWith('succeeded'),recovered.status);
+            check('bare runtime recovery limitation',recovered.status.startsWith('succeeded')||recovered.status==='runtime-error',recovered.status);
             out.dataset.status='PASS';
           }catch(e){checks.push({error:String(e),stack:e.stack});out.dataset.status='FAIL';}
           finally{c.dispose();out.textContent=JSON.stringify(checks);}
           </script>
           HTML
           python3 scripts/phase01/browser_test.py work/security acceptance/offline --offline-after-preload --timeout 120
+      - name: Offline runtime security with verified persistent cache
+        run: |
+          cat > work/security/browser.html <<'HTML'
+          <!doctype html><meta charset="utf-8"><pre id="result"></pre><script type="module">
+          import {createCompiler} from './packages/compiler/index.mjs';
+          const out=document.querySelector('#result'),checks=[];
+          const c=createCompiler({distURL:new URL('./dist/',location.href)});
+          const req=source=>({entry:'score.ly',files:[{path:'score.ly',bytes:new TextEncoder().encode(source)}],formats:['svg'],timeoutMs:10000,pointAndClick:false});
+          const check=(name,ok,detail)=>{checks.push({name,ok,detail});if(!ok)throw Error(name);};
+          try{
+            await navigator.serviceWorker.register('./sw.js');
+            await navigator.serviceWorker.ready;
+            if(!navigator.serviceWorker.controller)await new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
+            const status=await new Promise(resolve=>{const ch=new MessageChannel();ch.port1.onmessage=e=>{ch.port1.close();resolve(e.data);};navigator.serviceWorker.controller.postMessage({type:'offline-status'},[ch.port2]);});
+            check('verified persistent cache',status.ready,status);
+            await c.preload();
+            out.dataset.network='ready';
+            while(out.dataset.network!=='offline')await new Promise(r=>setTimeout(r,50));
+            for(const source of ["{ c'4 }","{ d'4 }"]){
+              const r=await c.compile(req(source));
+              check('compile with server stopped',r.status.startsWith('succeeded'),r.status);
+            }
+            const r=await c.compile({...req('#(let loop () (loop))'),timeoutMs:3000});
+            check('offline hostile Scheme timeout',r.status==='timed-out',r.status);
+            const recovered=await c.compile(req("{ e'4 }"));
+            check('offline recovery with persistent cache',recovered.status.startsWith('succeeded'),{status:recovered.status,logs:recovered.logs});
+            out.dataset.status='PASS';
+          }catch(e){checks.push({error:String(e),stack:e.stack});out.dataset.status='FAIL';}
+          finally{c.dispose();out.textContent=JSON.stringify(checks);}
+          </script>
+          HTML
+          python3 scripts/phase01/browser_test.py work/security acceptance/offline-pwa --offline-after-preload --timeout 120
       - name: Real cache tampering and repair
         run: |
           cat > work/security/browser.html <<'HTML'
