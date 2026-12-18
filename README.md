@@ -173,13 +173,14 @@ engine (they are reusable workflows with no push trigger of their own, so there
 are no duplicate runs). `tests/test_regression_workflow.py` fails if a new test
 file falls outside the regression or a called workflow regains a push trigger.
 
-The phase 07 and phase 09 browser suites also run on Playwright desktop
+The phase 07, 08 and 09 browser suites also run on Playwright desktop
 Chromium (driver control), Firefox and WebKit: `browser_test.py --browser
 chromium|firefox|webkit` delegates to `scripts/browsers/run.mjs` (same page
-contract; Playwright pinned in `scripts/browsers/package-lock.json`, CI-only,
-not shipped). Phase 08 offline acceptance uses Chrome DevTools offline control
-and stays Chrome-only. Desktop WebKit on Linux is not Safari, iPadOS Safari or
-WKWebView.
+contract), and `scripts/browsers/phase08.mjs` repeats the phase 08 offline,
+upgrade, rollback and backup scenario with Playwright offline emulation and the
+same request-logging server. Playwright is pinned in
+`scripts/browsers/package-lock.json` (CI-only, not shipped). Desktop WebKit on
+Linux is not Safari, iPadOS Safari or WKWebView.
 
 Not per push, because they need a source build or native reference (minutes to
 hours): phase 01 build, phase 02 worker, phase 04 HTTP, phase 05 experiments,
