@@ -1,3 +1,5 @@
+> **Superseded.** Preliminary draft written before phase 09 CI evidence existed; its NOT RUN states are historical. The phase 09 report of record is [09-security.md](09-security.md). Kept unchanged below as an audit snapshot.
+
 # Phase 09 — preliminary security audit
 
 Status: incomplete; NOT release-approved. Baseline phase08-offline 57f20a6; inherited Chromium evidence run 50162810124 is not phase09 evidence.

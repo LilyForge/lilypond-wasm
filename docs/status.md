@@ -1,5 +1,7 @@
 # Status — phase 09 experimental hardening; release blocked
 
+Current state of every acceptance gate: [docs/gates.md](gates.md); features: [docs/features.md](features.md). The sections below are the chronological log.
+
 Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; same-host repeatability passed on run 48767604094; independent host reconstruction and remaining gates pending. Desktop repository unchanged.
 
 ## Pinned engine maintenance (2026-12-18)
@@ -22,7 +24,7 @@ Web gate PASS on experimental Chromium Linux: final CI [50162810124](https://git
 
 ## Phase 07 (experimental branch)
 
-Functional demo acceptance and Pages deployment PASS (50149387455, 50149387474). Actual cold/unchanged/edited browser timings 2417/945/906 ms (single Linux headless Chrome trials). User reports approximately 4–5 s on edited score on a smartphone, while unchanged takes approximately 900 ms. Interactive mobile performance NOT ACCEPTED. Diagnostic history deployed; physical-device profiling and remediation required. Previous graphical parity, offline, memory retention, security and physical-device gates remain open. See [phase07 report](phase07-report.md). No release, no main merge.
+Functional demo acceptance and Pages deployment PASS (50149387455, 50149387474). Actual cold/unchanged/edited browser timings 2417/945/906 ms (single Linux headless Chrome trials). User reports approximately 4–5 s on edited score on a smartphone, while unchanged takes approximately 900 ms. Interactive mobile performance NOT ACCEPTED. Diagnostic history deployed; physical-device profiling and remediation required. Previous graphical parity, offline, memory retention, security and physical-device gates remain open. See [phase07 report](reports/07-output-preview-point-and-click.md). No release, no main merge.
 
 ## Phase 06 (experimental branch)
 
