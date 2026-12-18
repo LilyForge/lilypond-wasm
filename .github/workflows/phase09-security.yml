@@ -201,6 +201,50 @@ jobs:
           </script>
           HTML
           python3 scripts/phase01/browser_test.py work/security acceptance/offline-pwa --offline-after-preload --timeout 120
+      - name: Browser worker CSP enforcement
+        run: |
+          # Stage a separate test release with a probe at the actual compiler worker URL.
+          python3 scripts/phase08/stage.py work/security/dist work/csp-probe
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=Path('work/csp-probe')
+          worker=p/'packages/compiler/worker.mjs'
+          worker.write_text("""self.addEventListener('message',async()=>{
+            const violations=[];
+            self.addEventListener('securitypolicyviolation',e=>violations.push({directive:e.effectiveDirective,uri:e.blockedURI}));
+            let same=false,blocked=false;
+            try{same=(await fetch('../../release.json')).ok;}catch{}
+            try{await fetch('http://127.0.0.1:9/security-probe');}catch{blocked=true;}
+            await new Promise(r=>setTimeout(r,200));
+            self.postMessage({same,blocked,violations});
+          });""")
+          m=json.loads((p/'release.json').read_bytes())
+          for row in m['files']:
+              if row['path']=='packages/compiler/worker.mjs':
+                  b=worker.read_bytes()
+                  row.update(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())
+          raw=(json.dumps(m,sort_keys=True,indent=2)+'\n').encode()
+          (p/'release.json').write_bytes(raw)
+          template=Path('scripts/phase08/sw.js').read_text()
+          (p/'sw.js').write_text(template.replace('__RELEASE_DIGEST__',hashlib.sha256(raw).hexdigest()).replace('__RELEASE_BYTES__',str(len(raw))))
+          PY
+          cat > work/csp-probe/browser.html <<'HTML'
+          <!doctype html><meta charset="utf-8"><pre id="result"></pre><script type="module">
+          const out=document.querySelector('#result');
+          try{
+            await navigator.serviceWorker.register('./sw.js');
+            await navigator.serviceWorker.ready;
+            if(!navigator.serviceWorker.controller)await new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true}));
+            const w=new Worker('./packages/compiler/worker.mjs',{type:'module'});
+            const result=await new Promise((resolve,reject)=>{w.onmessage=e=>resolve(e.data);w.onerror=reject;w.postMessage('probe');});
+            w.terminate();
+            out.textContent=JSON.stringify(result);
+            out.dataset.status=result.same&&result.blocked&&result.violations.some(v=>v.directive==='connect-src'&&v.uri.includes('127.0.0.1:9'))?'PASS':'FAIL';
+          }catch(e){out.textContent=String(e);out.dataset.status='FAIL';}
+          </script>
+          HTML
+          python3 scripts/phase01/browser_test.py work/csp-probe acceptance/csp --timeout 120
       - name: Real cache tampering and repair
         run: |
           cat > work/security/browser.html <<'HTML'
