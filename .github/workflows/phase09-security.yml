@@ -96,12 +96,33 @@ jobs:
             let rejected=false;
             try{createCompiler({distURL:'https://example.invalid/dist/'});}catch{rejected=true;}
             check('cross origin engine rejected',rejected);
+            for(const [name,files] of [
+              ['file count',Array.from({length:257},(_,i)=>({path:i===0?'score.ly':i+'.ly',bytes:enc.encode('x')}))],
+              ['input bytes',[{path:'score.ly',bytes:new Uint8Array(32*1024*1024+1)}]],
+              ['file directory collision',[{path:'score.ly',bytes:enc.encode('x')},{path:'score.ly/x',bytes:enc.encode('x')}]]
+            ]){
+              let denied=false;
+              try{await c.compile(req("{ c'4 }",{files}));}catch(e){denied=e.kind==='input';}
+              check('resource limit '+name,denied);
+            }
+            await good();
             out.dataset.status='PASS';
           }catch(e){checks.push({error:String(e),stack:e.stack});out.dataset.status='FAIL';}
           finally{c.dispose();out.textContent=JSON.stringify(checks);}
           JS
           test -f work/security/packages/compiler/index.mjs
           node --check work/security/adversarial.mjs
+      - name: Reject tampered pinned assets
+        run: |
+          set -eux
+          cp -a work/security/dist work/tampered
+          for asset in manifest.json lilypond.mjs lilypond.wasm runtime.data.bin; do
+            printf X >> "work/tampered/$asset"
+            if python3 scripts/phase08/stage.py work/tampered work/invalid; then
+              echo "Tampered asset accepted: $asset"; exit 1
+            fi
+            cp "work/security/dist/$asset" "work/tampered/$asset"
+          done
       - name: Real browser security checks
         run: python3 scripts/phase01/browser_test.py work/security acceptance --timeout 240
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
