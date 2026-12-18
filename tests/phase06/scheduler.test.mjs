@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {createScheduler,createCompiler} from '../../packages/compiler/index.mjs';
 globalThis.location=new URL('https://example.test/');
 class WorkerStub {
-  static all=[];
+  static all=[];static ready={};static readyDelay=0;
   constructor(){WorkerStub.all.push(this);}
-  postMessage(m,t=[]){this.last=structuredClone(m,{transfer:t});if(m.type==='init')queueMicrotask(()=>this.emit('ready',{lilypondVersion:'2.26.0'}));}
+  postMessage(m,t=[]){this.last=structuredClone(m,{transfer:t});if(m.type==='init'){this.init=this.last;const ready=()=>this.emit('ready',{lilypondVersion:'2.26.0',...WorkerStub.ready});WorkerStub.readyDelay?setTimeout(ready,WorkerStub.readyDelay):queueMicrotask(ready);}}
   emit(type,fields={}){this.onmessage({data:{version:1,generation:this.last.generation,type,...fields}});}
   result(fields={}){const {request,sequence}=this.last;this.emit('result',{jobId:request.jobId,sequence,snapshotToken:sequence,status:'succeeded',logs:[],artifacts:[],linearMemory:{peakBytes:128*1024*1024},...fields});}
   terminate(){this.terminated=true;}
@@ -64,4 +64,61 @@ test('edit after an idle cancel retains hot worker; timings distinguish cold and
   await tick();s.cancel();const changed=r(3);changed.files[0].bytes[0]=42;p=s.preview(changed);
   await tick();assert.equal(last(),w);assert.equal(w.last.sync.changed.length,1);w.result({timings:sample});
   result=(await p).result;assert.equal(result.timings.workerWasReady,true);assert.equal(result.synchronization.changedFiles,1);assert.deepEqual(result.timings.passes,sample.passes);s.dispose();
+});
+
+const wasmModule=new WebAssembly.Module(new Uint8Array([0,97,115,109,1,0,0,0])),sha='ab'.repeat(32);
+const timed={timings:{workerJobMs:1,passes:[]}};
+test('compiled Module retained across worker restarts, bound to digest, releasable',async()=>{
+  WorkerStub.ready={module:wasmModule,wasmSha256:sha,moduleReused:false};
+  try{
+    const c=createCompiler({distURL:'/dist/'});
+    let p=c.compile(r(1));await tick();const w=last();assert.equal(w.init.module,undefined);w.result(timed);
+    assert.equal((await p).timings.moduleReused,false);assert.equal(c.getDiagnostics().retainedModule,true);
+    c.reset('recycle-test');WorkerStub.ready={module:wasmModule,wasmSha256:sha,moduleReused:true};
+    p=c.compile(r(2));await tick();const x=last();assert.notEqual(x,w);assert.equal(w.terminated,true);
+    assert.ok(x.init.module instanceof WebAssembly.Module);assert.equal(x.init.wasmSha256,sha);x.result(timed);
+    assert.equal((await p).timings.moduleReused,true);
+    assert.deepEqual(c.getDiagnostics(),{workerStarts:2,moduleReuses:1,retainedModule:true,terminations:{'recycle-test':1}});
+    c.releaseModule();c.reset();p=c.compile(r(3));await tick();assert.equal(last().init.module,undefined);last().result();await p;
+    WorkerStub.ready={module:wasmModule,wasmSha256:'not-a-digest'};c.reset();p=c.compile(r(4));await tick();last().result();await p;
+    assert.equal(c.getDiagnostics().retainedModule,false);
+    WorkerStub.ready={module:wasmModule,wasmSha256:sha};c.reset();p=c.compile(r(5));await tick();last().result();await p;
+    assert.equal(c.getDiagnostics().retainedModule,true);last().emit('fatal',{kind:'incompatibility',message:'x'});
+    assert.equal(c.getDiagnostics().retainedModule,false);c.dispose();
+    const off=createCompiler({distURL:'/dist/',retainModule:false});p=off.compile(r(6));await tick();last().result();await p;
+    off.reset();p=off.compile(r(7));await tick();assert.equal(last().init.module,undefined);last().result();await p;off.dispose();
+    WorkerStub.ready={moduleReused:'yes'};const bad=createCompiler({distURL:'/dist/'});p=bad.compile(r(8));await tick();
+    assert.equal((await p).errorKind,'incompatibility');bad.dispose();
+    assert.throws(()=>createCompiler({distURL:'/dist/',retainModule:1}),e=>e.kind==='input');
+  }finally{WorkerStub.ready={};}
+});
+test('suspension keeps the compiled Module unless configured to release it',async()=>{
+  WorkerStub.ready={module:wasmModule,wasmSha256:sha};
+  try{
+    for(const releaseModuleOnSuspend of [false,true]){
+      const s=scheduler({releaseModuleOnSuspend});const p=s.preview(r(1));await tick();last().result();await p;
+      s.suspend();assert.equal(s.getDiagnostics().retainedModule,!releaseModuleOnSuspend);assert.equal(s.getDiagnostics().terminations.suspend,1);
+      s.resume();const q=s.preview(r(2));await tick();assert.equal(last().init.module===undefined,releaseModuleOnSuspend);last().result();await q;s.dispose();
+    }
+    assert.throws(()=>scheduler({supersede:'never'}),e=>e.kind==='input');
+    assert.throws(()=>scheduler({releaseModuleOnSuspend:'yes'}),e=>e.kind==='input');
+  }finally{WorkerStub.ready={};}
+});
+test('adaptive supersede finishes a nearly done preview instead of restarting; overrun still terminates',async()=>{
+  WorkerStub.readyDelay=80;
+  try{
+    const s=scheduler();
+    let p=s.preview(r(1));await sleep(100);const w=last();await sleep(30);w.result(timed);await p;   // expected ~30 ms, restart ~80 ms
+    p=s.preview(r(2));await tick();assert.equal(w.last.request.revision,'2');
+    const next=s.preview(r(3));assert.equal((await p).outcome,'superseded');assert.equal(w.terminated,undefined);
+    assert.deepEqual(s.getDiagnostics().supersede,{policy:'adaptive',finish:1,terminate:0});
+    w.result(timed);await tick();assert.equal(last(),w);assert.equal(w.last.sync.mode,'diff');await sleep(30);w.result(timed);
+    assert.equal((await next).result.revision,'3');
+    p=s.preview(r(4));await tick();const n2=s.preview(r(5));assert.equal((await p).outcome,'superseded');
+    await sleep(150);assert.equal(w.terminated,true);assert.equal(s.getDiagnostics().terminations['supersede-overrun'],1);
+    await sleep(100);last().result(timed);assert.equal((await n2).result.revision,'5');s.dispose();
+    const t=scheduler({supersede:'terminate'});p=t.preview(r(1));await sleep(100);const y=last();y.result(timed);await p;
+    p=t.preview(r(2));await tick();t.preview(r(3));assert.equal((await p).outcome,'superseded');assert.equal(y.terminated,true);
+    assert.equal(t.getDiagnostics().supersede.terminate,1);t.dispose();
+  }finally{WorkerStub.readyDelay=0;}
 });

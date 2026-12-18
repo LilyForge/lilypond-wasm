@@ -10,7 +10,9 @@ async function readBounded(response,max,progress=()=>{}){
 }
 const hex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
 async function get(url,max,progress){return readBounded(await fetch(url,{credentials:'same-origin',redirect:'error'}),max,progress);}
-export async function loadEngine(distURL,progress,observe=()=>{}){
+// reuse: optional {module,sha256} from an earlier worker of this page, compiled from bytes that
+// matched the same manifest digest. Only a matching digest skips read, verification and compilation.
+export async function loadEngine(distURL,progress,observe=()=>{},reuse){
   if(!globalThis.crypto?.subtle||!globalThis.DecompressionStream||!globalThis.WebAssembly)throw err('incompatibility','Secure context, Wasm and gzip decompression required');
   const base=new URL(distURL);const manifest=JSON.parse(new TextDecoder().decode(await get(new URL('manifest.json',base),65536)));
   if(manifest.schemaVersion!==1||manifest.lilypond!=='2.26.0'||!Array.isArray(manifest.files)||manifest.files.length!==3)throw err('incompatibility','Unexpected candidate manifest');
@@ -20,14 +22,19 @@ export async function loadEngine(distURL,progress,observe=()=>{}){
     progress({asset:name,loaded:0,total:r.bytes});const b=await get(new URL(name,base),r.bytes,loaded=>progress({asset:name,loaded,total:r.bytes}));
     if(b.length!==r.bytes||hex(await crypto.subtle.digest('SHA-256',b))!==r.sha256)throw err('io',`Asset integrity mismatch: ${name}`);return b;
   };
+  const wasmRows=manifest.files.filter(x=>x.path==='lilypond.wasm'),wasmSha256=wasmRows[0]?.sha256;
+  let wasmModule,moduleReused=false;
+  if(wasmRows.length===1&&reuse?.module instanceof WebAssembly.Module&&typeof wasmSha256==='string'&&/^[a-f0-9]{64}$/.test(wasmSha256)&&reuse.sha256===wasmSha256){
+    wasmModule=reuse.module;moduleReused=true;progress({asset:'lilypond.wasm',loaded:wasmRows[0].bytes,total:wasmRows[0].bytes});observe('wasm',{reused:true});
+  }else{
   const startWasm=performance.now();const wasm=await read('lilypond.wasm');const afterWasmRead=performance.now();// Verify bytes first, then compile a reusable Module. Per-job instantiation remains fresh.
   // Streaming compiler is optional; a WebView with unsupported streaming/MIME falls back.
-  let wasmModule;
   if(typeof WebAssembly.compileStreaming==='function'){
     try{wasmModule=await WebAssembly.compileStreaming(new Response(wasm,{headers:{'Content-Type':'application/wasm'}}));}
     catch{wasmModule=await WebAssembly.compile(wasm);}
   }else wasmModule=await WebAssembly.compile(wasm);
   observe('wasm',{readVerifyMs:afterWasmRead-startWasm,compileMs:performance.now()-afterWasmRead,bytes:wasm.length});
+  }
   const startRuntime=performance.now();const packed=await read('runtime.data.bin');const afterRuntimeRead=performance.now();const expected=manifest.files.find(x=>x.path==='runtime.data.bin').unpackedBytes;
   if(!Number.isSafeInteger(expected)||expected<4||expected>MAX_UNPACKED)throw err('resource','Invalid unpacked size');
   const raw=await readBounded(new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'))),expected);
@@ -43,7 +50,7 @@ export async function loadEngine(distURL,progress,observe=()=>{}){
   const startGlue=performance.now();await read('lilypond.mjs');const factory=(await import(new URL('lilypond.mjs',base).href)).default;
   if(typeof factory!=='function')throw err('incompatibility','Missing engine factory');
   observe('glue',{readVerifyImportMs:performance.now()-startGlue});
-  return {factory,wasmModule,assets};
+  return {factory,wasmModule,assets,wasmSha256,moduleReused};
 }
 const mime={svg:'image/svg+xml',pdf:'application/pdf',midi:'audio/midi'};
 const formatOf=name=>/\.svg$/i.test(name)?'svg':/\.pdf$/i.test(name)?'pdf':/\.midi?$/i.test(name)?'midi':null;

@@ -2,7 +2,8 @@ name: Phase regression
 # Single entry point: every phase branch and PR runs all available regressions
 # that do not need a source build. Tiers:
 #   unit       Python/Node/TypeScript/syntax, no engine (~minutes)
-#   phase07-09 real headless Chrome acceptance on the pinned, verified engine
+#   phase07-09 real headless Chrome acceptance and runtime restart cost on the
+#   pinned, verified engine
 # Not per push (source build or native reference, minutes to hours): phase01
 # build, phase02 worker, phase04 HTTP, phase05 experiments, phase06 runtime,
 # phase07 preview build and the pinned engine rebuild.
@@ -59,3 +60,6 @@ jobs:
   phase09:
     needs: unit
     uses: ./.github/workflows/phase09-security.yml
+  restart:
+    needs: unit
+    uses: ./.github/workflows/runtime-restart.yml

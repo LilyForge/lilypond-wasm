@@ -1,0 +1,59 @@
+name: Runtime restart cost
+# Called by regression.yml on every phase branch; manual runs only from the default branch.
+# Real headless Chrome on the pinned, verified engine: retained compiled Module across worker
+# restarts, suspension/resume and superseded previews. Correctness and worker counts gate;
+# timings are evidence for review, not assertions.
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Resolve pinned engine archive
+        id: engine
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/ci/pinned_engine.py resolve | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ steps.engine.outputs.artifact_name }}
+          run-id: ${{ steps.engine.outputs.run_id }}
+          github-token: ${{ github.token }}
+          path: evidence
+      - name: Verify pinned engine content
+        run: python3 scripts/ci/pinned_engine.py verify evidence
+      - name: Stage verified engine and restart harness
+        run: |
+          set -eux
+          dist=$(dirname "$(find evidence -path '*/dist/manifest.json' -print -quit)")
+          python3 scripts/phase08/stage.py "$dist" work/restart
+          cp scripts/phase06/restart.mjs work/restart/restart.mjs
+          cp tests/phase04/fixtures/monody/main.ly work/restart/monody.ly
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><pre id="result"></pre><script type="module" src="./restart.mjs"></script>' > work/restart/browser.html
+          node --check work/restart/restart.mjs
+      # Separate Chrome sessions per mode (V8 shares code of identical live Modules in a process).
+      - name: Real browser restart measurements without retained Module
+        run: python3 scripts/phase01/browser_test.py work/restart acceptance/fresh --query mode=fresh --timeout 600 --cache
+      - name: Real browser restart measurements with retained Module
+        run: python3 scripts/phase01/browser_test.py work/restart acceptance/retained --query mode=retained --timeout 600 --cache
+      - name: Summarize
+        if: always()
+        run: |
+          for m in fresh retained; do
+            test -f acceptance/$m/browser.json && python3 -c "import json,sys;r=json.load(open(sys.argv[1]))['result'];print(sys.argv[1]);print(json.dumps(r.get('summary',r.get('error')),indent=1))" acceptance/$m/browser.json || true
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: runtime-restart-evidence
+          path: acceptance/
+          retention-days: 7

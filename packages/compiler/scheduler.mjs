@@ -7,8 +7,13 @@ export function createScheduler(config){
   const debounce=config.debounceMs??150,maxJobs=config.maxPendingJobs??4,maxBytes=config.maxPendingBytes??48*1024*1024;
   for(const [n,min,max] of [[debounce,0,5000],[maxJobs,1,32],[maxBytes,1,128*1024*1024]])
     if(!Number.isSafeInteger(n)||n<min||n>max)throw new CompilerError('input','Invalid scheduler limits');
+  const policy=config.supersede??'adaptive',releaseOnSuspend=config.releaseModuleOnSuspend??false;
+  if(!['adaptive','terminate','finish'].includes(policy)||typeof releaseOnSuspend!=='boolean')throw new CompilerError('input','Invalid scheduler policy');
   const compiler=createCompiler({...config,recycleAfterJobs:config.recycleAfterJobs??50,recycleLinearBytes:config.recycleLinearBytes??384*1024*1024});
   let preview=null,exports=[],active=null,timer=null,seq=0,closed=false,suspended=false,latest=0;
+  // Restart-cost model for superseded previews: last observed duration per project and
+  // last observed new-worker load, with and without a reused compiled Module. Diagnostics only otherwise.
+  const durations=new Map(),restart={full:undefined,reused:undefined},decisions={finish:0,terminate:0};
   const bytes=j=>j?.bytes??0;
   const pendingBytes=()=>bytes(preview)+exports.reduce((n,j)=>n+bytes(j),0);
   const state=()=>({suspended,disposed:closed,active:active?.kind??null,pendingJobs:exports.length+Number(!!preview),pendingBytes:pendingBytes()});
@@ -18,11 +23,40 @@ export function createScheduler(config){
     if(j.settled)return;j.settled=true;j.signal?.removeEventListener('abort',j.abort);
     j.resolve({outcome,jobId:j.request.jobId,revision:j.request.revision,...(result?{result}:{})});
   }
-  function stop(j,outcome){
+  function stop(j,outcome,reason=outcome){
     if(preview===j)preview=null;
     exports=exports.filter(x=>x!==j);
-    if(active===j){j.discard=outcome;compiler.cancel(j.request.jobId);}
+    if(active===j){j.discard=outcome;compiler.cancel(j.request.jobId,reason);}
     settle(j,outcome);emit();pump();
+  }
+  // A superseded preview cannot be interrupted inside native code: terminating it costs a new
+  // worker (asset load and, without a retained Module, Wasm compilation). Let it finish, discarding
+  // its result, only when its expected remaining time is known and not above that cost; bound the
+  // wait so an overrun is still terminated. Unknown estimates keep the original hard termination.
+  function restartCost(){const d=compiler.getDiagnostics();return d.retainedModule?restart.reused??restart.full:restart.full;}
+  function worthFinishing(j){
+    if(policy==='finish')return {wait:j.request.timeoutMs};
+    if(policy!=='adaptive')return null;
+    const expected=durations.get(j.request.projectId),cost=restartCost(),elapsed=performance.now()-j.started;
+    if(expected===undefined||cost===undefined||elapsed>expected||expected-elapsed>cost)return null;
+    return {wait:Math.ceil(expected-elapsed+cost)};
+  }
+  function supersedeActive(){
+    const j=active;if(j?.kind!=='preview'||j.done)return;   // done: result received, release pending
+    const finish=worthFinishing(j);
+    if(!finish){decisions.terminate++;stop(j,'superseded','supersede');return;}
+    if(j.settled)return;
+    decisions.finish++;settle(j,'superseded');j.discard='superseded';
+    j.finishTimer=setTimeout(()=>{if(active===j)stop(j,'superseded','supersede-overrun');},finish.wait);emit();
+  }
+  function observe(j,result){
+    const t=result?.timings;
+    if(t&&t.workerWasReady===false&&Number.isFinite(t.preloadMs))restart[t.moduleReused?'reused':'full']=t.preloadMs;
+    if(j.kind==='preview'&&j.request.projectId!==undefined&&['succeeded','succeeded-with-warnings','failed'].includes(result?.status)){
+      // Job time only: a cold start's load is the restart cost, not part of the preview's duration.
+      durations.delete(j.request.projectId);durations.set(j.request.projectId,Math.max(0,performance.now()-j.started-(t&&t.workerWasReady===false&&Number.isFinite(t.preloadMs)?t.preloadMs:0)));
+      if(durations.size>32)durations.delete(durations.keys().next().value);
+    }
   }
   function pump(){
     clear();if(closed||suspended||active)return;
@@ -33,13 +67,14 @@ export function createScheduler(config){
       if(wait>0){timer=setTimeout(pump,wait);emit();return;}
       preview=null;
     }
-    active=j;emit();
+    active=j;j.started=performance.now();emit();
     const deadline=Date.now()+j.request.timeoutMs, monotonicDeadline=performance.now()+j.request.timeoutMs;
     const compilation=compiler.compile(j.request);
     // Compiler synchronously owns the normalized snapshot. Drop the scheduler
     // copy while active; retain only metadata for correlation and cancellation.
     j.request={...j.request,files:[]};j.bytes=0;
     compilation.then(result=>{
+      j.done=true;observe(j,result);
       if(j.discard)return;
       if(j.kind==='preview'&&j.id!==latest)settle(j,'superseded');
       // A timer can be delayed across a page freeze: never publish a late artifact.
@@ -49,7 +84,7 @@ export function createScheduler(config){
         settle(j,'cancelled');
       }else settle(j,'completed',result);
     },e=>{if(!j.settled){j.settled=true;j.signal?.removeEventListener('abort',j.abort);j.reject(e);}}).finally(()=>{
-      if(active===j)active=null;emit();pump();
+      clearTimeout(j.finishTimer);if(active===j)active=null;emit();pump();
     });
   }
   function submit(kind,request,signal){
@@ -70,10 +105,10 @@ export function createScheduler(config){
         j.abort=()=>stop(j,'cancelled');signal?.addEventListener('abort',j.abort,{once:true});
         if(kind==='preview'){
           latest=id;if(preview)settle(preview,'superseded');preview=j;
-          if(active?.kind==='preview')stop(active,'superseded');
+          supersedeActive();
         }else{
           exports.push(j);
-          if(active?.kind==='preview')stop(active,'superseded');
+          supersedeActive();
         }
         emit();pump();
       });
@@ -82,7 +117,7 @@ export function createScheduler(config){
   function suspend(){
     if(closed||suspended)return;suspended=true;clear();
     // A real worker termination, not a background timer. Exports are never silently retried.
-    if(active)stop(active,'cancelled');compiler.reset();emit();
+    if(active)stop(active,'cancelled','suspend');compiler.reset('suspend');if(releaseOnSuspend)compiler.releaseModule();emit();
   }
   function resume(){if(closed||!suspended)return;suspended=false;emit();pump();}
   const doc=globalThis.document,win=globalThis.window;
@@ -92,6 +127,7 @@ export function createScheduler(config){
   return Object.freeze({
     preview:(r,s)=>submit('preview',r,s),export:(r,s)=>submit('export',r,s),
     suspend,resume,getState:state,
+    getDiagnostics:()=>({...compiler.getDiagnostics(),supersede:{policy,...decisions},restartEstimateMs:{...restart}}),
     cancel(){if(active)stop(active,'cancelled');if(preview){settle(preview,'cancelled');preview=null;}for(const j of exports)settle(j,'cancelled');exports=[];clear();emit();},
     dispose(){if(closed)return;closed=true;clear();if(active)stop(active,'cancelled');if(preview)settle(preview,'cancelled');preview=null;for(const j of exports)settle(j,'cancelled');exports=[];compiler.dispose();doc?.removeEventListener('visibilitychange',visibility);win?.removeEventListener('pagehide',hide);win?.removeEventListener('pageshow',show);emit();}
   });

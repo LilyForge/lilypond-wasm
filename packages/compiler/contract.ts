@@ -39,6 +39,8 @@ export interface PassTiming {
 export interface CompileTimings {
   readonly workerWasReady: boolean;
   readonly preloadMs: number;
+  /** Present for a new worker: true when it reused the page's retained compiled Module. */
+  readonly moduleReused?: boolean;
   readonly workerJobMs: number;
   readonly passes: readonly PassTiming[];
 }
@@ -68,22 +70,35 @@ export interface CompilerConfig {
   readonly preloadTimeoutMs?: number;
   readonly recycleAfterJobs?: number;
   readonly recycleLinearBytes?: number;
+  /** Keep the compiled WebAssembly.Module (shareable code, never an instance) for later workers. Default true. */
+  readonly retainModule?: boolean;
   readonly onProgress?: (progress: {asset: string; loaded: number; total: number}) => void;
 }
 export interface Compiler {
   preload(signal?: AbortSignal): Promise<void>;
   compile(request: CompileRequest, signal?: AbortSignal): Promise<CompileResult>;
-  cancel(jobId?: string): boolean;
-  reset(): void;
+  cancel(jobId?: string, reason?: string): boolean;
+  /** Terminates the worker; reason is a diagnostic label only. */
+  reset(reason?: string): void;
   dispose(): void;
+  /** Drop the retained compiled Module; the next worker reads, verifies and compiles again. */
+  releaseModule(): void;
+  getDiagnostics(): CompilerDiagnostics;
   getCapabilities(): {protocolVersion: 1; lilypondVersion: '2.26.0'; formats: readonly OutputFormat[]; maxFiles: number; maxInputBytes: number; maxOutputBytes: number};
 }
 
+export interface CompilerDiagnostics { readonly workerStarts:number; readonly moduleReuses:number; readonly retainedModule:boolean; readonly terminations:Readonly<Record<string,number>> }
+export type SupersedePolicy = 'adaptive' | 'terminate' | 'finish';
+export interface SchedulerDiagnostics extends CompilerDiagnostics { readonly supersede:{readonly policy:SupersedePolicy; readonly finish:number; readonly terminate:number}; readonly restartEstimateMs:{readonly full?:number; readonly reused?:number} }
 export interface SchedulerState { readonly suspended:boolean; readonly disposed:boolean; readonly active:'preview'|'export'|null; readonly pendingJobs:number; readonly pendingBytes:number }
-export interface SchedulerConfig extends CompilerConfig { readonly debounceMs?:number; readonly maxPendingJobs?:number; readonly maxPendingBytes?:number; readonly observeVisibility?:boolean; readonly onState?:(state:SchedulerState)=>void }
+export interface SchedulerConfig extends CompilerConfig { readonly debounceMs?:number; readonly maxPendingJobs?:number; readonly maxPendingBytes?:number; readonly observeVisibility?:boolean; readonly onState?:(state:SchedulerState)=>void;
+  /** Superseded active preview: adaptive (default) finishes it only when cheaper than a restart. */
+  readonly supersede?:SupersedePolicy;
+  /** Also drop the retained compiled Module on suspension (lowest background memory). Default false. */
+  readonly releaseModuleOnSuspend?:boolean }
 export interface ScheduledResult { readonly outcome:'completed'|'superseded'|'cancelled'; readonly jobId:string; readonly revision?:string; readonly result?:CompileResult }
 export interface Scheduler {
   preview(request:CompileRequest,signal?:AbortSignal):Promise<ScheduledResult>;
   export(request:CompileRequest,signal?:AbortSignal):Promise<ScheduledResult>;
-  suspend():void; resume():void; cancel():void; dispose():void; getState():SchedulerState;
+  suspend():void; resume():void; cancel():void; dispose():void; getState():SchedulerState; getDiagnostics():SchedulerDiagnostics;
 }
