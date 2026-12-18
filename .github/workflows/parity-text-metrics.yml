@@ -9,6 +9,7 @@ on:
     paths:
       - .github/workflows/parity-text-metrics.yml
       - scripts/phase04/text_metrics.py
+      - scripts/phase04/signature_diff.py
 permissions:
   contents: read
 jobs:
@@ -119,6 +120,7 @@ jobs:
           for x in d: print('   ', x['fixture'], x['format'], x['engine'], x.get('reason'))
           PY2
             cp $O/comparison.json evidence/full-comparator-$c.json
+            python3 scripts/phase04/signature_diff.py $O candidate 8 | tee evidence/signature-diff-$c.txt
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
