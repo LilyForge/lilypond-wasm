@@ -1,0 +1,2960 @@
+{
+  "status": "PASS",
+  "scope": "Measurement gate only; not strict native parity, mobile readiness or release approval.",
+  "profiles": {
+    "baseline": {
+      "build": "PASS",
+      "corpus": "PASS",
+      "browser": "PASS",
+      "eligibility": "MEASURED_DESKTOP_NO_NEW_REGRESSION",
+      "assetBytes": {
+        "raw": 31410396,
+        "gzipEstimate": 20679269,
+        "expandedRuntime": 70333269
+      },
+      "linkMs": 16563,
+      "strictNativeParity": "FAIL",
+      "allocatedLinearMemory": {
+        "initial": {
+          "n": 30,
+          "min": 268435456,
+          "p50": 268435456,
+          "p95": 268435456,
+          "max": 268435456
+        },
+        "peak": {
+          "n": 30,
+          "min": 268435456,
+          "p50": 268435456,
+          "p95": 268435456,
+          "max": 268435456
+        }
+      },
+      "profileSamples": [
+        {
+          "scenario": "preload",
+          "elapsedMs": 277.10000000009313,
+          "samples": [
+            {
+              "phase": "wasm",
+              "readVerifyMs": 47.39999999990687,
+              "compileMs": 23.100000000093132,
+              "bytes": 15254756
+            },
+            {
+              "phase": "runtime",
+              "readVerifyMs": 33,
+              "unpackValidateMs": 162.1999999997206,
+              "packedBytes": 15966399,
+              "expandedBytes": 70333269
+            },
+            {
+              "phase": "glue",
+              "readVerifyImportMs": 7.900000000372529
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 0,
+          "elapsedMs": 1155,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 69.1999999997206,
+              "fsSetupMs": 53.60000000009313,
+              "mainMs": 1085.1000000000931,
+              "extractMs": 0.2999999998137355,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 1,
+          "elapsedMs": 558.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 51.39999999990687,
+              "fsSetupMs": 46.3000000002794,
+              "mainMs": 506.8000000002794,
+              "extractMs": 0.2999999998137355,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 2,
+          "elapsedMs": 507.8000000002794,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 50.3000000002794,
+              "fsSetupMs": 46.60000000009313,
+              "mainMs": 457.29999999981374,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 3,
+          "elapsedMs": 516.6000000000931,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 54.39999999990687,
+              "fsSetupMs": 50.39999999990687,
+              "mainMs": 462.10000000009313,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 4,
+          "elapsedMs": 512.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 50.700000000186265,
+              "fsSetupMs": 47.8000000002794,
+              "mainMs": 461.59999999962747,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 5,
+          "elapsedMs": 570.8000000002794,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 91.40000000037253,
+              "fsSetupMs": 88.39999999990687,
+              "mainMs": 479.29999999981374,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 6,
+          "elapsedMs": 511.1999999997206,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 44.1999999997206,
+              "fsSetupMs": 41.700000000186265,
+              "mainMs": 466.89999999990687,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 7,
+          "elapsedMs": 511.20000000018626,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 44,
+              "fsSetupMs": 41.700000000186265,
+              "mainMs": 467,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 8,
+          "elapsedMs": 495.89999999990687,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 44.39999999990687,
+              "fsSetupMs": 41.89999999990687,
+              "mainMs": 451.20000000018626,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 9,
+          "elapsedMs": 503.90000000037253,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 44.10000000009313,
+              "fsSetupMs": 41.8000000002794,
+              "mainMs": 459.70000000018626,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 10,
+          "elapsedMs": 509.59999999962747,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 47.5,
+              "fsSetupMs": 44.59999999962747,
+              "mainMs": 462.09999999962747,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 11,
+          "elapsedMs": 502.90000000037253,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 45.700000000186265,
+              "fsSetupMs": 42.89999999990687,
+              "mainMs": 457.10000000009313,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 12,
+          "elapsedMs": 571.7999999998137,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 108,
+              "fsSetupMs": 105.20000000018626,
+              "mainMs": 463.6999999997206,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 13,
+          "elapsedMs": 490,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 41.5,
+              "fsSetupMs": 39.299999999813735,
+              "mainMs": 448.3000000002794,
+              "extractMs": 0.19999999972060323,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 14,
+          "elapsedMs": 483.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42.39999999990687,
+              "fsSetupMs": 40.1999999997206,
+              "mainMs": 441,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 15,
+          "elapsedMs": 499.6999999997206,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 43.299999999813735,
+              "fsSetupMs": 41.10000000009313,
+              "mainMs": 456.29999999981374,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 16,
+          "elapsedMs": 530.6999999997206,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 44.6999999997206,
+              "fsSetupMs": 42.39999999990687,
+              "mainMs": 485.8000000002794,
+              "extractMs": 0.19999999972060323,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 17,
+          "elapsedMs": 548.7999999998137,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 43.1999999997206,
+              "fsSetupMs": 41,
+              "mainMs": 505.39999999990687,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 18,
+          "elapsedMs": 489.40000000037253,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 45.3000000002794,
+              "fsSetupMs": 43.39999999990687,
+              "mainMs": 443.89999999990687,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 19,
+          "elapsedMs": 589.6999999997206,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 148.59999999962747,
+              "fsSetupMs": 146,
+              "mainMs": 441,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 20,
+          "elapsedMs": 476,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42.60000000009313,
+              "fsSetupMs": 40.200000000186265,
+              "mainMs": 433.20000000018626,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 21,
+          "elapsedMs": 495.39999999990687,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 41,
+              "fsSetupMs": 38.799999999813735,
+              "mainMs": 454.39999999990687,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 22,
+          "elapsedMs": 488,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42.39999999990687,
+              "fsSetupMs": 40.10000000009313,
+              "mainMs": 445.5,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 23,
+          "elapsedMs": 508.40000000037253,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 44.3000000002794,
+              "fsSetupMs": 41.89999999990687,
+              "mainMs": 464.10000000009313,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 24,
+          "elapsedMs": 498.6999999997206,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 44.10000000009313,
+              "fsSetupMs": 41.799999999813735,
+              "mainMs": 454.39999999990687,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 25,
+          "elapsedMs": 487,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 41.5,
+              "fsSetupMs": 39.39999999990687,
+              "mainMs": 445.39999999990687,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 26,
+          "elapsedMs": 543.7000000001863,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 109.89999999990687,
+              "fsSetupMs": 107.20000000018626,
+              "mainMs": 433.70000000018626,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 27,
+          "elapsedMs": 487.20000000018626,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 41.8000000002794,
+              "fsSetupMs": 39.60000000009313,
+              "mainMs": 445.1999999997206,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 28,
+          "elapsedMs": 478.79999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 41.89999999990687,
+              "fsSetupMs": 39.8000000002794,
+              "mainMs": 436.8000000002794,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 29,
+          "elapsedMs": 490.29999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 43.39999999990687,
+              "fsSetupMs": 41.200000000186265,
+              "mainMs": 446.89999999990687,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        }
+      ],
+      "stress": {
+        "n": 1000,
+        "min": 432.10000000009313,
+        "p50": 483.10000000009313,
+        "p95": 527.3999999999069,
+        "max": 598.2999999998137
+      },
+      "brotliActualHTTP": {
+        "cold": {
+          "coreRequests": {
+            "n": 5,
+            "min": 3,
+            "p50": 3,
+            "p95": 3,
+            "max": 3
+          },
+          "coreBodyBytes": {
+            "n": 5,
+            "min": 19284149,
+            "p50": 19284149,
+            "p95": 19284149,
+            "max": 19284149
+          },
+          "coreResponseHeaderBytes": {
+            "n": 5,
+            "min": 927,
+            "p50": 927,
+            "p95": 927,
+            "max": 927
+          },
+          "successfulStaticBodyBytes": {
+            "n": 5,
+            "min": 19323762,
+            "p50": 19323762,
+            "p95": 19323762,
+            "max": 19323762
+          },
+          "successfulStaticResponseHeaderBytes": {
+            "n": 5,
+            "min": 3910,
+            "p50": 3910,
+            "p95": 3910,
+            "max": 3910
+          }
+        },
+        "cached": {
+          "coreRequests": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "coreBodyBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "coreResponseHeaderBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "successfulStaticBodyBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "successfulStaticResponseHeaderBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "cacheOutcomes": [
+          "no-core-requests",
+          "no-core-requests",
+          "no-core-requests",
+          "no-core-requests",
+          "no-core-requests"
+        ]
+      },
+      "startup": {
+        "cold": {
+          "preloadMs": {
+            "n": 5,
+            "min": 568.3000000002794,
+            "p50": 571.5,
+            "p95": 586.5,
+            "max": 586.5
+          },
+          "compileMs": {
+            "n": 5,
+            "min": 1256.5,
+            "p50": 1270.1000000000931,
+            "p95": 1328.1000000000931,
+            "max": 1328.1000000000931
+          },
+          "decodeMs": {
+            "n": 5,
+            "min": 5.300000000279397,
+            "p50": 6.199999999720603,
+            "p95": 6.800000000279397,
+            "max": 6.800000000279397
+          }
+        },
+        "cachedNewWorker": {
+          "preloadMs": {
+            "n": 5,
+            "min": 403,
+            "p50": 412.5,
+            "p95": 418,
+            "max": 418
+          },
+          "compileMs": {
+            "n": 5,
+            "min": 1226.5,
+            "p50": 1253.3000000002794,
+            "p95": 1273.6000000000931,
+            "max": 1273.6000000000931
+          },
+          "decodeMs": {
+            "n": 5,
+            "min": 3.8999999999068677,
+            "p50": 4.600000000093132,
+            "p95": 5.5,
+            "max": 5.5
+          }
+        }
+      },
+      "warm": {
+        "monody": {
+          "compile": {
+            "n": 30,
+            "min": 548.9000000003725,
+            "p50": 589,
+            "p95": 639.2000000001863,
+            "max": 654
+          },
+          "firstSvgReady": {
+            "n": 30,
+            "min": 551.9000000003725,
+            "p50": 597.0999999996275,
+            "p95": 643.3000000007451,
+            "max": 656.7999999998137
+          }
+        },
+        "quartet": {
+          "compile": {
+            "n": 30,
+            "min": 617.7999999998137,
+            "p50": 642.4000000003725,
+            "p95": 673,
+            "max": 694.2000000001863
+          },
+          "firstSvgReady": {
+            "n": 30,
+            "min": 621.5,
+            "p50": 652.5,
+            "p95": 683.5999999996275,
+            "max": 702.9000000003725
+          }
+        }
+      }
+    },
+    "link-oz": {
+      "build": "PASS",
+      "corpus": "PASS",
+      "browser": "PASS",
+      "eligibility": "MEASURED_DESKTOP_NO_NEW_REGRESSION",
+      "assetBytes": {
+        "raw": 29765535,
+        "gzipEstimate": 19919846,
+        "expandedRuntime": 70333269
+      },
+      "linkMs": 23957,
+      "strictNativeParity": "FAIL",
+      "allocatedLinearMemory": {
+        "initial": {
+          "n": 30,
+          "min": 268435456,
+          "p50": 268435456,
+          "p95": 268435456,
+          "max": 268435456
+        },
+        "peak": {
+          "n": 30,
+          "min": 268435456,
+          "p50": 268435456,
+          "p95": 268435456,
+          "max": 268435456
+        }
+      },
+      "profileSamples": [
+        {
+          "scenario": "preload",
+          "elapsedMs": 282.29999999981374,
+          "samples": [
+            {
+              "phase": "wasm",
+              "readVerifyMs": 59.60000000009313,
+              "compileMs": 19.799999999813735,
+              "bytes": 13612661
+            },
+            {
+              "phase": "runtime",
+              "readVerifyMs": 30.200000000186265,
+              "unpackValidateMs": 164.39999999990687,
+              "packedBytes": 15966399,
+              "expandedBytes": 70333269
+            },
+            {
+              "phase": "glue",
+              "readVerifyImportMs": 6.2999999998137355
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 0,
+          "elapsedMs": 1040.2999999998137,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 75.40000000037253,
+              "fsSetupMs": 62.89999999990687,
+              "mainMs": 963.8999999999069,
+              "extractMs": 0.6000000000931323,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 1,
+          "elapsedMs": 530.3999999999069,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 65,
+              "fsSetupMs": 58.299999999813735,
+              "mainMs": 465.1999999997206,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 2,
+          "elapsedMs": 470.6999999997206,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 49,
+              "fsSetupMs": 45.5,
+              "mainMs": 421.59999999962747,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 3,
+          "elapsedMs": 464.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 48.5,
+              "fsSetupMs": 44.6999999997206,
+              "mainMs": 415.89999999990687,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 4,
+          "elapsedMs": 468.60000000009313,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 51.299999999813735,
+              "fsSetupMs": 48.200000000186265,
+              "mainMs": 417.20000000018626,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 5,
+          "elapsedMs": 529.8999999999069,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 94.29999999981374,
+              "fsSetupMs": 91.1999999997206,
+              "mainMs": 435.5,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 6,
+          "elapsedMs": 456.70000000018626,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 43,
+              "fsSetupMs": 40.39999999990687,
+              "mainMs": 413.5,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 7,
+          "elapsedMs": 453.10000000009313,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 43.3000000002794,
+              "fsSetupMs": 40.89999999990687,
+              "mainMs": 409.6999999997206,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 8,
+          "elapsedMs": 460.40000000037253,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 43.8000000002794,
+              "fsSetupMs": 41.3000000002794,
+              "mainMs": 416.5,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 9,
+          "elapsedMs": 471.39999999990687,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42.8000000002794,
+              "fsSetupMs": 40.299999999813735,
+              "mainMs": 428.5,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 10,
+          "elapsedMs": 462.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 47.10000000009313,
+              "fsSetupMs": 43.89999999990687,
+              "mainMs": 415.29999999981374,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 11,
+          "elapsedMs": 461.09999999962747,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 47.799999999813735,
+              "fsSetupMs": 45,
+              "mainMs": 413.20000000018626,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 12,
+          "elapsedMs": 527.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 111.1999999997206,
+              "fsSetupMs": 107.89999999990687,
+              "mainMs": 416.20000000018626,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 13,
+          "elapsedMs": 462.29999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 43.700000000186265,
+              "fsSetupMs": 41.299999999813735,
+              "mainMs": 418.59999999962747,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 14,
+          "elapsedMs": 461.59999999962747,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42.09999999962747,
+              "fsSetupMs": 39.60000000009313,
+              "mainMs": 419.5,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 15,
+          "elapsedMs": 471.89999999990687,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42.59999999962747,
+              "fsSetupMs": 40.10000000009313,
+              "mainMs": 429.10000000009313,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 16,
+          "elapsedMs": 453.90000000037253,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42.700000000186265,
+              "fsSetupMs": 40.40000000037253,
+              "mainMs": 411.10000000009313,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 17,
+          "elapsedMs": 448.20000000018626,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42.39999999990687,
+              "fsSetupMs": 40.10000000009313,
+              "mainMs": 405.70000000018626,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 18,
+          "elapsedMs": 455.70000000018626,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 41.700000000186265,
+              "fsSetupMs": 39.5,
+              "mainMs": 413.89999999990687,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 19,
+          "elapsedMs": 653.8999999999069,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 113.60000000009313,
+              "fsSetupMs": 111.10000000009313,
+              "mainMs": 540.0999999996275,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 20,
+          "elapsedMs": 459.29999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42,
+              "fsSetupMs": 39.5,
+              "mainMs": 417.1999999997206,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 21,
+          "elapsedMs": 450.89999999990687,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 41.6999999997206,
+              "fsSetupMs": 39.5,
+              "mainMs": 409.20000000018626,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 22,
+          "elapsedMs": 463.29999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 41.60000000009313,
+              "fsSetupMs": 39.299999999813735,
+              "mainMs": 421.60000000009313,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 23,
+          "elapsedMs": 485.89999999990687,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 51.1999999997206,
+              "fsSetupMs": 48.60000000009313,
+              "mainMs": 434.70000000018626,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 24,
+          "elapsedMs": 468.8000000002794,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42.200000000186265,
+              "fsSetupMs": 39.799999999813735,
+              "mainMs": 426.60000000009313,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 25,
+          "elapsedMs": 463.89999999990687,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42.200000000186265,
+              "fsSetupMs": 39.89999999990687,
+              "mainMs": 421.59999999962747,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 26,
+          "elapsedMs": 558,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 129.79999999981374,
+              "fsSetupMs": 127,
+              "mainMs": 428,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 27,
+          "elapsedMs": 466.29999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 44.39999999990687,
+              "fsSetupMs": 42,
+              "mainMs": 421.89999999990687,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 28,
+          "elapsedMs": 465.89999999990687,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 43.5,
+              "fsSetupMs": 41.1999999997206,
+              "mainMs": 422.39999999990687,
+              "extractMs": 0,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 29,
+          "elapsedMs": 471.70000000018626,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 44.39999999990687,
+              "fsSetupMs": 41.799999999813735,
+              "mainMs": 427.20000000018626,
+              "extractMs": 0.10000000009313226,
+              "initialLinearBytes": 268435456,
+              "finalLinearBytes": 268435456
+            }
+          ]
+        }
+      ],
+      "stress": {
+        "n": 1000,
+        "min": 421.3999999994412,
+        "p50": 468.90000000037253,
+        "p95": 527.7000000001863,
+        "max": 577.7000000001863
+      },
+      "brotliActualHTTP": {
+        "cold": {
+          "coreRequests": {
+            "n": 5,
+            "min": 3,
+            "p50": 3,
+            "p95": 3,
+            "max": 3
+          },
+          "coreBodyBytes": {
+            "n": 5,
+            "min": 18813487,
+            "p50": 18813487,
+            "p95": 18813487,
+            "max": 18813487
+          },
+          "coreResponseHeaderBytes": {
+            "n": 5,
+            "min": 927,
+            "p50": 927,
+            "p95": 927,
+            "max": 927
+          },
+          "successfulStaticBodyBytes": {
+            "n": 5,
+            "min": 18853100,
+            "p50": 18853100,
+            "p95": 18853100,
+            "max": 18853100
+          },
+          "successfulStaticResponseHeaderBytes": {
+            "n": 5,
+            "min": 3910,
+            "p50": 3910,
+            "p95": 3910,
+            "max": 3910
+          }
+        },
+        "cached": {
+          "coreRequests": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "coreBodyBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "coreResponseHeaderBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "successfulStaticBodyBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "successfulStaticResponseHeaderBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "cacheOutcomes": [
+          "no-core-requests",
+          "no-core-requests",
+          "no-core-requests",
+          "no-core-requests",
+          "no-core-requests"
+        ]
+      },
+      "startup": {
+        "cold": {
+          "preloadMs": {
+            "n": 5,
+            "min": 558.0999999996275,
+            "p50": 603.5999999996275,
+            "p95": 608.2999999998137,
+            "max": 608.2999999998137
+          },
+          "compileMs": {
+            "n": 5,
+            "min": 1200.2999999998137,
+            "p50": 1222.7999999998137,
+            "p95": 1270.7999999998137,
+            "max": 1270.7999999998137
+          },
+          "decodeMs": {
+            "n": 5,
+            "min": 4.400000000372529,
+            "p50": 4.599999999627471,
+            "p95": 4.7000000001862645,
+            "max": 4.7000000001862645
+          }
+        },
+        "cachedNewWorker": {
+          "preloadMs": {
+            "n": 5,
+            "min": 391.29999999981374,
+            "p50": 404.3999999994412,
+            "p95": 427.29999999981374,
+            "max": 427.29999999981374
+          },
+          "compileMs": {
+            "n": 5,
+            "min": 1156.1000000005588,
+            "p50": 1192.7999999998137,
+            "p95": 1217.2000000001863,
+            "max": 1217.2000000001863
+          },
+          "decodeMs": {
+            "n": 5,
+            "min": 2.900000000372529,
+            "p50": 2.900000000372529,
+            "p95": 3,
+            "max": 3
+          }
+        }
+      },
+      "warm": {
+        "monody": {
+          "compile": {
+            "n": 30,
+            "min": 537.9000000003725,
+            "p50": 587.2999999998137,
+            "p95": 621.5999999996275,
+            "max": 634.6999999992549
+          },
+          "firstSvgReady": {
+            "n": 30,
+            "min": 549.2999999998137,
+            "p50": 596.1000000005588,
+            "p95": 630.4000000003725,
+            "max": 642.0999999996275
+          }
+        },
+        "quartet": {
+          "compile": {
+            "n": 30,
+            "min": 618.2000000001863,
+            "p50": 643.0999999996275,
+            "p95": 676.7999999998137,
+            "max": 700.3000000007451
+          },
+          "firstSvgReady": {
+            "n": 30,
+            "min": 626,
+            "p50": 652.2000000001863,
+            "p95": 697.5999999996275,
+            "max": 716
+          }
+        }
+      }
+    },
+    "memory-128": {
+      "build": "PASS",
+      "corpus": "PASS",
+      "browser": "PASS",
+      "eligibility": "MEASURED_DESKTOP_NO_NEW_REGRESSION",
+      "assetBytes": {
+        "raw": 31410396,
+        "gzipEstimate": 20679269,
+        "expandedRuntime": 70333269
+      },
+      "linkMs": 17127,
+      "strictNativeParity": "FAIL",
+      "allocatedLinearMemory": {
+        "initial": {
+          "n": 30,
+          "min": 134217728,
+          "p50": 134217728,
+          "p95": 134217728,
+          "max": 134217728
+        },
+        "peak": {
+          "n": 30,
+          "min": 134217728,
+          "p50": 134217728,
+          "p95": 134217728,
+          "max": 134217728
+        }
+      },
+      "profileSamples": [
+        {
+          "scenario": "preload",
+          "elapsedMs": 278.5,
+          "samples": [
+            {
+              "phase": "wasm",
+              "readVerifyMs": 55.60000000055879,
+              "compileMs": 20,
+              "bytes": 15254756
+            },
+            {
+              "phase": "runtime",
+              "readVerifyMs": 31.700000000186265,
+              "unpackValidateMs": 156.40000000037253,
+              "packedBytes": 15966399,
+              "expandedBytes": 70333269
+            },
+            {
+              "phase": "glue",
+              "readVerifyImportMs": 7.7000000001862645
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 0,
+          "elapsedMs": 1120.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 69.79999999981374,
+              "fsSetupMs": 54.200000000186265,
+              "mainMs": 1050.1000000005588,
+              "extractMs": 0.19999999925494194,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 1,
+          "elapsedMs": 531.7000000001863,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 54.200000000186265,
+              "fsSetupMs": 47.59999999962747,
+              "mainMs": 477.20000000018626,
+              "extractMs": 0.2999999998137355,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 2,
+          "elapsedMs": 515.2999999998137,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 66.3999999994412,
+              "fsSetupMs": 62.5,
+              "mainMs": 448.70000000018626,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 3,
+          "elapsedMs": 511.69999999925494,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 52.19999999925494,
+              "fsSetupMs": 48.700000000186265,
+              "mainMs": 459.40000000037253,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 4,
+          "elapsedMs": 539,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 76.09999999962747,
+              "fsSetupMs": 72.40000000037253,
+              "mainMs": 462.70000000018626,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 5,
+          "elapsedMs": 546.9000000003725,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 53.299999999813735,
+              "fsSetupMs": 50.40000000037253,
+              "mainMs": 493.40000000037253,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 6,
+          "elapsedMs": 498.79999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 58.799999999813735,
+              "fsSetupMs": 56.200000000186265,
+              "mainMs": 439.79999999981374,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 7,
+          "elapsedMs": 498.79999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 50,
+              "fsSetupMs": 47.69999999925494,
+              "mainMs": 448.59999999962747,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 8,
+          "elapsedMs": 492,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 52.89999999944121,
+              "fsSetupMs": 50.5,
+              "mainMs": 439.1000000005588,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 9,
+          "elapsedMs": 492.70000000018626,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 44.90000000037253,
+              "fsSetupMs": 42.59999999962747,
+              "mainMs": 447.59999999962747,
+              "extractMs": 0.10000000055879354,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 10,
+          "elapsedMs": 493.29999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 46.90000000037253,
+              "fsSetupMs": 43.700000000186265,
+              "mainMs": 446.3999999994412,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 11,
+          "elapsedMs": 535.9000000003725,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 48.799999999813735,
+              "fsSetupMs": 45.39999999944121,
+              "mainMs": 486.90000000037253,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 12,
+          "elapsedMs": 547.2999999998137,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 104.59999999962747,
+              "fsSetupMs": 79.29999999981374,
+              "mainMs": 442.6000000005588,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 13,
+          "elapsedMs": 512.6000000005588,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 46.30000000074506,
+              "fsSetupMs": 44,
+              "mainMs": 466.19999999925494,
+              "extractMs": 0.10000000055879354,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 14,
+          "elapsedMs": 482.29999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42.40000000037253,
+              "fsSetupMs": 40.09999999962747,
+              "mainMs": 439.8999999994412,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 15,
+          "elapsedMs": 506.29999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 71.70000000018626,
+              "fsSetupMs": 69.3999999994412,
+              "mainMs": 434.59999999962747,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 16,
+          "elapsedMs": 490.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 52.200000000186265,
+              "fsSetupMs": 50.09999999962747,
+              "mainMs": 438.20000000018626,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 17,
+          "elapsedMs": 537.3999999994412,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 57.799999999813735,
+              "fsSetupMs": 55.700000000186265,
+              "mainMs": 479.5,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 18,
+          "elapsedMs": 557.8000000007451,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 58.30000000074506,
+              "fsSetupMs": 55.200000000186265,
+              "mainMs": 499.3999999994412,
+              "extractMs": 0.10000000055879354,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 19,
+          "elapsedMs": 490.09999999962747,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 46.69999999925494,
+              "fsSetupMs": 44.09999999962747,
+              "mainMs": 443.20000000018626,
+              "extractMs": 0.10000000055879354,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 20,
+          "elapsedMs": 474.79999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 46.700000000186265,
+              "fsSetupMs": 43.700000000186265,
+              "mainMs": 427.8999999994412,
+              "extractMs": 0.10000000055879354,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 21,
+          "elapsedMs": 478.29999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 46.799999999813735,
+              "fsSetupMs": 43.700000000186265,
+              "mainMs": 431.3999999994412,
+              "extractMs": 0.10000000055879354,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 22,
+          "elapsedMs": 533,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 87.79999999981374,
+              "fsSetupMs": 85.1000000005588,
+              "mainMs": 445.1000000005588,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 23,
+          "elapsedMs": 491.40000000037253,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 41.5,
+              "fsSetupMs": 39.19999999925494,
+              "mainMs": 449.79999999981374,
+              "extractMs": 0.10000000055879354,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 24,
+          "elapsedMs": 543.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 66,
+              "fsSetupMs": 43.5,
+              "mainMs": 477.40000000037253,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 25,
+          "elapsedMs": 525.7999999998137,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 79.79999999981374,
+              "fsSetupMs": 77.3999999994412,
+              "mainMs": 445.8999999994412,
+              "extractMs": 0.10000000055879354,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 26,
+          "elapsedMs": 495.59999999962747,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 46.39999999944121,
+              "fsSetupMs": 44.10000000055879,
+              "mainMs": 449.1000000005588,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 27,
+          "elapsedMs": 521.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 60.90000000037253,
+              "fsSetupMs": 58,
+              "mainMs": 460.59999999962747,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 28,
+          "elapsedMs": 507.20000000018626,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 53.10000000055879,
+              "fsSetupMs": 50.5,
+              "mainMs": 454.09999999962747,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 29,
+          "elapsedMs": 513.3000000007451,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 52.700000000186265,
+              "fsSetupMs": 50.30000000074506,
+              "mainMs": 460.40000000037253,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        }
+      ],
+      "stress": {
+        "n": 1000,
+        "min": 425.3999999994412,
+        "p50": 478.59999999962747,
+        "p95": 517.0999999996275,
+        "max": 575.2000000001863
+      },
+      "brotliActualHTTP": {
+        "cold": {
+          "coreRequests": {
+            "n": 5,
+            "min": 3,
+            "p50": 3,
+            "p95": 3,
+            "max": 3
+          },
+          "coreBodyBytes": {
+            "n": 5,
+            "min": 19278828,
+            "p50": 19278828,
+            "p95": 19278828,
+            "max": 19278828
+          },
+          "coreResponseHeaderBytes": {
+            "n": 5,
+            "min": 927,
+            "p50": 927,
+            "p95": 927,
+            "max": 927
+          },
+          "successfulStaticBodyBytes": {
+            "n": 5,
+            "min": 19318441,
+            "p50": 19318441,
+            "p95": 19318441,
+            "max": 19318441
+          },
+          "successfulStaticResponseHeaderBytes": {
+            "n": 5,
+            "min": 3910,
+            "p50": 3910,
+            "p95": 3910,
+            "max": 3910
+          }
+        },
+        "cached": {
+          "coreRequests": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "coreBodyBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "coreResponseHeaderBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "successfulStaticBodyBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "successfulStaticResponseHeaderBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "cacheOutcomes": [
+          "no-core-requests",
+          "no-core-requests",
+          "no-core-requests",
+          "no-core-requests",
+          "no-core-requests"
+        ]
+      },
+      "startup": {
+        "cold": {
+          "preloadMs": {
+            "n": 5,
+            "min": 559.1999999992549,
+            "p50": 573.4000000003725,
+            "p95": 587.2999999998137,
+            "max": 587.2999999998137
+          },
+          "compileMs": {
+            "n": 5,
+            "min": 1264.5999999996275,
+            "p50": 1274.8999999994412,
+            "p95": 1289.2999999998137,
+            "max": 1289.2999999998137
+          },
+          "decodeMs": {
+            "n": 5,
+            "min": 5,
+            "p50": 5.699999999254942,
+            "p95": 6.300000000745058,
+            "max": 6.300000000745058
+          }
+        },
+        "cachedNewWorker": {
+          "preloadMs": {
+            "n": 5,
+            "min": 397.5,
+            "p50": 405.5,
+            "p95": 410.70000000018626,
+            "max": 410.70000000018626
+          },
+          "compileMs": {
+            "n": 5,
+            "min": 1202.3999999994412,
+            "p50": 1221.7999999998137,
+            "p95": 1232.300000000745,
+            "max": 1232.300000000745
+          },
+          "decodeMs": {
+            "n": 5,
+            "min": 3.7000000001862645,
+            "p50": 4,
+            "p95": 5,
+            "max": 5
+          }
+        }
+      },
+      "warm": {
+        "monody": {
+          "compile": {
+            "n": 30,
+            "min": 546.2999999998137,
+            "p50": 606,
+            "p95": 648.7999999998137,
+            "max": 649.2999999998137
+          },
+          "firstSvgReady": {
+            "n": 30,
+            "min": 550.2999999998137,
+            "p50": 611.1000000005588,
+            "p95": 652.7999999998137,
+            "max": 655.5
+          }
+        },
+        "quartet": {
+          "compile": {
+            "n": 30,
+            "min": 607,
+            "p50": 643.4000000003725,
+            "p95": 665.4000000003725,
+            "max": 667.2999999998137
+          },
+          "firstSvgReady": {
+            "n": 30,
+            "min": 613.7999999998137,
+            "p50": 650,
+            "p95": 678.1999999992549,
+            "max": 682.2000000001863
+          }
+        }
+      }
+    },
+    "oz-memory-128": {
+      "build": "PASS",
+      "corpus": "PASS",
+      "browser": "PASS",
+      "eligibility": "MEASURED_DESKTOP_NO_NEW_REGRESSION",
+      "assetBytes": {
+        "raw": 29765535,
+        "gzipEstimate": 19919846,
+        "expandedRuntime": 70333269
+      },
+      "linkMs": 24337,
+      "strictNativeParity": "FAIL",
+      "allocatedLinearMemory": {
+        "initial": {
+          "n": 30,
+          "min": 134217728,
+          "p50": 134217728,
+          "p95": 134217728,
+          "max": 134217728
+        },
+        "peak": {
+          "n": 30,
+          "min": 134217728,
+          "p50": 134217728,
+          "p95": 134217728,
+          "max": 134217728
+        }
+      },
+      "profileSamples": [
+        {
+          "scenario": "preload",
+          "elapsedMs": 276.8999999994412,
+          "samples": [
+            {
+              "phase": "wasm",
+              "readVerifyMs": 50.40000000037253,
+              "compileMs": 18.799999999813735,
+              "bytes": 13612661
+            },
+            {
+              "phase": "runtime",
+              "readVerifyMs": 32.19999999925494,
+              "unpackValidateMs": 165,
+              "packedBytes": 15966399,
+              "expandedBytes": 70333269
+            },
+            {
+              "phase": "glue",
+              "readVerifyImportMs": 6.7000000001862645
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 0,
+          "elapsedMs": 1094.2999999998137,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 79,
+              "fsSetupMs": 65.5,
+              "mainMs": 1014.7000000001863,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 1,
+          "elapsedMs": 546,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 53,
+              "fsSetupMs": 47.799999999813735,
+              "mainMs": 492.79999999981374,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 2,
+          "elapsedMs": 494.70000000018626,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 53.700000000186265,
+              "fsSetupMs": 49.700000000186265,
+              "mainMs": 440.79999999981374,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 3,
+          "elapsedMs": 495.29999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 49.299999999813735,
+              "fsSetupMs": 45.39999999944121,
+              "mainMs": 445.80000000074506,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 4,
+          "elapsedMs": 505.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 52.299999999813735,
+              "fsSetupMs": 48.90000000037253,
+              "mainMs": 453.09999999962747,
+              "extractMs": 0.10000000055879354,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 5,
+          "elapsedMs": 515.9000000003725,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 55.40000000037253,
+              "fsSetupMs": 52.09999999962747,
+              "mainMs": 460.29999999981374,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 6,
+          "elapsedMs": 529.5999999996275,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 68.5,
+              "fsSetupMs": 62.200000000186265,
+              "mainMs": 460.79999999981374,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 7,
+          "elapsedMs": 495.59999999962747,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 50.59999999962747,
+              "fsSetupMs": 48.09999999962747,
+              "mainMs": 444.90000000037253,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 8,
+          "elapsedMs": 485.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 53.59999999962747,
+              "fsSetupMs": 51.10000000055879,
+              "mainMs": 431.79999999981374,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 9,
+          "elapsedMs": 480.1000000005588,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 52.200000000186265,
+              "fsSetupMs": 49.30000000074506,
+              "mainMs": 427.90000000037253,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 10,
+          "elapsedMs": 488.09999999962747,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 52.89999999944121,
+              "fsSetupMs": 50.200000000186265,
+              "mainMs": 435,
+              "extractMs": 0.10000000055879354,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 11,
+          "elapsedMs": 468.20000000018626,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 43.10000000055879,
+              "fsSetupMs": 40.700000000186265,
+              "mainMs": 425.09999999962747,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 12,
+          "elapsedMs": 454.59999999962747,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 45.299999999813735,
+              "fsSetupMs": 41.89999999944121,
+              "mainMs": 409.20000000018626,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 13,
+          "elapsedMs": 462.69999999925494,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 42.39999999944121,
+              "fsSetupMs": 39.200000000186265,
+              "mainMs": 420.20000000018626,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 14,
+          "elapsedMs": 491.8999999994412,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 82,
+              "fsSetupMs": 78.79999999981374,
+              "mainMs": 409.79999999981374,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 15,
+          "elapsedMs": 471.79999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 44.799999999813735,
+              "fsSetupMs": 42.5,
+              "mainMs": 426.79999999981374,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 16,
+          "elapsedMs": 456.40000000037253,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 41.5,
+              "fsSetupMs": 39.200000000186265,
+              "mainMs": 414.80000000074506,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 17,
+          "elapsedMs": 535.1000000005588,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 76.5,
+              "fsSetupMs": 74.09999999962747,
+              "mainMs": 458.5,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 18,
+          "elapsedMs": 619.6000000005588,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 51.90000000037253,
+              "fsSetupMs": 49,
+              "mainMs": 567.5,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 19,
+          "elapsedMs": 523.7000000001863,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 67,
+              "fsSetupMs": 63.39999999944121,
+              "mainMs": 456.59999999962747,
+              "extractMs": 0.10000000055879354,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 20,
+          "elapsedMs": 487.3999999994412,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 53,
+              "fsSetupMs": 50.5,
+              "mainMs": 434.29999999981374,
+              "extractMs": 0,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 21,
+          "elapsedMs": 499.59999999962747,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 53.90000000037253,
+              "fsSetupMs": 51.39999999944121,
+              "mainMs": 445.59999999962747,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 22,
+          "elapsedMs": 491.70000000018626,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 54.5,
+              "fsSetupMs": 51.89999999944121,
+              "mainMs": 437.1000000005588,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 23,
+          "elapsedMs": 508.59999999962747,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 59.299999999813735,
+              "fsSetupMs": 56.799999999813735,
+              "mainMs": 449.20000000018626,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 24,
+          "elapsedMs": 487.40000000037253,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 51.299999999813735,
+              "fsSetupMs": 48.700000000186265,
+              "mainMs": 436,
+              "extractMs": 0.10000000055879354,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 25,
+          "elapsedMs": 503.79999999981374,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 64.59999999962747,
+              "fsSetupMs": 62.10000000055879,
+              "mainMs": 439.1000000005588,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 26,
+          "elapsedMs": 476.90000000037253,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 43.700000000186265,
+              "fsSetupMs": 41.299999999813735,
+              "mainMs": 433,
+              "extractMs": 0.20000000018626451,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 27,
+          "elapsedMs": 494.5,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 63.200000000186265,
+              "fsSetupMs": 60.299999999813735,
+              "mainMs": 431.20000000018626,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 28,
+          "elapsedMs": 497.09999999962747,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 53.39999999944121,
+              "fsSetupMs": 51,
+              "mainMs": 443.6000000005588,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        },
+        {
+          "scenario": "warm",
+          "trial": 29,
+          "elapsedMs": 489.90000000037253,
+          "samples": [
+            {
+              "phase": "pass",
+              "format": "svg",
+              "instantiateAndSetupMs": 53,
+              "fsSetupMs": 50.40000000037253,
+              "mainMs": 436.70000000018626,
+              "extractMs": 0.09999999962747097,
+              "initialLinearBytes": 134217728,
+              "finalLinearBytes": 134217728
+            }
+          ]
+        }
+      ],
+      "stress": {
+        "n": 1000,
+        "min": 431.70000000018626,
+        "p50": 472.69999999925494,
+        "p95": 548,
+        "max": 668.1999999992549
+      },
+      "brotliActualHTTP": {
+        "cold": {
+          "coreRequests": {
+            "n": 5,
+            "min": 3,
+            "p50": 3,
+            "p95": 3,
+            "max": 3
+          },
+          "coreBodyBytes": {
+            "n": 5,
+            "min": 18816835,
+            "p50": 18816835,
+            "p95": 18816835,
+            "max": 18816835
+          },
+          "coreResponseHeaderBytes": {
+            "n": 5,
+            "min": 927,
+            "p50": 927,
+            "p95": 927,
+            "max": 927
+          },
+          "successfulStaticBodyBytes": {
+            "n": 5,
+            "min": 18856448,
+            "p50": 18856448,
+            "p95": 18856448,
+            "max": 18856448
+          },
+          "successfulStaticResponseHeaderBytes": {
+            "n": 5,
+            "min": 3910,
+            "p50": 3910,
+            "p95": 3910,
+            "max": 3910
+          }
+        },
+        "cached": {
+          "coreRequests": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "coreBodyBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "coreResponseHeaderBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "successfulStaticBodyBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "successfulStaticResponseHeaderBytes": {
+            "n": 5,
+            "min": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        "cacheOutcomes": [
+          "no-core-requests",
+          "no-core-requests",
+          "no-core-requests",
+          "no-core-requests",
+          "no-core-requests"
+        ]
+      },
+      "startup": {
+        "cold": {
+          "preloadMs": {
+            "n": 5,
+            "min": 585.2999999998137,
+            "p50": 597.3999999994412,
+            "p95": 603.2999999998137,
+            "max": 603.2999999998137
+          },
+          "compileMs": {
+            "n": 5,
+            "min": 1138.3999999994412,
+            "p50": 1187.2000000001863,
+            "p95": 1198,
+            "max": 1198
+          },
+          "decodeMs": {
+            "n": 5,
+            "min": 4.2000000001862645,
+            "p50": 4.300000000745058,
+            "p95": 4.5,
+            "max": 4.5
+          }
+        },
+        "cachedNewWorker": {
+          "preloadMs": {
+            "n": 5,
+            "min": 373.29999999981374,
+            "p50": 388.79999999981374,
+            "p95": 439.29999999981374,
+            "max": 439.29999999981374
+          },
+          "compileMs": {
+            "n": 5,
+            "min": 1127.800000000745,
+            "p50": 1151.300000000745,
+            "p95": 1177.7999999998137,
+            "max": 1177.7999999998137
+          },
+          "decodeMs": {
+            "n": 5,
+            "min": 2.7999999998137355,
+            "p50": 2.7999999998137355,
+            "p95": 3,
+            "max": 3
+          }
+        }
+      },
+      "warm": {
+        "monody": {
+          "compile": {
+            "n": 30,
+            "min": 554.3999999994412,
+            "p50": 593.7000000001863,
+            "p95": 639.0999999996275,
+            "max": 643.6000000005588
+          },
+          "firstSvgReady": {
+            "n": 30,
+            "min": 557.3999999994412,
+            "p50": 599,
+            "p95": 643.5999999996275,
+            "max": 658.1000000005588
+          }
+        },
+        "quartet": {
+          "compile": {
+            "n": 30,
+            "min": 605.1999999992549,
+            "p50": 640.5,
+            "p95": 670.5,
+            "max": 689.1000000005588
+          },
+          "firstSvgReady": {
+            "n": 30,
+            "min": 614.1999999992549,
+            "p50": 649.7999999998137,
+            "p95": 675.8999999994412,
+            "max": 693.1000000005588
+          }
+        }
+      }
+    }
+  },
+  "paretoFrontier": [
+    "baseline",
+    "link-oz",
+    "memory-128",
+    "oz-memory-128"
+  ],
+  "releaseProfile": "baseline (unchanged; no automated promotion)",
+  "strictNativeParity": "FAIL",
+  "mobileMemory": "NOT RUN (no physical mobile device; desktop allocated linear memory only)",
+  "decision": "Human review required: compare raw trials/variability and native discrepancies; no release promotion from CI."
+}

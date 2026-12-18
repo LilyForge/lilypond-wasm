@@ -1,0 +1,8243 @@
+{
+  "capabilities": {
+    "acceptInsecureCerts": false,
+    "browserName": "chrome",
+    "browserVersion": "158.0.8127.88",
+    "chrome": {
+      "chromedriverVersion": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+      "userDataDir": "/tmp/org.chromium.Chromium.scoped_dir.9gtJTP"
+    },
+    "fedcm:accounts": true,
+    "goog:chromeOptions": {
+      "debuggerAddress": "localhost:38609"
+    },
+    "goog:processID": 154083,
+    "networkConnectionEnabled": false,
+    "pageLoadStrategy": "normal",
+    "platformName": "linux",
+    "proxy": {},
+    "setWindowRect": true,
+    "strictFileInteractability": false,
+    "timeouts": {
+      "implicit": 0,
+      "pageLoad": 300000,
+      "script": 30000
+    },
+    "unhandledPromptBehavior": "dismiss and notify",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "webauthn:extension:cmtgKey": true,
+    "webauthn:extension:credBlob": true,
+    "webauthn:extension:largeBlob": true,
+    "webauthn:extension:minPinLength": true,
+    "webauthn:extension:prf": true,
+    "webauthn:virtualAuthenticators": true
+  },
+  "result": {
+    "status": "PASS",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "trials": [
+      {
+        "profile": "baseline",
+        "scenario": "new-worker-preload",
+        "round": 0,
+        "ms": 358
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 1303,
+        "readyMs": 1309.6999999997206,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 665.8000000002794,
+        "readyMs": 669.2000000006519,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 663.8999999999069,
+        "readyMs": 667.0999999996275,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 644.8999999999069,
+        "readyMs": 648.2000000001863,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 629.5,
+        "readyMs": 632.6999999997206,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 637.3999999999069,
+        "readyMs": 656.8000000002794,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 605.5,
+        "readyMs": 609.2000000001863,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 602.3999999999069,
+        "readyMs": 605.7999999998137,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 612.2000000001863,
+        "readyMs": 617.0000000004657,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 646.7999999998137,
+        "readyMs": 656.0999999996275,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 618.9000000003725,
+        "readyMs": 627.3000000007451,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 612.7999999998137,
+        "readyMs": 620.9999999995343,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 613.9000000003725,
+        "readyMs": 620.8000000002794,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 617.2000000001863,
+        "readyMs": 624.8999999999069,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 625.1000000000931,
+        "readyMs": 632.6000000000931,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 687.2999999998137,
+        "readyMs": 698.6999999997206,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 711.5,
+        "readyMs": 723.8999999999069,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 748.1000000000931,
+        "readyMs": 757.6000000000931,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 669.7999999998137,
+        "readyMs": 677.5,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 684.6999999997206,
+        "readyMs": 693,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 679.1999999997206,
+        "readyMs": 686.7999999998137,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 681.7000000001863,
+        "readyMs": 688.9000000003725,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 680.3999999999069,
+        "readyMs": 690.3999999999069,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 675.6999999997206,
+        "readyMs": 685.3999999999069,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 688.6999999997206,
+        "readyMs": 699.1999999997206,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 675.1000000000931,
+        "readyMs": 683.8999999999069,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 677.1000000000931,
+        "readyMs": 686.3999999999069,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 683.2000000001863,
+        "readyMs": 691.8999999999069,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 675.2000000001863,
+        "readyMs": 685.2000000001863,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 681.5,
+        "readyMs": 689.4000000003725,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "oz-memory-128",
+        "scenario": "new-worker-preload",
+        "round": 0,
+        "ms": 314.60000000009313
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 1207.5,
+        "readyMs": 1210.8000000002794,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 653.1999999997206,
+        "readyMs": 656.4999999995343,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 648.3000000002794,
+        "readyMs": 651.6000000000931,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 631.6000000000931,
+        "readyMs": 634.7999999998137,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 619.2000000001863,
+        "readyMs": 622.5,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 646.3999999999069,
+        "readyMs": 656.5,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 614.7999999998137,
+        "readyMs": 618.1999999997206,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 610.3999999999069,
+        "readyMs": 614.2000000001863,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 603.5,
+        "readyMs": 612,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 632.7000000001863,
+        "readyMs": 640.6000000000931,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 634.3999999999069,
+        "readyMs": 641.5999999996275,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 613.4000000003725,
+        "readyMs": 623,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 623.2000000001863,
+        "readyMs": 630.5,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 622.6000000000931,
+        "readyMs": 629.8999999999069,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 624.8000000002794,
+        "readyMs": 631.5000000004657,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 701,
+        "readyMs": 709.2999999998137,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 685.8000000002794,
+        "readyMs": 694.3000000002794,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 675.6000000000931,
+        "readyMs": 686.3000000002794,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 673.2999999998137,
+        "readyMs": 680.9999999995343,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 671.3999999999069,
+        "readyMs": 680.3999999999069,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 671.5,
+        "readyMs": 679.1999999997206,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 670,
+        "readyMs": 679.1000000000931,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 672.2999999998137,
+        "readyMs": 679.8999999999069,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 669.6000000000931,
+        "readyMs": 678.3999999999069,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 677.8999999999069,
+        "readyMs": 687.5999999996275,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 671.2000000001863,
+        "readyMs": 680.3000000002794,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 668.5999999996275,
+        "readyMs": 676.4999999995343,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 663.8000000002794,
+        "readyMs": 672.8999999999069,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 666.6000000000931,
+        "readyMs": 677.2999999998137,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 0,
+        "scenario": "warm",
+        "ms": 670.8000000002794,
+        "readyMs": 679.7000000001863,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "scenario": "new-worker-preload",
+        "round": 1,
+        "ms": 293.09999999962747
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 1212.9000000003725,
+        "readyMs": 1216.0000000004657,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 659.8999999999069,
+        "readyMs": 663.2000000001863,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 652.6999999997206,
+        "readyMs": 655.8999999994412,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 634.1000000000931,
+        "readyMs": 637.2000000001863,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 650.8999999999069,
+        "readyMs": 654,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 633.1999999997206,
+        "readyMs": 636.5,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 626.5,
+        "readyMs": 629.7000000001863,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 657.3999999999069,
+        "readyMs": 663.5,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 625.1999999997206,
+        "readyMs": 629.6999999997206,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 638.1000000000931,
+        "readyMs": 645.3999999999069,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 636.7000000001863,
+        "readyMs": 641.2999999998137,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 623.9000000003725,
+        "readyMs": 631.4000000003725,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 639.3000000002794,
+        "readyMs": 648.3000000002794,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 623.5,
+        "readyMs": 631.5,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 630.4000000003725,
+        "readyMs": 637.8000000007451,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 692.6000000000931,
+        "readyMs": 701.7000000001863,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 681.8999999999069,
+        "readyMs": 689.7999999998137,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 680.7000000001863,
+        "readyMs": 689.6000000000931,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 672.1999999997206,
+        "readyMs": 680.1999999997206,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 673.7000000001863,
+        "readyMs": 681.7000000001863,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 685.5999999996275,
+        "readyMs": 695.1999999997206,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 682.2999999998137,
+        "readyMs": 689.9999999995343,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 677.9000000003725,
+        "readyMs": 691.0000000004657,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 679.8999999999069,
+        "readyMs": 689.8000000002794,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 682.8999999999069,
+        "readyMs": 691.6999999997206,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 683.7999999998137,
+        "readyMs": 693.1999999997206,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 740.5,
+        "readyMs": 750.3999999999069,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 694.8000000002794,
+        "readyMs": 701.6000000005588,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 699.1000000000931,
+        "readyMs": 707.8000000002794,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 689.7999999998137,
+        "readyMs": 696.8999999999069,
+        "linearBytes": 134217728
+      },
+      {
+        "profile": "baseline",
+        "scenario": "new-worker-preload",
+        "round": 1,
+        "ms": 299.59999999962747
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 1264.2000000001863,
+        "readyMs": 1268.8999999999069,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 677.1000000000931,
+        "readyMs": 680.5,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 682.3999999999069,
+        "readyMs": 685.7999999998137,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 642.6000000000931,
+        "readyMs": 645.7999999998137,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 635.6000000000931,
+        "readyMs": 639,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 651.5,
+        "readyMs": 664.2000000001863,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 625,
+        "readyMs": 628.5999999996275,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 616.2000000001863,
+        "readyMs": 620.4000000003725,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 642.6999999997206,
+        "readyMs": 651.5999999996275,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 633.1000000000931,
+        "readyMs": 643.6000000000931,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 629.7999999998137,
+        "readyMs": 636.6999999997206,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 624.1999999997206,
+        "readyMs": 629.5999999996275,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 635.8000000002794,
+        "readyMs": 644.2000000001863,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 628.7999999998137,
+        "readyMs": 637.6000000000931,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 624.8999999999069,
+        "readyMs": 634.3999999999069,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 695.5,
+        "readyMs": 704.9000000003725,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 686.5999999996275,
+        "readyMs": 699.0999999996275,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 679,
+        "readyMs": 687.3000000002794,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 674.2999999998137,
+        "readyMs": 682.5999999996275,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 691.8000000002794,
+        "readyMs": 700.8999999999069,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 684.6000000000931,
+        "readyMs": 693.2000000001863,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 675.5999999996275,
+        "readyMs": 684.6999999997206,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 678.5999999996275,
+        "readyMs": 687.5999999996275,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 678.3000000002794,
+        "readyMs": 687.4000000003725,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 698.3000000002794,
+        "readyMs": 708.7000000006519,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 676.2999999998137,
+        "readyMs": 686.0999999996275,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 675.5,
+        "readyMs": 684.5,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 685,
+        "readyMs": 692.8999999999069,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 670.2000000001863,
+        "readyMs": 680.2000000001863,
+        "linearBytes": 268435456
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "round": 1,
+        "scenario": "warm",
+        "ms": 676.1000000000931,
+        "readyMs": 684,
+        "linearBytes": 268435456
+      }
+    ],
+    "checks": [
+      {
+        "test": "fresh A/B/A, project switch, option, syntax/log limit, timeout",
+        "status": "PASS",
+        "recoveryMs": 905.1999999997206
+      },
+      {
+        "test": "hard preemption, suspension and full replay",
+        "status": "PASS",
+        "recoveryMs": 900.7999999998137
+      }
+    ],
+    "stress": [
+      {
+        "i": 0,
+        "fixture": "quartet",
+        "ms": 723.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 1,
+        "fixture": "monody",
+        "ms": 669.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 2,
+        "fixture": "monody",
+        "ms": 607.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 3,
+        "fixture": "monody",
+        "ms": 636,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 4,
+        "fixture": "monody",
+        "ms": 624.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 5,
+        "fixture": "monody",
+        "ms": 602.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 6,
+        "fixture": "monody",
+        "ms": 665.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 7,
+        "fixture": "monody",
+        "ms": 621.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 8,
+        "fixture": "monody",
+        "ms": 604.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 9,
+        "fixture": "monody",
+        "ms": 598.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 10,
+        "fixture": "quartet",
+        "ms": 682,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 11,
+        "fixture": "monody",
+        "ms": 606.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 12,
+        "fixture": "monody",
+        "ms": 604.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 13,
+        "fixture": "monody",
+        "ms": 606.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 14,
+        "fixture": "monody",
+        "ms": 611,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 15,
+        "fixture": "monody",
+        "ms": 602.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 16,
+        "fixture": "monody",
+        "ms": 608.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 17,
+        "fixture": "monody",
+        "ms": 630.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 18,
+        "fixture": "monody",
+        "ms": 614.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 19,
+        "fixture": "monody",
+        "ms": 603.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 20,
+        "fixture": "quartet",
+        "ms": 652.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 21,
+        "fixture": "monody",
+        "ms": 604.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 22,
+        "fixture": "monody",
+        "ms": 626.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 23,
+        "fixture": "monody",
+        "ms": 608,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 24,
+        "fixture": "monody",
+        "ms": 597.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 25,
+        "fixture": "monody",
+        "ms": 596.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 26,
+        "fixture": "monody",
+        "ms": 620.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 27,
+        "fixture": "monody",
+        "ms": 617.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 28,
+        "fixture": "monody",
+        "ms": 601.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 29,
+        "fixture": "monody",
+        "ms": 598.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 30,
+        "fixture": "quartet",
+        "ms": 649.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 31,
+        "fixture": "monody",
+        "ms": 596.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 32,
+        "fixture": "monody",
+        "ms": 621.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 33,
+        "fixture": "monody",
+        "ms": 601.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 34,
+        "fixture": "monody",
+        "ms": 594.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 35,
+        "fixture": "monody",
+        "ms": 593.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 36,
+        "fixture": "monody",
+        "ms": 594.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 37,
+        "fixture": "monody",
+        "ms": 615.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 38,
+        "fixture": "monody",
+        "ms": 604,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 39,
+        "fixture": "monody",
+        "ms": 600,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 40,
+        "fixture": "quartet",
+        "ms": 646.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 41,
+        "fixture": "monody",
+        "ms": 597.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 42,
+        "fixture": "monody",
+        "ms": 626.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 43,
+        "fixture": "monody",
+        "ms": 600.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 44,
+        "fixture": "monody",
+        "ms": 590.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 45,
+        "fixture": "monody",
+        "ms": 589.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 46,
+        "fixture": "monody",
+        "ms": 592.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 47,
+        "fixture": "monody",
+        "ms": 627.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 48,
+        "fixture": "monody",
+        "ms": 605.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 49,
+        "fixture": "monody",
+        "ms": 1495.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 50,
+        "fixture": "quartet",
+        "ms": 740.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 51,
+        "fixture": "monody",
+        "ms": 637.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 52,
+        "fixture": "monody",
+        "ms": 658,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 53,
+        "fixture": "monody",
+        "ms": 638.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 54,
+        "fixture": "monody",
+        "ms": 619.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 55,
+        "fixture": "monody",
+        "ms": 629.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 56,
+        "fixture": "monody",
+        "ms": 629.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 57,
+        "fixture": "monody",
+        "ms": 625.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 58,
+        "fixture": "monody",
+        "ms": 638.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 59,
+        "fixture": "monody",
+        "ms": 613,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 60,
+        "fixture": "quartet",
+        "ms": 662.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 61,
+        "fixture": "monody",
+        "ms": 605.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 62,
+        "fixture": "monody",
+        "ms": 595.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 63,
+        "fixture": "monody",
+        "ms": 633,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 64,
+        "fixture": "monody",
+        "ms": 608.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 65,
+        "fixture": "monody",
+        "ms": 599,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 66,
+        "fixture": "monody",
+        "ms": 602.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 67,
+        "fixture": "monody",
+        "ms": 611.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 68,
+        "fixture": "monody",
+        "ms": 627.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 69,
+        "fixture": "monody",
+        "ms": 622.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 70,
+        "fixture": "quartet",
+        "ms": 661.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 71,
+        "fixture": "monody",
+        "ms": 599.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 72,
+        "fixture": "monody",
+        "ms": 608,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 73,
+        "fixture": "monody",
+        "ms": 614.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 74,
+        "fixture": "monody",
+        "ms": 602.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 75,
+        "fixture": "monody",
+        "ms": 596,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 76,
+        "fixture": "monody",
+        "ms": 627,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 77,
+        "fixture": "monody",
+        "ms": 621.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 78,
+        "fixture": "monody",
+        "ms": 612.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 79,
+        "fixture": "monody",
+        "ms": 608.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 80,
+        "fixture": "quartet",
+        "ms": 697.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 81,
+        "fixture": "monody",
+        "ms": 607.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 82,
+        "fixture": "monody",
+        "ms": 613.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 83,
+        "fixture": "monody",
+        "ms": 603.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 84,
+        "fixture": "monody",
+        "ms": 609.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 85,
+        "fixture": "monody",
+        "ms": 616.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 86,
+        "fixture": "monody",
+        "ms": 606.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 87,
+        "fixture": "monody",
+        "ms": 597.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 88,
+        "fixture": "monody",
+        "ms": 608.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 89,
+        "fixture": "monody",
+        "ms": 606.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 90,
+        "fixture": "quartet",
+        "ms": 666.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 91,
+        "fixture": "monody",
+        "ms": 606.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 92,
+        "fixture": "monody",
+        "ms": 605.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 93,
+        "fixture": "monody",
+        "ms": 602.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 94,
+        "fixture": "monody",
+        "ms": 612,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 95,
+        "fixture": "monody",
+        "ms": 604.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 96,
+        "fixture": "monody",
+        "ms": 604.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 97,
+        "fixture": "monody",
+        "ms": 604.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 98,
+        "fixture": "monody",
+        "ms": 602.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 99,
+        "fixture": "monody",
+        "ms": 1494.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 100,
+        "fixture": "quartet",
+        "ms": 722.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 101,
+        "fixture": "monody",
+        "ms": 627.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 102,
+        "fixture": "monody",
+        "ms": 648.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 103,
+        "fixture": "monody",
+        "ms": 627.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 104,
+        "fixture": "monody",
+        "ms": 649,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 105,
+        "fixture": "monody",
+        "ms": 612,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 106,
+        "fixture": "monody",
+        "ms": 603,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 107,
+        "fixture": "monody",
+        "ms": 612.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 108,
+        "fixture": "monody",
+        "ms": 624.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 109,
+        "fixture": "monody",
+        "ms": 620.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 110,
+        "fixture": "quartet",
+        "ms": 671.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 111,
+        "fixture": "monody",
+        "ms": 615.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 112,
+        "fixture": "monody",
+        "ms": 612,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 113,
+        "fixture": "monody",
+        "ms": 603.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 114,
+        "fixture": "monody",
+        "ms": 602.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 115,
+        "fixture": "monody",
+        "ms": 617.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 116,
+        "fixture": "monody",
+        "ms": 611.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 117,
+        "fixture": "monody",
+        "ms": 611.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 118,
+        "fixture": "monody",
+        "ms": 603.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 119,
+        "fixture": "monody",
+        "ms": 600.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 120,
+        "fixture": "quartet",
+        "ms": 696.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 121,
+        "fixture": "monody",
+        "ms": 608.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 122,
+        "fixture": "monody",
+        "ms": 600.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 123,
+        "fixture": "monody",
+        "ms": 613.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 124,
+        "fixture": "monody",
+        "ms": 613.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 125,
+        "fixture": "monody",
+        "ms": 609.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 126,
+        "fixture": "monody",
+        "ms": 599.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 127,
+        "fixture": "monody",
+        "ms": 617.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 128,
+        "fixture": "monody",
+        "ms": 606.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 129,
+        "fixture": "monody",
+        "ms": 599.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 130,
+        "fixture": "quartet",
+        "ms": 717.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 131,
+        "fixture": "monody",
+        "ms": 606.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 132,
+        "fixture": "monody",
+        "ms": 605.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 133,
+        "fixture": "monody",
+        "ms": 606.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 134,
+        "fixture": "monody",
+        "ms": 607,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 135,
+        "fixture": "monody",
+        "ms": 607.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 136,
+        "fixture": "monody",
+        "ms": 597.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 137,
+        "fixture": "monody",
+        "ms": 606.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 138,
+        "fixture": "monody",
+        "ms": 607.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 139,
+        "fixture": "monody",
+        "ms": 601.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 140,
+        "fixture": "quartet",
+        "ms": 666,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 141,
+        "fixture": "monody",
+        "ms": 602.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 142,
+        "fixture": "monody",
+        "ms": 610.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 143,
+        "fixture": "monody",
+        "ms": 611.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 144,
+        "fixture": "monody",
+        "ms": 605.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 145,
+        "fixture": "monody",
+        "ms": 608,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 146,
+        "fixture": "monody",
+        "ms": 601.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 147,
+        "fixture": "monody",
+        "ms": 620.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 148,
+        "fixture": "monody",
+        "ms": 603.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 149,
+        "fixture": "monody",
+        "ms": 1519.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 150,
+        "fixture": "quartet",
+        "ms": 740.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 151,
+        "fixture": "monody",
+        "ms": 637.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 152,
+        "fixture": "monody",
+        "ms": 625.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 153,
+        "fixture": "monody",
+        "ms": 628.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 154,
+        "fixture": "monody",
+        "ms": 630,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 155,
+        "fixture": "monody",
+        "ms": 624.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 156,
+        "fixture": "monody",
+        "ms": 631.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 157,
+        "fixture": "monody",
+        "ms": 613.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 158,
+        "fixture": "monody",
+        "ms": 630.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 159,
+        "fixture": "monody",
+        "ms": 620.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 160,
+        "fixture": "quartet",
+        "ms": 677,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 161,
+        "fixture": "monody",
+        "ms": 617.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 162,
+        "fixture": "monody",
+        "ms": 615.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 163,
+        "fixture": "monody",
+        "ms": 630.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 164,
+        "fixture": "monody",
+        "ms": 621.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 165,
+        "fixture": "monody",
+        "ms": 607.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 166,
+        "fixture": "monody",
+        "ms": 623.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 167,
+        "fixture": "monody",
+        "ms": 621.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 168,
+        "fixture": "monody",
+        "ms": 632.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 169,
+        "fixture": "monody",
+        "ms": 614.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 170,
+        "fixture": "quartet",
+        "ms": 669.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 171,
+        "fixture": "monody",
+        "ms": 624.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 172,
+        "fixture": "monody",
+        "ms": 625.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 173,
+        "fixture": "monody",
+        "ms": 612.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 174,
+        "fixture": "monody",
+        "ms": 617.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 175,
+        "fixture": "monody",
+        "ms": 610,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 176,
+        "fixture": "monody",
+        "ms": 617.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 177,
+        "fixture": "monody",
+        "ms": 620,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 178,
+        "fixture": "monody",
+        "ms": 615.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 179,
+        "fixture": "monody",
+        "ms": 613.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 180,
+        "fixture": "quartet",
+        "ms": 682.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 181,
+        "fixture": "monody",
+        "ms": 615.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 182,
+        "fixture": "monody",
+        "ms": 608.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 183,
+        "fixture": "monody",
+        "ms": 596.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 184,
+        "fixture": "monody",
+        "ms": 628.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 185,
+        "fixture": "monody",
+        "ms": 618.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 186,
+        "fixture": "monody",
+        "ms": 607.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 187,
+        "fixture": "monody",
+        "ms": 603.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 188,
+        "fixture": "monody",
+        "ms": 606.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 189,
+        "fixture": "monody",
+        "ms": 608.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 190,
+        "fixture": "quartet",
+        "ms": 660.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 191,
+        "fixture": "monody",
+        "ms": 598.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 192,
+        "fixture": "monody",
+        "ms": 604.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 193,
+        "fixture": "monody",
+        "ms": 601.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 194,
+        "fixture": "monody",
+        "ms": 596.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 195,
+        "fixture": "monody",
+        "ms": 607.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 196,
+        "fixture": "monody",
+        "ms": 596.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 197,
+        "fixture": "monody",
+        "ms": 599.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 198,
+        "fixture": "monody",
+        "ms": 601.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 199,
+        "fixture": "monody",
+        "ms": 1430.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 200,
+        "fixture": "quartet",
+        "ms": 739.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 201,
+        "fixture": "monody",
+        "ms": 616.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 202,
+        "fixture": "monody",
+        "ms": 639.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 203,
+        "fixture": "monody",
+        "ms": 622.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 204,
+        "fixture": "monody",
+        "ms": 615.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 205,
+        "fixture": "monody",
+        "ms": 612.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 206,
+        "fixture": "monody",
+        "ms": 607.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 207,
+        "fixture": "monody",
+        "ms": 599.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 208,
+        "fixture": "monody",
+        "ms": 609.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 209,
+        "fixture": "monody",
+        "ms": 597.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 210,
+        "fixture": "quartet",
+        "ms": 666.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 211,
+        "fixture": "monody",
+        "ms": 598.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 212,
+        "fixture": "monody",
+        "ms": 616.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 213,
+        "fixture": "monody",
+        "ms": 602.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 214,
+        "fixture": "monody",
+        "ms": 594.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 215,
+        "fixture": "monody",
+        "ms": 603.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 216,
+        "fixture": "monody",
+        "ms": 605.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 217,
+        "fixture": "monody",
+        "ms": 612.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 218,
+        "fixture": "monody",
+        "ms": 601.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 219,
+        "fixture": "monody",
+        "ms": 607.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 220,
+        "fixture": "quartet",
+        "ms": 671.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 221,
+        "fixture": "monody",
+        "ms": 606,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 222,
+        "fixture": "monody",
+        "ms": 607.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 223,
+        "fixture": "monody",
+        "ms": 604.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 224,
+        "fixture": "monody",
+        "ms": 609.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 225,
+        "fixture": "monody",
+        "ms": 603.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 226,
+        "fixture": "monody",
+        "ms": 609.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 227,
+        "fixture": "monody",
+        "ms": 606.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 228,
+        "fixture": "monody",
+        "ms": 604,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 229,
+        "fixture": "monody",
+        "ms": 604.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 230,
+        "fixture": "quartet",
+        "ms": 671.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 231,
+        "fixture": "monody",
+        "ms": 608,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 232,
+        "fixture": "monody",
+        "ms": 607.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 233,
+        "fixture": "monody",
+        "ms": 600.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 234,
+        "fixture": "monody",
+        "ms": 609.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 235,
+        "fixture": "monody",
+        "ms": 606.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 236,
+        "fixture": "monody",
+        "ms": 604.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 237,
+        "fixture": "monody",
+        "ms": 604.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 238,
+        "fixture": "monody",
+        "ms": 605,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 239,
+        "fixture": "monody",
+        "ms": 607.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 240,
+        "fixture": "quartet",
+        "ms": 666.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 241,
+        "fixture": "monody",
+        "ms": 596.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 242,
+        "fixture": "monody",
+        "ms": 606.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 243,
+        "fixture": "monody",
+        "ms": 611.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 244,
+        "fixture": "monody",
+        "ms": 607.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 245,
+        "fixture": "monody",
+        "ms": 615.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 246,
+        "fixture": "monody",
+        "ms": 611.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 247,
+        "fixture": "monody",
+        "ms": 604.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 248,
+        "fixture": "monody",
+        "ms": 603,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 249,
+        "fixture": "monody",
+        "ms": 1494,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 250,
+        "fixture": "quartet",
+        "ms": 746.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 251,
+        "fixture": "monody",
+        "ms": 639.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 252,
+        "fixture": "monody",
+        "ms": 644.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 253,
+        "fixture": "monody",
+        "ms": 630,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 254,
+        "fixture": "monody",
+        "ms": 620.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 255,
+        "fixture": "monody",
+        "ms": 612.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 256,
+        "fixture": "monody",
+        "ms": 652.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 257,
+        "fixture": "monody",
+        "ms": 614.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 258,
+        "fixture": "monody",
+        "ms": 617.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 259,
+        "fixture": "monody",
+        "ms": 604.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 260,
+        "fixture": "quartet",
+        "ms": 679.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 261,
+        "fixture": "monody",
+        "ms": 610.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 262,
+        "fixture": "monody",
+        "ms": 595.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 263,
+        "fixture": "monody",
+        "ms": 616.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 264,
+        "fixture": "monody",
+        "ms": 622.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 265,
+        "fixture": "monody",
+        "ms": 608.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 266,
+        "fixture": "monody",
+        "ms": 600.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 267,
+        "fixture": "monody",
+        "ms": 608.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 268,
+        "fixture": "monody",
+        "ms": 616.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 269,
+        "fixture": "monody",
+        "ms": 610.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 270,
+        "fixture": "quartet",
+        "ms": 671.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 271,
+        "fixture": "monody",
+        "ms": 601.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 272,
+        "fixture": "monody",
+        "ms": 611.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 273,
+        "fixture": "monody",
+        "ms": 615.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 274,
+        "fixture": "monody",
+        "ms": 615.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 275,
+        "fixture": "monody",
+        "ms": 644.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 276,
+        "fixture": "monody",
+        "ms": 606.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 277,
+        "fixture": "monody",
+        "ms": 601.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 278,
+        "fixture": "monody",
+        "ms": 605.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 279,
+        "fixture": "monody",
+        "ms": 600.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 280,
+        "fixture": "quartet",
+        "ms": 674.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 281,
+        "fixture": "monody",
+        "ms": 604.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 282,
+        "fixture": "monody",
+        "ms": 610.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 283,
+        "fixture": "monody",
+        "ms": 607.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 284,
+        "fixture": "monody",
+        "ms": 608.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 285,
+        "fixture": "monody",
+        "ms": 603,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 286,
+        "fixture": "monody",
+        "ms": 596.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 287,
+        "fixture": "monody",
+        "ms": 599.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 288,
+        "fixture": "monody",
+        "ms": 600.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 289,
+        "fixture": "monody",
+        "ms": 597.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 290,
+        "fixture": "quartet",
+        "ms": 666.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 291,
+        "fixture": "monody",
+        "ms": 601.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 292,
+        "fixture": "monody",
+        "ms": 598.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 293,
+        "fixture": "monody",
+        "ms": 601.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 294,
+        "fixture": "monody",
+        "ms": 606,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 295,
+        "fixture": "monody",
+        "ms": 602.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 296,
+        "fixture": "monody",
+        "ms": 606.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 297,
+        "fixture": "monody",
+        "ms": 599.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 298,
+        "fixture": "monody",
+        "ms": 607.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 299,
+        "fixture": "monody",
+        "ms": 1502.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 300,
+        "fixture": "quartet",
+        "ms": 746,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 301,
+        "fixture": "monody",
+        "ms": 645.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 302,
+        "fixture": "monody",
+        "ms": 654.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 303,
+        "fixture": "monody",
+        "ms": 639.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 304,
+        "fixture": "monody",
+        "ms": 621.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 305,
+        "fixture": "monody",
+        "ms": 619.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 306,
+        "fixture": "monody",
+        "ms": 627.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 307,
+        "fixture": "monody",
+        "ms": 618.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 308,
+        "fixture": "monody",
+        "ms": 619.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 309,
+        "fixture": "monody",
+        "ms": 620.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 310,
+        "fixture": "quartet",
+        "ms": 686.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 311,
+        "fixture": "monody",
+        "ms": 633.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 312,
+        "fixture": "monody",
+        "ms": 606,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 313,
+        "fixture": "monody",
+        "ms": 613,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 314,
+        "fixture": "monody",
+        "ms": 632.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 315,
+        "fixture": "monody",
+        "ms": 631.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 316,
+        "fixture": "monody",
+        "ms": 619,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 317,
+        "fixture": "monody",
+        "ms": 618,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 318,
+        "fixture": "monody",
+        "ms": 622.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 319,
+        "fixture": "monody",
+        "ms": 609.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 320,
+        "fixture": "quartet",
+        "ms": 676.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 321,
+        "fixture": "monody",
+        "ms": 615.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 322,
+        "fixture": "monody",
+        "ms": 617.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 323,
+        "fixture": "monody",
+        "ms": 609.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 324,
+        "fixture": "monody",
+        "ms": 612.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 325,
+        "fixture": "monody",
+        "ms": 611.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 326,
+        "fixture": "monody",
+        "ms": 608.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 327,
+        "fixture": "monody",
+        "ms": 616.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 328,
+        "fixture": "monody",
+        "ms": 605.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 329,
+        "fixture": "monody",
+        "ms": 612.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 330,
+        "fixture": "quartet",
+        "ms": 678.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 331,
+        "fixture": "monody",
+        "ms": 596.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 332,
+        "fixture": "monody",
+        "ms": 616.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 333,
+        "fixture": "monody",
+        "ms": 602,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 334,
+        "fixture": "monody",
+        "ms": 600,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 335,
+        "fixture": "monody",
+        "ms": 604.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 336,
+        "fixture": "monody",
+        "ms": 601.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 337,
+        "fixture": "monody",
+        "ms": 603,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 338,
+        "fixture": "monody",
+        "ms": 608.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 339,
+        "fixture": "monody",
+        "ms": 594,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 340,
+        "fixture": "quartet",
+        "ms": 670,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 341,
+        "fixture": "monody",
+        "ms": 611.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 342,
+        "fixture": "monody",
+        "ms": 612.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 343,
+        "fixture": "monody",
+        "ms": 602,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 344,
+        "fixture": "monody",
+        "ms": 611.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 345,
+        "fixture": "monody",
+        "ms": 609,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 346,
+        "fixture": "monody",
+        "ms": 602.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 347,
+        "fixture": "monody",
+        "ms": 598.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 348,
+        "fixture": "monody",
+        "ms": 615.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 349,
+        "fixture": "monody",
+        "ms": 1491.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 350,
+        "fixture": "quartet",
+        "ms": 724.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 351,
+        "fixture": "monody",
+        "ms": 638.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 352,
+        "fixture": "monody",
+        "ms": 669.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 353,
+        "fixture": "monody",
+        "ms": 619,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 354,
+        "fixture": "monody",
+        "ms": 654.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 355,
+        "fixture": "monody",
+        "ms": 619.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 356,
+        "fixture": "monody",
+        "ms": 608.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 357,
+        "fixture": "monody",
+        "ms": 607.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 358,
+        "fixture": "monody",
+        "ms": 628.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 359,
+        "fixture": "monody",
+        "ms": 610.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 360,
+        "fixture": "quartet",
+        "ms": 672.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 361,
+        "fixture": "monody",
+        "ms": 633.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 362,
+        "fixture": "monody",
+        "ms": 636.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 363,
+        "fixture": "monody",
+        "ms": 619.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 364,
+        "fixture": "monody",
+        "ms": 608.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 365,
+        "fixture": "monody",
+        "ms": 619.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 366,
+        "fixture": "monody",
+        "ms": 621.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 367,
+        "fixture": "monody",
+        "ms": 607.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 368,
+        "fixture": "monody",
+        "ms": 627.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 369,
+        "fixture": "monody",
+        "ms": 620.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 370,
+        "fixture": "quartet",
+        "ms": 673.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 371,
+        "fixture": "monody",
+        "ms": 621.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 372,
+        "fixture": "monody",
+        "ms": 614.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 373,
+        "fixture": "monody",
+        "ms": 608.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 374,
+        "fixture": "monody",
+        "ms": 611.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 375,
+        "fixture": "monody",
+        "ms": 607.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 376,
+        "fixture": "monody",
+        "ms": 639,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 377,
+        "fixture": "monody",
+        "ms": 620.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 378,
+        "fixture": "monody",
+        "ms": 604.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 379,
+        "fixture": "monody",
+        "ms": 604.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 380,
+        "fixture": "quartet",
+        "ms": 701.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 381,
+        "fixture": "monody",
+        "ms": 610.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 382,
+        "fixture": "monody",
+        "ms": 604.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 383,
+        "fixture": "monody",
+        "ms": 635.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 384,
+        "fixture": "monody",
+        "ms": 620.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 385,
+        "fixture": "monody",
+        "ms": 613.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 386,
+        "fixture": "monody",
+        "ms": 607.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 387,
+        "fixture": "monody",
+        "ms": 640.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 388,
+        "fixture": "monody",
+        "ms": 609.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 389,
+        "fixture": "monody",
+        "ms": 614.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 390,
+        "fixture": "quartet",
+        "ms": 659.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 391,
+        "fixture": "monody",
+        "ms": 614.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 392,
+        "fixture": "monody",
+        "ms": 611.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 393,
+        "fixture": "monody",
+        "ms": 633.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 394,
+        "fixture": "monody",
+        "ms": 615.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 395,
+        "fixture": "monody",
+        "ms": 608.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 396,
+        "fixture": "monody",
+        "ms": 615.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 397,
+        "fixture": "monody",
+        "ms": 623.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 398,
+        "fixture": "monody",
+        "ms": 611.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 399,
+        "fixture": "monody",
+        "ms": 1506.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 400,
+        "fixture": "quartet",
+        "ms": 749.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 401,
+        "fixture": "monody",
+        "ms": 637.8999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 402,
+        "fixture": "monody",
+        "ms": 657.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 403,
+        "fixture": "monody",
+        "ms": 617.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 404,
+        "fixture": "monody",
+        "ms": 613.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 405,
+        "fixture": "monody",
+        "ms": 626.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 406,
+        "fixture": "monody",
+        "ms": 621.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 407,
+        "fixture": "monody",
+        "ms": 619.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 408,
+        "fixture": "monody",
+        "ms": 620.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 409,
+        "fixture": "monody",
+        "ms": 628.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 410,
+        "fixture": "quartet",
+        "ms": 698.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 411,
+        "fixture": "monody",
+        "ms": 628,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 412,
+        "fixture": "monody",
+        "ms": 613.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 413,
+        "fixture": "monody",
+        "ms": 620,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 414,
+        "fixture": "monody",
+        "ms": 632.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 415,
+        "fixture": "monody",
+        "ms": 614.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 416,
+        "fixture": "monody",
+        "ms": 608.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 417,
+        "fixture": "monody",
+        "ms": 625,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 418,
+        "fixture": "monody",
+        "ms": 617.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 419,
+        "fixture": "monody",
+        "ms": 624.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 420,
+        "fixture": "quartet",
+        "ms": 660.3999999999069,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 421,
+        "fixture": "monody",
+        "ms": 624.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 422,
+        "fixture": "monody",
+        "ms": 606.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 423,
+        "fixture": "monody",
+        "ms": 608.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 424,
+        "fixture": "monody",
+        "ms": 617.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 425,
+        "fixture": "monody",
+        "ms": 627.8000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 426,
+        "fixture": "monody",
+        "ms": 609.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 427,
+        "fixture": "monody",
+        "ms": 602.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 428,
+        "fixture": "monody",
+        "ms": 609.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 429,
+        "fixture": "monody",
+        "ms": 609.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 430,
+        "fixture": "quartet",
+        "ms": 678.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 431,
+        "fixture": "monody",
+        "ms": 623.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 432,
+        "fixture": "monody",
+        "ms": 614.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 433,
+        "fixture": "monody",
+        "ms": 615.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 434,
+        "fixture": "monody",
+        "ms": 608.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 435,
+        "fixture": "monody",
+        "ms": 616.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 436,
+        "fixture": "monody",
+        "ms": 618.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 437,
+        "fixture": "monody",
+        "ms": 613,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 438,
+        "fixture": "monody",
+        "ms": 602.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 439,
+        "fixture": "monody",
+        "ms": 614.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 440,
+        "fixture": "quartet",
+        "ms": 671.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 441,
+        "fixture": "monody",
+        "ms": 619.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 442,
+        "fixture": "monody",
+        "ms": 605.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 443,
+        "fixture": "monody",
+        "ms": 616.6999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 444,
+        "fixture": "monody",
+        "ms": 608.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 445,
+        "fixture": "monody",
+        "ms": 620,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 446,
+        "fixture": "monody",
+        "ms": 610.6000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 447,
+        "fixture": "monody",
+        "ms": 623.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 448,
+        "fixture": "monody",
+        "ms": 618,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 449,
+        "fixture": "monody",
+        "ms": 1531.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 450,
+        "fixture": "quartet",
+        "ms": 741.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 451,
+        "fixture": "monody",
+        "ms": 657.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 452,
+        "fixture": "monody",
+        "ms": 654.1000000000931,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 453,
+        "fixture": "monody",
+        "ms": 639.3000000002794,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 454,
+        "fixture": "monody",
+        "ms": 649.1999999997206,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 455,
+        "fixture": "monody",
+        "ms": 633.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 456,
+        "fixture": "monody",
+        "ms": 619.4999999995343,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 457,
+        "fixture": "monody",
+        "ms": 608.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 458,
+        "fixture": "monody",
+        "ms": 652.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 459,
+        "fixture": "monody",
+        "ms": 626.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 460,
+        "fixture": "quartet",
+        "ms": 671.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 461,
+        "fixture": "monody",
+        "ms": 626.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 462,
+        "fixture": "monody",
+        "ms": 624.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 463,
+        "fixture": "monody",
+        "ms": 618.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 464,
+        "fixture": "monody",
+        "ms": 617.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 465,
+        "fixture": "monody",
+        "ms": 617.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 466,
+        "fixture": "monody",
+        "ms": 615.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 467,
+        "fixture": "monody",
+        "ms": 614.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 468,
+        "fixture": "monody",
+        "ms": 638.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 469,
+        "fixture": "monody",
+        "ms": 616.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 470,
+        "fixture": "quartet",
+        "ms": 677.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 471,
+        "fixture": "monody",
+        "ms": 614.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 472,
+        "fixture": "monody",
+        "ms": 614.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 473,
+        "fixture": "monody",
+        "ms": 611.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 474,
+        "fixture": "monody",
+        "ms": 612.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 475,
+        "fixture": "monody",
+        "ms": 616.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 476,
+        "fixture": "monody",
+        "ms": 608.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 477,
+        "fixture": "monody",
+        "ms": 616.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 478,
+        "fixture": "monody",
+        "ms": 618.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 479,
+        "fixture": "monody",
+        "ms": 610.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 480,
+        "fixture": "quartet",
+        "ms": 695.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 481,
+        "fixture": "monody",
+        "ms": 613.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 482,
+        "fixture": "monody",
+        "ms": 608.6999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 483,
+        "fixture": "monody",
+        "ms": 614.8000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 484,
+        "fixture": "monody",
+        "ms": 606.1999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 485,
+        "fixture": "monody",
+        "ms": 622.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 486,
+        "fixture": "monody",
+        "ms": 615.8000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 487,
+        "fixture": "monody",
+        "ms": 617.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 488,
+        "fixture": "monody",
+        "ms": 613,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 489,
+        "fixture": "monody",
+        "ms": 607.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 490,
+        "fixture": "quartet",
+        "ms": 673.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 491,
+        "fixture": "monody",
+        "ms": 616.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 492,
+        "fixture": "monody",
+        "ms": 607.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 493,
+        "fixture": "monody",
+        "ms": 613,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 494,
+        "fixture": "monody",
+        "ms": 610.1999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 495,
+        "fixture": "monody",
+        "ms": 612.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 496,
+        "fixture": "monody",
+        "ms": 612,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 497,
+        "fixture": "monody",
+        "ms": 610.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 498,
+        "fixture": "monody",
+        "ms": 610.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 499,
+        "fixture": "monody",
+        "ms": 1511.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 500,
+        "fixture": "quartet",
+        "ms": 744.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 501,
+        "fixture": "monody",
+        "ms": 655.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 502,
+        "fixture": "monody",
+        "ms": 652.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 503,
+        "fixture": "monody",
+        "ms": 636.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 504,
+        "fixture": "monody",
+        "ms": 636.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 505,
+        "fixture": "monody",
+        "ms": 628.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 506,
+        "fixture": "monody",
+        "ms": 632,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 507,
+        "fixture": "monody",
+        "ms": 618.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 508,
+        "fixture": "monody",
+        "ms": 625,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 509,
+        "fixture": "monody",
+        "ms": 608.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 510,
+        "fixture": "quartet",
+        "ms": 677.8000000007451,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 511,
+        "fixture": "monody",
+        "ms": 637.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 512,
+        "fixture": "monody",
+        "ms": 632.6999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 513,
+        "fixture": "monody",
+        "ms": 608.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 514,
+        "fixture": "monody",
+        "ms": 621.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 515,
+        "fixture": "monody",
+        "ms": 618.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 516,
+        "fixture": "monody",
+        "ms": 620.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 517,
+        "fixture": "monody",
+        "ms": 609.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 518,
+        "fixture": "monody",
+        "ms": 606.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 519,
+        "fixture": "monody",
+        "ms": 616.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 520,
+        "fixture": "quartet",
+        "ms": 664.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 521,
+        "fixture": "monody",
+        "ms": 632.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 522,
+        "fixture": "monody",
+        "ms": 612.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 523,
+        "fixture": "monody",
+        "ms": 600.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 524,
+        "fixture": "monody",
+        "ms": 607.6999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 525,
+        "fixture": "monody",
+        "ms": 621.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 526,
+        "fixture": "monody",
+        "ms": 603,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 527,
+        "fixture": "monody",
+        "ms": 622.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 528,
+        "fixture": "monody",
+        "ms": 612.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 529,
+        "fixture": "monody",
+        "ms": 619,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 530,
+        "fixture": "quartet",
+        "ms": 682.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 531,
+        "fixture": "monody",
+        "ms": 619.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 532,
+        "fixture": "monody",
+        "ms": 615,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 533,
+        "fixture": "monody",
+        "ms": 608.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 534,
+        "fixture": "monody",
+        "ms": 610.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 535,
+        "fixture": "monody",
+        "ms": 617.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 536,
+        "fixture": "monody",
+        "ms": 616.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 537,
+        "fixture": "monody",
+        "ms": 621.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 538,
+        "fixture": "monody",
+        "ms": 608.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 539,
+        "fixture": "monody",
+        "ms": 620.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 540,
+        "fixture": "quartet",
+        "ms": 669.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 541,
+        "fixture": "monody",
+        "ms": 611.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 542,
+        "fixture": "monody",
+        "ms": 607.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 543,
+        "fixture": "monody",
+        "ms": 608.8000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 544,
+        "fixture": "monody",
+        "ms": 614.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 545,
+        "fixture": "monody",
+        "ms": 616.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 546,
+        "fixture": "monody",
+        "ms": 606.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 547,
+        "fixture": "monody",
+        "ms": 622,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 548,
+        "fixture": "monody",
+        "ms": 621.8000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 549,
+        "fixture": "monody",
+        "ms": 1559,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 550,
+        "fixture": "quartet",
+        "ms": 741.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 551,
+        "fixture": "monody",
+        "ms": 649.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 552,
+        "fixture": "monody",
+        "ms": 650.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 553,
+        "fixture": "monody",
+        "ms": 639.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 554,
+        "fixture": "monody",
+        "ms": 635.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 555,
+        "fixture": "monody",
+        "ms": 622.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 556,
+        "fixture": "monody",
+        "ms": 609.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 557,
+        "fixture": "monody",
+        "ms": 601.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 558,
+        "fixture": "monody",
+        "ms": 609.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 559,
+        "fixture": "monody",
+        "ms": 634,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 560,
+        "fixture": "quartet",
+        "ms": 683.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 561,
+        "fixture": "monody",
+        "ms": 610.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 562,
+        "fixture": "monody",
+        "ms": 601.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 563,
+        "fixture": "monody",
+        "ms": 629.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 564,
+        "fixture": "monody",
+        "ms": 611.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 565,
+        "fixture": "monody",
+        "ms": 603.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 566,
+        "fixture": "monody",
+        "ms": 621.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 567,
+        "fixture": "monody",
+        "ms": 625.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 568,
+        "fixture": "monody",
+        "ms": 618.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 569,
+        "fixture": "monody",
+        "ms": 603,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 570,
+        "fixture": "quartet",
+        "ms": 671,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 571,
+        "fixture": "monody",
+        "ms": 629.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 572,
+        "fixture": "monody",
+        "ms": 612.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 573,
+        "fixture": "monody",
+        "ms": 607.1999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 574,
+        "fixture": "monody",
+        "ms": 607.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 575,
+        "fixture": "monody",
+        "ms": 633.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 576,
+        "fixture": "monody",
+        "ms": 623.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 577,
+        "fixture": "monody",
+        "ms": 609,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 578,
+        "fixture": "monody",
+        "ms": 622.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 579,
+        "fixture": "monody",
+        "ms": 617.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 580,
+        "fixture": "quartet",
+        "ms": 671.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 581,
+        "fixture": "monody",
+        "ms": 614.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 582,
+        "fixture": "monody",
+        "ms": 623.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 583,
+        "fixture": "monody",
+        "ms": 613.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 584,
+        "fixture": "monody",
+        "ms": 604.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 585,
+        "fixture": "monody",
+        "ms": 633.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 586,
+        "fixture": "monody",
+        "ms": 601.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 587,
+        "fixture": "monody",
+        "ms": 603.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 588,
+        "fixture": "monody",
+        "ms": 617,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 589,
+        "fixture": "monody",
+        "ms": 608.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 590,
+        "fixture": "quartet",
+        "ms": 667.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 591,
+        "fixture": "monody",
+        "ms": 609.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 592,
+        "fixture": "monody",
+        "ms": 612.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 593,
+        "fixture": "monody",
+        "ms": 603.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 594,
+        "fixture": "monody",
+        "ms": 609.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 595,
+        "fixture": "monody",
+        "ms": 617.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 596,
+        "fixture": "monody",
+        "ms": 600.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 597,
+        "fixture": "monody",
+        "ms": 604.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 598,
+        "fixture": "monody",
+        "ms": 602.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 599,
+        "fixture": "monody",
+        "ms": 1482.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 600,
+        "fixture": "quartet",
+        "ms": 743.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 601,
+        "fixture": "monody",
+        "ms": 658.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 602,
+        "fixture": "monody",
+        "ms": 658.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 603,
+        "fixture": "monody",
+        "ms": 632.1999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 604,
+        "fixture": "monody",
+        "ms": 622.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 605,
+        "fixture": "monody",
+        "ms": 638.8000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 606,
+        "fixture": "monody",
+        "ms": 639.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 607,
+        "fixture": "monody",
+        "ms": 621.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 608,
+        "fixture": "monody",
+        "ms": 624.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 609,
+        "fixture": "monody",
+        "ms": 619,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 610,
+        "fixture": "quartet",
+        "ms": 675.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 611,
+        "fixture": "monody",
+        "ms": 609,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 612,
+        "fixture": "monody",
+        "ms": 602,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 613,
+        "fixture": "monody",
+        "ms": 623.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 614,
+        "fixture": "monody",
+        "ms": 613.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 615,
+        "fixture": "monody",
+        "ms": 597.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 616,
+        "fixture": "monody",
+        "ms": 612.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 617,
+        "fixture": "monody",
+        "ms": 612.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 618,
+        "fixture": "monody",
+        "ms": 611.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 619,
+        "fixture": "monody",
+        "ms": 606.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 620,
+        "fixture": "quartet",
+        "ms": 664.6999999992549,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 621,
+        "fixture": "monody",
+        "ms": 625.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 622,
+        "fixture": "monody",
+        "ms": 619.1999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 623,
+        "fixture": "monody",
+        "ms": 613.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 624,
+        "fixture": "monody",
+        "ms": 611.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 625,
+        "fixture": "monody",
+        "ms": 608.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 626,
+        "fixture": "monody",
+        "ms": 624.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 627,
+        "fixture": "monody",
+        "ms": 612.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 628,
+        "fixture": "monody",
+        "ms": 604.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 629,
+        "fixture": "monody",
+        "ms": 605,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 630,
+        "fixture": "quartet",
+        "ms": 682.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 631,
+        "fixture": "monody",
+        "ms": 621.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 632,
+        "fixture": "monody",
+        "ms": 603.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 633,
+        "fixture": "monody",
+        "ms": 601.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 634,
+        "fixture": "monody",
+        "ms": 613.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 635,
+        "fixture": "monody",
+        "ms": 614.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 636,
+        "fixture": "monody",
+        "ms": 614.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 637,
+        "fixture": "monody",
+        "ms": 618.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 638,
+        "fixture": "monody",
+        "ms": 616.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 639,
+        "fixture": "monody",
+        "ms": 615.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 640,
+        "fixture": "quartet",
+        "ms": 666.6999999992549,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 641,
+        "fixture": "monody",
+        "ms": 611.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 642,
+        "fixture": "monody",
+        "ms": 621.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 643,
+        "fixture": "monody",
+        "ms": 614.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 644,
+        "fixture": "monody",
+        "ms": 611.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 645,
+        "fixture": "monody",
+        "ms": 612.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 646,
+        "fixture": "monody",
+        "ms": 614.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 647,
+        "fixture": "monody",
+        "ms": 610.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 648,
+        "fixture": "monody",
+        "ms": 606.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 649,
+        "fixture": "monody",
+        "ms": 1498.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 650,
+        "fixture": "quartet",
+        "ms": 752.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 651,
+        "fixture": "monody",
+        "ms": 645.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 652,
+        "fixture": "monody",
+        "ms": 658.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 653,
+        "fixture": "monody",
+        "ms": 631.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 654,
+        "fixture": "monody",
+        "ms": 641.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 655,
+        "fixture": "monody",
+        "ms": 626.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 656,
+        "fixture": "monody",
+        "ms": 609.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 657,
+        "fixture": "monody",
+        "ms": 612.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 658,
+        "fixture": "monody",
+        "ms": 615.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 659,
+        "fixture": "monody",
+        "ms": 652.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 660,
+        "fixture": "quartet",
+        "ms": 678.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 661,
+        "fixture": "monody",
+        "ms": 617.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 662,
+        "fixture": "monody",
+        "ms": 603.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 663,
+        "fixture": "monody",
+        "ms": 632.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 664,
+        "fixture": "monody",
+        "ms": 621.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 665,
+        "fixture": "monody",
+        "ms": 608,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 666,
+        "fixture": "monody",
+        "ms": 627.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 667,
+        "fixture": "monody",
+        "ms": 620.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 668,
+        "fixture": "monody",
+        "ms": 617.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 669,
+        "fixture": "monody",
+        "ms": 611.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 670,
+        "fixture": "quartet",
+        "ms": 676.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 671,
+        "fixture": "monody",
+        "ms": 628.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 672,
+        "fixture": "monody",
+        "ms": 619.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 673,
+        "fixture": "monody",
+        "ms": 620.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 674,
+        "fixture": "monody",
+        "ms": 617,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 675,
+        "fixture": "monody",
+        "ms": 617.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 676,
+        "fixture": "monody",
+        "ms": 622.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 677,
+        "fixture": "monody",
+        "ms": 621.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 678,
+        "fixture": "monody",
+        "ms": 620.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 679,
+        "fixture": "monody",
+        "ms": 613.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 680,
+        "fixture": "quartet",
+        "ms": 704.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 681,
+        "fixture": "monody",
+        "ms": 624.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 682,
+        "fixture": "monody",
+        "ms": 614.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 683,
+        "fixture": "monody",
+        "ms": 613.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 684,
+        "fixture": "monody",
+        "ms": 610,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 685,
+        "fixture": "monody",
+        "ms": 632.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 686,
+        "fixture": "monody",
+        "ms": 618.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 687,
+        "fixture": "monody",
+        "ms": 615.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 688,
+        "fixture": "monody",
+        "ms": 618.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 689,
+        "fixture": "monody",
+        "ms": 619.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 690,
+        "fixture": "quartet",
+        "ms": 683.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 691,
+        "fixture": "monody",
+        "ms": 628.8000000007451,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 692,
+        "fixture": "monody",
+        "ms": 621.1999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 693,
+        "fixture": "monody",
+        "ms": 617.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 694,
+        "fixture": "monody",
+        "ms": 612.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 695,
+        "fixture": "monody",
+        "ms": 624.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 696,
+        "fixture": "monody",
+        "ms": 617.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 697,
+        "fixture": "monody",
+        "ms": 618.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 698,
+        "fixture": "monody",
+        "ms": 619.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 699,
+        "fixture": "monody",
+        "ms": 1523.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 700,
+        "fixture": "quartet",
+        "ms": 732.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 701,
+        "fixture": "monody",
+        "ms": 632.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 702,
+        "fixture": "monody",
+        "ms": 642.1999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 703,
+        "fixture": "monody",
+        "ms": 639.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 704,
+        "fixture": "monody",
+        "ms": 621.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 705,
+        "fixture": "monody",
+        "ms": 614.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 706,
+        "fixture": "monody",
+        "ms": 620.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 707,
+        "fixture": "monody",
+        "ms": 612.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 708,
+        "fixture": "monody",
+        "ms": 650,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 709,
+        "fixture": "monody",
+        "ms": 611.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 710,
+        "fixture": "quartet",
+        "ms": 671.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 711,
+        "fixture": "monody",
+        "ms": 606.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 712,
+        "fixture": "monody",
+        "ms": 595.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 713,
+        "fixture": "monody",
+        "ms": 629.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 714,
+        "fixture": "monody",
+        "ms": 612.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 715,
+        "fixture": "monody",
+        "ms": 603.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 716,
+        "fixture": "monody",
+        "ms": 603,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 717,
+        "fixture": "monody",
+        "ms": 601,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 718,
+        "fixture": "monody",
+        "ms": 649,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 719,
+        "fixture": "monody",
+        "ms": 612.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 720,
+        "fixture": "quartet",
+        "ms": 652,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 721,
+        "fixture": "monody",
+        "ms": 602.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 722,
+        "fixture": "monody",
+        "ms": 608.1999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 723,
+        "fixture": "monody",
+        "ms": 629.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 724,
+        "fixture": "monody",
+        "ms": 610.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 725,
+        "fixture": "monody",
+        "ms": 594.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 726,
+        "fixture": "monody",
+        "ms": 602.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 727,
+        "fixture": "monody",
+        "ms": 596.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 728,
+        "fixture": "monody",
+        "ms": 626.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 729,
+        "fixture": "monody",
+        "ms": 610.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 730,
+        "fixture": "quartet",
+        "ms": 664.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 731,
+        "fixture": "monody",
+        "ms": 599.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 732,
+        "fixture": "monody",
+        "ms": 596.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 733,
+        "fixture": "monody",
+        "ms": 643.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 734,
+        "fixture": "monody",
+        "ms": 607.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 735,
+        "fixture": "monody",
+        "ms": 592.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 736,
+        "fixture": "monody",
+        "ms": 590.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 737,
+        "fixture": "monody",
+        "ms": 593,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 738,
+        "fixture": "monody",
+        "ms": 645.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 739,
+        "fixture": "monody",
+        "ms": 612.1999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 740,
+        "fixture": "quartet",
+        "ms": 649.8000000007451,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 741,
+        "fixture": "monody",
+        "ms": 596.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 742,
+        "fixture": "monody",
+        "ms": 600.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 743,
+        "fixture": "monody",
+        "ms": 624,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 744,
+        "fixture": "monody",
+        "ms": 604.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 745,
+        "fixture": "monody",
+        "ms": 593.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 746,
+        "fixture": "monody",
+        "ms": 596.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 747,
+        "fixture": "monody",
+        "ms": 594.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 748,
+        "fixture": "monody",
+        "ms": 620.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 749,
+        "fixture": "monody",
+        "ms": 1537.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 750,
+        "fixture": "quartet",
+        "ms": 725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 751,
+        "fixture": "monody",
+        "ms": 629.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 752,
+        "fixture": "monody",
+        "ms": 648.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 753,
+        "fixture": "monody",
+        "ms": 637.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 754,
+        "fixture": "monody",
+        "ms": 648,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 755,
+        "fixture": "monody",
+        "ms": 607.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 756,
+        "fixture": "monody",
+        "ms": 604.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 757,
+        "fixture": "monody",
+        "ms": 598.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 758,
+        "fixture": "monody",
+        "ms": 621.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 759,
+        "fixture": "monody",
+        "ms": 611.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 760,
+        "fixture": "quartet",
+        "ms": 659.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 761,
+        "fixture": "monody",
+        "ms": 614.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 762,
+        "fixture": "monody",
+        "ms": 623.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 763,
+        "fixture": "monody",
+        "ms": 611.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 764,
+        "fixture": "monody",
+        "ms": 606.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 765,
+        "fixture": "monody",
+        "ms": 630.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 766,
+        "fixture": "monody",
+        "ms": 621.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 767,
+        "fixture": "monody",
+        "ms": 610.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 768,
+        "fixture": "monody",
+        "ms": 604.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 769,
+        "fixture": "monody",
+        "ms": 613.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 770,
+        "fixture": "quartet",
+        "ms": 680.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 771,
+        "fixture": "monody",
+        "ms": 608.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 772,
+        "fixture": "monody",
+        "ms": 595.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 773,
+        "fixture": "monody",
+        "ms": 610.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 774,
+        "fixture": "monody",
+        "ms": 606.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 775,
+        "fixture": "monody",
+        "ms": 601.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 776,
+        "fixture": "monody",
+        "ms": 598.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 777,
+        "fixture": "monody",
+        "ms": 623.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 778,
+        "fixture": "monody",
+        "ms": 606.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 779,
+        "fixture": "monody",
+        "ms": 604.6999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 780,
+        "fixture": "quartet",
+        "ms": 674.8000000007451,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 781,
+        "fixture": "monody",
+        "ms": 633.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 782,
+        "fixture": "monody",
+        "ms": 616.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 783,
+        "fixture": "monody",
+        "ms": 598.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 784,
+        "fixture": "monody",
+        "ms": 617.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 785,
+        "fixture": "monody",
+        "ms": 615.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 786,
+        "fixture": "monody",
+        "ms": 598.8000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 787,
+        "fixture": "monody",
+        "ms": 603.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 788,
+        "fixture": "monody",
+        "ms": 617.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 789,
+        "fixture": "monody",
+        "ms": 604.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 790,
+        "fixture": "quartet",
+        "ms": 662.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 791,
+        "fixture": "monody",
+        "ms": 649.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 792,
+        "fixture": "monody",
+        "ms": 614.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 793,
+        "fixture": "monody",
+        "ms": 609.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 794,
+        "fixture": "monody",
+        "ms": 615.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 795,
+        "fixture": "monody",
+        "ms": 617.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 796,
+        "fixture": "monody",
+        "ms": 616.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 797,
+        "fixture": "monody",
+        "ms": 599.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 798,
+        "fixture": "monody",
+        "ms": 617.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 799,
+        "fixture": "monody",
+        "ms": 1546.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 800,
+        "fixture": "quartet",
+        "ms": 721.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 801,
+        "fixture": "monody",
+        "ms": 644.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 802,
+        "fixture": "monody",
+        "ms": 642.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 803,
+        "fixture": "monody",
+        "ms": 642.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 804,
+        "fixture": "monody",
+        "ms": 636.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 805,
+        "fixture": "monody",
+        "ms": 626.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 806,
+        "fixture": "monody",
+        "ms": 652.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 807,
+        "fixture": "monody",
+        "ms": 609.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 808,
+        "fixture": "monody",
+        "ms": 600,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 809,
+        "fixture": "monody",
+        "ms": 602,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 810,
+        "fixture": "quartet",
+        "ms": 698.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 811,
+        "fixture": "monody",
+        "ms": 612,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 812,
+        "fixture": "monody",
+        "ms": 597.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 813,
+        "fixture": "monody",
+        "ms": 621.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 814,
+        "fixture": "monody",
+        "ms": 618.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 815,
+        "fixture": "monody",
+        "ms": 605.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 816,
+        "fixture": "monody",
+        "ms": 612.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 817,
+        "fixture": "monody",
+        "ms": 604.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 818,
+        "fixture": "monody",
+        "ms": 600.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 819,
+        "fixture": "monody",
+        "ms": 627.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 820,
+        "fixture": "quartet",
+        "ms": 659.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 821,
+        "fixture": "monody",
+        "ms": 594.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 822,
+        "fixture": "monody",
+        "ms": 599.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 823,
+        "fixture": "monody",
+        "ms": 600.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 824,
+        "fixture": "monody",
+        "ms": 627.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 825,
+        "fixture": "monody",
+        "ms": 609.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 826,
+        "fixture": "monody",
+        "ms": 599.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 827,
+        "fixture": "monody",
+        "ms": 595.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 828,
+        "fixture": "monody",
+        "ms": 600.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 829,
+        "fixture": "monody",
+        "ms": 620.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 830,
+        "fixture": "quartet",
+        "ms": 669.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 831,
+        "fixture": "monody",
+        "ms": 596,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 832,
+        "fixture": "monody",
+        "ms": 591.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 833,
+        "fixture": "monody",
+        "ms": 600.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 834,
+        "fixture": "monody",
+        "ms": 630.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 835,
+        "fixture": "monody",
+        "ms": 614,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 836,
+        "fixture": "monody",
+        "ms": 596.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 837,
+        "fixture": "monody",
+        "ms": 595,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 838,
+        "fixture": "monody",
+        "ms": 597.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 839,
+        "fixture": "monody",
+        "ms": 627.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 840,
+        "fixture": "quartet",
+        "ms": 658.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 841,
+        "fixture": "monody",
+        "ms": 594.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 842,
+        "fixture": "monody",
+        "ms": 594.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 843,
+        "fixture": "monody",
+        "ms": 601.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 844,
+        "fixture": "monody",
+        "ms": 624.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 845,
+        "fixture": "monody",
+        "ms": 612.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 846,
+        "fixture": "monody",
+        "ms": 597,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 847,
+        "fixture": "monody",
+        "ms": 592.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 848,
+        "fixture": "monody",
+        "ms": 599.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 849,
+        "fixture": "monody",
+        "ms": 1472,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 850,
+        "fixture": "quartet",
+        "ms": 722.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 851,
+        "fixture": "monody",
+        "ms": 628.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 852,
+        "fixture": "monody",
+        "ms": 627.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 853,
+        "fixture": "monody",
+        "ms": 615.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 854,
+        "fixture": "monody",
+        "ms": 633.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 855,
+        "fixture": "monody",
+        "ms": 611,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 856,
+        "fixture": "monody",
+        "ms": 598.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 857,
+        "fixture": "monody",
+        "ms": 600.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 858,
+        "fixture": "monody",
+        "ms": 612.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 859,
+        "fixture": "monody",
+        "ms": 635.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 860,
+        "fixture": "quartet",
+        "ms": 672.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 861,
+        "fixture": "monody",
+        "ms": 601.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 862,
+        "fixture": "monody",
+        "ms": 592.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 863,
+        "fixture": "monody",
+        "ms": 623.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 864,
+        "fixture": "monody",
+        "ms": 613,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 865,
+        "fixture": "monody",
+        "ms": 597.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 866,
+        "fixture": "monody",
+        "ms": 613.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 867,
+        "fixture": "monody",
+        "ms": 611.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 868,
+        "fixture": "monody",
+        "ms": 612.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 869,
+        "fixture": "monody",
+        "ms": 601.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 870,
+        "fixture": "quartet",
+        "ms": 680.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 871,
+        "fixture": "monody",
+        "ms": 614.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 872,
+        "fixture": "monody",
+        "ms": 606.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 873,
+        "fixture": "monody",
+        "ms": 610.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 874,
+        "fixture": "monody",
+        "ms": 606.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 875,
+        "fixture": "monody",
+        "ms": 612.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 876,
+        "fixture": "monody",
+        "ms": 601.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 877,
+        "fixture": "monody",
+        "ms": 616.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 878,
+        "fixture": "monody",
+        "ms": 597.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 879,
+        "fixture": "monody",
+        "ms": 591.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 880,
+        "fixture": "quartet",
+        "ms": 710.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 881,
+        "fixture": "monody",
+        "ms": 609,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 882,
+        "fixture": "monody",
+        "ms": 607,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 883,
+        "fixture": "monody",
+        "ms": 590.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 884,
+        "fixture": "monody",
+        "ms": 608.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 885,
+        "fixture": "monody",
+        "ms": 597.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 886,
+        "fixture": "monody",
+        "ms": 595.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 887,
+        "fixture": "monody",
+        "ms": 596.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 888,
+        "fixture": "monody",
+        "ms": 595.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 889,
+        "fixture": "monody",
+        "ms": 600.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 890,
+        "fixture": "quartet",
+        "ms": 658.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 891,
+        "fixture": "monody",
+        "ms": 594,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 892,
+        "fixture": "monody",
+        "ms": 594.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 893,
+        "fixture": "monody",
+        "ms": 589.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 894,
+        "fixture": "monody",
+        "ms": 617.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 895,
+        "fixture": "monody",
+        "ms": 604.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 896,
+        "fixture": "monody",
+        "ms": 600.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 897,
+        "fixture": "monody",
+        "ms": 606,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 898,
+        "fixture": "monody",
+        "ms": 608.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 899,
+        "fixture": "monody",
+        "ms": 1511.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 900,
+        "fixture": "quartet",
+        "ms": 728.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 901,
+        "fixture": "monody",
+        "ms": 636.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 902,
+        "fixture": "monody",
+        "ms": 649.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 903,
+        "fixture": "monody",
+        "ms": 623,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 904,
+        "fixture": "monody",
+        "ms": 626.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 905,
+        "fixture": "monody",
+        "ms": 610.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 906,
+        "fixture": "monody",
+        "ms": 644.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 907,
+        "fixture": "monody",
+        "ms": 608.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 908,
+        "fixture": "monody",
+        "ms": 601.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 909,
+        "fixture": "monody",
+        "ms": 612.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 910,
+        "fixture": "quartet",
+        "ms": 697.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 911,
+        "fixture": "monody",
+        "ms": 621.1999999992549,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 912,
+        "fixture": "monody",
+        "ms": 605.8000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 913,
+        "fixture": "monody",
+        "ms": 618.1999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 914,
+        "fixture": "monody",
+        "ms": 633.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 915,
+        "fixture": "monody",
+        "ms": 612.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 916,
+        "fixture": "monody",
+        "ms": 606.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 917,
+        "fixture": "monody",
+        "ms": 613.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 918,
+        "fixture": "monody",
+        "ms": 597.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 919,
+        "fixture": "monody",
+        "ms": 604.6999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 920,
+        "fixture": "quartet",
+        "ms": 690.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 921,
+        "fixture": "monody",
+        "ms": 601.8999999994412,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 922,
+        "fixture": "monody",
+        "ms": 605.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 923,
+        "fixture": "monody",
+        "ms": 609.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 924,
+        "fixture": "monody",
+        "ms": 609,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 925,
+        "fixture": "monody",
+        "ms": 601.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 926,
+        "fixture": "monody",
+        "ms": 597.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 927,
+        "fixture": "monody",
+        "ms": 607.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 928,
+        "fixture": "monody",
+        "ms": 604.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 929,
+        "fixture": "monody",
+        "ms": 599.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 930,
+        "fixture": "quartet",
+        "ms": 701.5,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 931,
+        "fixture": "monody",
+        "ms": 621.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 932,
+        "fixture": "monody",
+        "ms": 603.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 933,
+        "fixture": "monody",
+        "ms": 599.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 934,
+        "fixture": "monody",
+        "ms": 605.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 935,
+        "fixture": "monody",
+        "ms": 614.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 936,
+        "fixture": "monody",
+        "ms": 610.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 937,
+        "fixture": "monody",
+        "ms": 603.6999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 938,
+        "fixture": "monody",
+        "ms": 609.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 939,
+        "fixture": "monody",
+        "ms": 605.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 940,
+        "fixture": "quartet",
+        "ms": 669.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 941,
+        "fixture": "monody",
+        "ms": 611.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 942,
+        "fixture": "monody",
+        "ms": 604.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 943,
+        "fixture": "monody",
+        "ms": 604,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 944,
+        "fixture": "monody",
+        "ms": 605,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 945,
+        "fixture": "monody",
+        "ms": 598.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 946,
+        "fixture": "monody",
+        "ms": 600.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 947,
+        "fixture": "monody",
+        "ms": 597.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 948,
+        "fixture": "monody",
+        "ms": 601.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 949,
+        "fixture": "monody",
+        "ms": 1478.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 950,
+        "fixture": "quartet",
+        "ms": 734.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 951,
+        "fixture": "monody",
+        "ms": 650.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 952,
+        "fixture": "monody",
+        "ms": 648.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 953,
+        "fixture": "monody",
+        "ms": 637.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 954,
+        "fixture": "monody",
+        "ms": 641.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 955,
+        "fixture": "monody",
+        "ms": 622,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 956,
+        "fixture": "monody",
+        "ms": 602.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 957,
+        "fixture": "monody",
+        "ms": 617.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 958,
+        "fixture": "monody",
+        "ms": 625.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 959,
+        "fixture": "monody",
+        "ms": 633.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 960,
+        "fixture": "quartet",
+        "ms": 676.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 961,
+        "fixture": "monody",
+        "ms": 600.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 962,
+        "fixture": "monody",
+        "ms": 598.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 963,
+        "fixture": "monody",
+        "ms": 627.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 964,
+        "fixture": "monody",
+        "ms": 608.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 965,
+        "fixture": "monody",
+        "ms": 601.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 966,
+        "fixture": "monody",
+        "ms": 632.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 967,
+        "fixture": "monody",
+        "ms": 611.6999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 968,
+        "fixture": "monody",
+        "ms": 612.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 969,
+        "fixture": "monody",
+        "ms": 603,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 970,
+        "fixture": "quartet",
+        "ms": 701.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 971,
+        "fixture": "monody",
+        "ms": 627,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 972,
+        "fixture": "monody",
+        "ms": 622,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 973,
+        "fixture": "monody",
+        "ms": 619.0999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 974,
+        "fixture": "monody",
+        "ms": 621.6000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 975,
+        "fixture": "monody",
+        "ms": 614.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 976,
+        "fixture": "monody",
+        "ms": 609.3000000007451,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 977,
+        "fixture": "monody",
+        "ms": 608.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 978,
+        "fixture": "monody",
+        "ms": 611,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 979,
+        "fixture": "monody",
+        "ms": 598.7999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 980,
+        "fixture": "quartet",
+        "ms": 689.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 981,
+        "fixture": "monody",
+        "ms": 621.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 982,
+        "fixture": "monody",
+        "ms": 615.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 983,
+        "fixture": "monody",
+        "ms": 613.5,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 984,
+        "fixture": "monody",
+        "ms": 608.3999999994412,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 985,
+        "fixture": "monody",
+        "ms": 614.1000000005588,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 986,
+        "fixture": "monody",
+        "ms": 613.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 987,
+        "fixture": "monody",
+        "ms": 609.1999999992549,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 988,
+        "fixture": "monody",
+        "ms": 606.9000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 989,
+        "fixture": "monody",
+        "ms": 606.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 990,
+        "fixture": "quartet",
+        "ms": 668,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 991,
+        "fixture": "monody",
+        "ms": 614,
+        "linearBytes": 134217728,
+        "sync": "full"
+      },
+      {
+        "i": 992,
+        "fixture": "monody",
+        "ms": 613.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 993,
+        "fixture": "monody",
+        "ms": 615.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 994,
+        "fixture": "monody",
+        "ms": 613.2999999998137,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 995,
+        "fixture": "monody",
+        "ms": 615.7000000001863,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 996,
+        "fixture": "monody",
+        "ms": 614,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 997,
+        "fixture": "monody",
+        "ms": 607.4000000003725,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 998,
+        "fixture": "monody",
+        "ms": 608.5999999996275,
+        "linearBytes": 134217728,
+        "sync": "diff"
+      },
+      {
+        "i": 999,
+        "fixture": "monody",
+        "ms": 1494.2000000001863,
+        "linearBytes": 134217728,
+        "sync": "full"
+      }
+    ],
+    "warm": {
+      "baseline/monody": {
+        "latency": {
+          "n": 30,
+          "min": 602.3999999999069,
+          "p50": 629.7999999998137,
+          "p95": 1264.2000000001863,
+          "max": 1303
+        },
+        "ready": {
+          "n": 30,
+          "min": 605.7999999998137,
+          "p50": 637.6000000000931,
+          "p95": 1268.8999999999069,
+          "max": 1309.6999999997206
+        },
+        "maxLinearBytes": 268435456
+      },
+      "baseline/quartet": {
+        "latency": {
+          "n": 30,
+          "min": 669.7999999998137,
+          "p50": 679.1999999997206,
+          "p95": 711.5,
+          "max": 748.1000000000931
+        },
+        "ready": {
+          "n": 30,
+          "min": 677.5,
+          "p50": 687.5999999996275,
+          "p95": 723.8999999999069,
+          "max": 757.6000000000931
+        },
+        "maxLinearBytes": 268435456
+      },
+      "oz-memory-128/monody": {
+        "latency": {
+          "n": 30,
+          "min": 603.5,
+          "p50": 632.7000000001863,
+          "p95": 1207.5,
+          "max": 1212.9000000003725
+        },
+        "ready": {
+          "n": 30,
+          "min": 612,
+          "p50": 637.2000000001863,
+          "p95": 1210.8000000002794,
+          "max": 1216.0000000004657
+        },
+        "maxLinearBytes": 134217728
+      },
+      "oz-memory-128/quartet": {
+        "latency": {
+          "n": 30,
+          "min": 663.8000000002794,
+          "p50": 677.8999999999069,
+          "p95": 701,
+          "max": 740.5
+        },
+        "ready": {
+          "n": 30,
+          "min": 672.8999999999069,
+          "p50": 687.5999999996275,
+          "p95": 709.2999999998137,
+          "max": 750.3999999999069
+        },
+        "maxLinearBytes": 134217728
+      }
+    },
+    "stressSummary": {
+      "jobs": 1000,
+      "failures": 0,
+      "latency": {
+        "n": 1000,
+        "min": 589.5,
+        "p50": 614,
+        "p95": 696.3999999999069,
+        "max": 1559
+      },
+      "peakLinearBytes": 134217728,
+      "slopeBytesPerJob": 0
+    },
+    "scope": "Allocated per-pass linear memory, not JS heap, RSS, or retained process memory; physical devices NOT RUN."
+  }
+}

@@ -23,6 +23,8 @@ Runs actual existing regression tests, same native/Node corpus, phase02/03 brows
 
 `.github/workflows/phase05-experiments.yml`; `scripts/phase05/{profiles.py,relink.sh,corpus.sh,equivalence.py,browser.sh,interleaved.sh,warm.mjs,review.py}`; `tests/phase05/{test_profiles.py,test_equivalence.py}`; updated status/README/ADR/report; archived original HTTP ZIP and README. No changes to phase01 build files, phase04 comparator, or test thresholds.
 
+Gate state at implementation (superseded by the empirical review below):
+
 | Criterion | Status |
 |---|---|
 | Pin/archive phase04 HTTP and fonts | PASS; ZIP SHA-256 matches and integrity verified |
@@ -36,3 +38,40 @@ Runs actual existing regression tests, same native/Node corpus, phase02/03 brows
 | Release selection and phase06 handoff | BLOCKED pending empirical review; baseline retained |
 
 Existing regressions: `python3 -m unittest discover -s tests -v` 37/37 PASS; `node --test tests/phase02/*.test.mjs tests/phase03/*.test.mjs` 13/13 PASS; phase00 lock metadata PASS (full archive verification NOT RUN locally). The exact pinned upstream recipe was fetched at its pinned commit and tested: baseline unchanged, one line changed per candidate. Local command: `python3 -m unittest discover -s tests/phase05 -v` (6 PASS), `bash -n` per shell file, `python3 -m py_compile scripts/phase05/*.py`, `node --check scripts/phase05/warm.mjs`, PyYAML parse. Local environment lacks pinned SDK, Docker and matched ChromeDriver, so no Wasm build or actual browser regression was executed locally. CI uploads all evidence including rejected candidates, raw output signatures/logs and `review.json`. A measurement PASS is not strict native parity or mobile readiness. Do not select or release optimized assets until actual measurements are reviewed; if no defensible advantage retain baseline. Handoff to phase06 only after review.
+
+## Empirical review — 2026-12-18
+
+Evidence: phase 05b run [50031061025](https://github.com/LilyForge/lilypond-wasm/actions/runs/50031061025) (commit 57de7f1, full factorial of the four pre-registered profiles, same clean build objects) and phase 06 run [50055016624](https://github.com/LilyForge/lilypond-wasm/actions/runs/50055016624) (matched alternating baseline vs -Oz/128 MiB). Original artifacts verified against GitHub digests; machine-readable review and raw browser trials archived unmodified under `benchmarks/archives/50031061025/` and `benchmarks/archives/50055016624/`. Headless Chrome 158, Linux x86_64, one run each: desktop evidence only.
+
+All four profiles: build PASS, exact variant-to-baseline corpus signatures PASS (exit code, exact error/warning diagnostics and outputs for every fixture and format), existing browser regressions PASS, 1,000-job stress with zero failures. Strict native graphical parity remains FAIL identically for every profile (inherited phase 04 deviations, not introduced by any variant).
+
+| Metric (p50 unless noted) | baseline -O2/256 | link-oz | memory-128 | oz-memory-128 |
+|---|---:|---:|---:|---:|
+| Raw assets (bytes) | 31,410,396 | 29,765,535 (−5.2%) | 31,410,396 | 29,765,535 (−5.2%) |
+| Actual Brotli cold core transfer (bytes) | 19,284,149 | 18,813,487 (−2.4%) | 19,278,828 | 18,816,835 (−2.4%) |
+| Allocated linear memory, max of 30 | 256 MiB | 256 MiB | 128 MiB | 128 MiB (−50%) |
+| Wasm compile, cold (ms) | 1270.1 | 1222.8 | 1274.9 | 1187.2 (−6.5%) |
+| Wasm compile, cached new worker (ms) | 1253.3 | 1192.8 | 1221.8 | 1151.3 (−8.1%) |
+| Preload, cold (ms) | 571.5 | 603.6 | 573.4 | 597.4 (+4.5%) |
+| Warm monody compile p50 / p95 (ms) | 589.0 / 639.2 | 587.3 / 621.6 | 606.0 / 648.8 | 593.7 / 639.1 |
+| Warm quartet compile p50 / p95 (ms) | 642.4 / 673.0 | 643.1 / 676.8 | 643.4 / 665.4 | 640.5 / 670.5 |
+| 1,000-job stress p50 / p95 (ms) | 483.1 / 527.4 | 468.9 / 527.7 | 478.6 / 517.1 | 472.7 / 548.0 |
+| Final link time (ms) | 16,563 | 23,957 | 17,127 | 24,337 |
+
+Phase 06 matched alternating run (30 samples per fixture and profile): monody p50 629.8 vs 632.7 ms, quartet 679.2 vs 677.9 ms, peak allocated linear memory 256 vs 128 MiB; 1,000 real scheduler jobs on -Oz/128 MiB with zero failures, slope 0 bytes/job.
+
+Interpretation: byte size, transfer, Wasm compile time and allocated linear memory improve consistently for oz-memory-128; warm latency differences are within single-run variability in both runs (no latency claim either way). The review placed all four profiles on the Pareto frontier because latency noise prevents strict dominance.
+
+Open conditions (not covered by this evidence):
+- Memory growth is untested: in all 270 linear-memory observations (phases 05b and 06) memory never grew beyond its initial size, so the growth path from 128 MiB (and its behavior on iPadOS/Android) has not been exercised by any real score.
+- No RSS, retained JS heap or physical-device measurement; mobile memory benefit is plausible, not demonstrated.
+- No PGO, compile-level LTO or binary splitting evaluated (deferred, see ADR).
+
+| Criterion | Status |
+|---|---|
+| At least two measured configurations beyond baseline with raw data, same version | PASS (three variants, archived) |
+| No critical functional regression vs baseline | PASS (exact signatures); strict native parity FAIL inherited, unchanged |
+| Offline assets complete, provenance retained | PASS for oz-memory-128 (phase 08 offline gate; pinned and reproduced byte-identically by two source rebuilds) |
+| Mobile memory, physical devices | NOT RUN (phase 10) |
+| Memory growth beyond initial size | NOT RUN |
+| Profile selection | See `docs/adr/phase05-profile-selection.md` |

@@ -1,0 +1,3911 @@
+{
+  "capabilities": {
+    "acceptInsecureCerts": false,
+    "browserName": "chrome",
+    "browserVersion": "158.0.8127.88",
+    "chrome": {
+      "chromedriverVersion": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+      "userDataDir": "/tmp/org.chromium.Chromium.scoped_dir.5Mb4bO"
+    },
+    "fedcm:accounts": true,
+    "goog:chromeOptions": {
+      "debuggerAddress": "localhost:33511"
+    },
+    "goog:processID": 165802,
+    "networkConnectionEnabled": false,
+    "pageLoadStrategy": "normal",
+    "platformName": "linux",
+    "proxy": {},
+    "setWindowRect": true,
+    "strictFileInteractability": false,
+    "timeouts": {
+      "implicit": 0,
+      "pageLoad": 300000,
+      "script": 30000
+    },
+    "unhandledPromptBehavior": "dismiss and notify",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "webauthn:extension:cmtgKey": true,
+    "webauthn:extension:credBlob": true,
+    "webauthn:extension:largeBlob": true,
+    "webauthn:extension:minPinLength": true,
+    "webauthn:extension:prf": true,
+    "webauthn:virtualAuthenticators": true
+  },
+  "result": {
+    "status": "PASS",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "trials": [
+      {
+        "profile": "baseline",
+        "scenario": "warm-preload",
+        "elapsedMs": 330.20000000018626
+      },
+      {
+        "profile": "link-oz",
+        "scenario": "warm-preload",
+        "elapsedMs": 271.09999999962747
+      },
+      {
+        "profile": "memory-128",
+        "scenario": "warm-preload",
+        "elapsedMs": 262.80000000074506
+      },
+      {
+        "profile": "oz-memory-128",
+        "scenario": "warm-preload",
+        "elapsedMs": 271.79999999981374
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warmup",
+        "trial": -1,
+        "elapsedMs": 1302.6000000005588,
+        "decodeMs": 4.7000000001862645,
+        "hostReadyMs": 1307.300000000745,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warmup",
+        "trial": -1,
+        "elapsedMs": 1205.300000000745,
+        "decodeMs": 3,
+        "hostReadyMs": 1208.300000000745,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warmup",
+        "trial": -1,
+        "elapsedMs": 1265,
+        "decodeMs": 5.2000000001862645,
+        "hostReadyMs": 1270.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warmup",
+        "trial": -1,
+        "elapsedMs": 1176.7999999998137,
+        "decodeMs": 2.900000000372529,
+        "hostReadyMs": 1179.7000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 0,
+        "elapsedMs": 604.4000000003725,
+        "decodeMs": 3.900000000372529,
+        "hostReadyMs": 608.3000000007451,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 0,
+        "elapsedMs": 621.5999999996275,
+        "decodeMs": 8.800000000745058,
+        "hostReadyMs": 630.4000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 0,
+        "elapsedMs": 608,
+        "decodeMs": 3.1000000005587935,
+        "hostReadyMs": 611.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 0,
+        "elapsedMs": 628.7999999998137,
+        "decodeMs": 9,
+        "hostReadyMs": 637.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 1,
+        "elapsedMs": 602.5,
+        "decodeMs": 3,
+        "hostReadyMs": 605.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 1,
+        "elapsedMs": 617.6999999992549,
+        "decodeMs": 2.900000000372529,
+        "hostReadyMs": 620.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 1,
+        "elapsedMs": 625.4000000003725,
+        "decodeMs": 9.200000000186265,
+        "hostReadyMs": 634.6000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 1,
+        "elapsedMs": 654,
+        "decodeMs": 2.7999999998137355,
+        "hostReadyMs": 656.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 2,
+        "elapsedMs": 581.0999999996275,
+        "decodeMs": 2.900000000372529,
+        "hostReadyMs": 584,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 2,
+        "elapsedMs": 628.2999999998137,
+        "decodeMs": 2.900000000372529,
+        "hostReadyMs": 631.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 2,
+        "elapsedMs": 627.2000000001863,
+        "decodeMs": 11.299999999813735,
+        "hostReadyMs": 638.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 2,
+        "elapsedMs": 586.6999999992549,
+        "decodeMs": 11.100000000558794,
+        "hostReadyMs": 597.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 3,
+        "elapsedMs": 597.2999999998137,
+        "decodeMs": 7.800000000745058,
+        "hostReadyMs": 605.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 3,
+        "elapsedMs": 565,
+        "decodeMs": 7.599999999627471,
+        "hostReadyMs": 572.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 3,
+        "elapsedMs": 584.7000000001863,
+        "decodeMs": 9.699999999254942,
+        "hostReadyMs": 594.3999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 3,
+        "elapsedMs": 638.7000000001863,
+        "decodeMs": 2.900000000372529,
+        "hostReadyMs": 641.6000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 4,
+        "elapsedMs": 559.7999999998137,
+        "decodeMs": 3,
+        "hostReadyMs": 562.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 4,
+        "elapsedMs": 570,
+        "decodeMs": 6.5,
+        "hostReadyMs": 576.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 4,
+        "elapsedMs": 565.3999999994412,
+        "decodeMs": 7,
+        "hostReadyMs": 572.3999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 4,
+        "elapsedMs": 548.9000000003725,
+        "decodeMs": 3,
+        "hostReadyMs": 551.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 5,
+        "elapsedMs": 568,
+        "decodeMs": 12.900000000372529,
+        "hostReadyMs": 580.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 5,
+        "elapsedMs": 624.3999999994412,
+        "decodeMs": 8.299999999813735,
+        "hostReadyMs": 632.6999999992549,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 5,
+        "elapsedMs": 614.7999999998137,
+        "decodeMs": 21.799999999813735,
+        "hostReadyMs": 636.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 5,
+        "elapsedMs": 577.7000000001863,
+        "decodeMs": 2.900000000372529,
+        "hostReadyMs": 580.6000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 6,
+        "elapsedMs": 537.9000000003725,
+        "decodeMs": 11.399999999441206,
+        "hostReadyMs": 549.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 6,
+        "elapsedMs": 575.6000000005588,
+        "decodeMs": 8.599999999627471,
+        "hostReadyMs": 584.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 6,
+        "elapsedMs": 572.4000000003725,
+        "decodeMs": 7.900000000372529,
+        "hostReadyMs": 580.3000000007451,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 6,
+        "elapsedMs": 606,
+        "decodeMs": 14.800000000745058,
+        "hostReadyMs": 620.8000000007451,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 7,
+        "elapsedMs": 573.7999999998137,
+        "decodeMs": 9.600000000558794,
+        "hostReadyMs": 583.4000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 7,
+        "elapsedMs": 587.9000000003725,
+        "decodeMs": 9.200000000186265,
+        "hostReadyMs": 597.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 7,
+        "elapsedMs": 555.7000000001863,
+        "decodeMs": 2.900000000372529,
+        "hostReadyMs": 558.6000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 7,
+        "elapsedMs": 554.3999999994412,
+        "decodeMs": 3,
+        "hostReadyMs": 557.3999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 8,
+        "elapsedMs": 578.0999999996275,
+        "decodeMs": 13,
+        "hostReadyMs": 591.0999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 8,
+        "elapsedMs": 576.0999999996275,
+        "decodeMs": 9.799999999813735,
+        "hostReadyMs": 585.8999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 8,
+        "elapsedMs": 624.4000000003725,
+        "decodeMs": 8.5,
+        "hostReadyMs": 632.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 8,
+        "elapsedMs": 565.9000000003725,
+        "decodeMs": 3,
+        "hostReadyMs": 568.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 9,
+        "elapsedMs": 576.2999999998137,
+        "decodeMs": 8.800000000745058,
+        "hostReadyMs": 585.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 9,
+        "elapsedMs": 546.2999999998137,
+        "decodeMs": 4,
+        "hostReadyMs": 550.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 9,
+        "elapsedMs": 587,
+        "decodeMs": 10.299999999813735,
+        "hostReadyMs": 597.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 9,
+        "elapsedMs": 628.5,
+        "decodeMs": 3,
+        "hostReadyMs": 631.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 10,
+        "elapsedMs": 577.0999999996275,
+        "decodeMs": 9.100000000558794,
+        "hostReadyMs": 586.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 10,
+        "elapsedMs": 566.7999999998137,
+        "decodeMs": 10.900000000372529,
+        "hostReadyMs": 577.7000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 10,
+        "elapsedMs": 557,
+        "decodeMs": 13.799999999813735,
+        "hostReadyMs": 570.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 10,
+        "elapsedMs": 612.5999999996275,
+        "decodeMs": 3.099999999627471,
+        "hostReadyMs": 615.6999999992549,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 11,
+        "elapsedMs": 567.7000000001863,
+        "decodeMs": 22.899999999441206,
+        "hostReadyMs": 590.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 11,
+        "elapsedMs": 587.7999999998137,
+        "decodeMs": 9.200000000186265,
+        "hostReadyMs": 597,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 11,
+        "elapsedMs": 584.8000000007451,
+        "decodeMs": 8.599999999627471,
+        "hostReadyMs": 593.4000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 11,
+        "elapsedMs": 595.3999999994412,
+        "decodeMs": 2.900000000372529,
+        "hostReadyMs": 598.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 12,
+        "elapsedMs": 570.1000000005588,
+        "decodeMs": 3.099999999627471,
+        "hostReadyMs": 573.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 12,
+        "elapsedMs": 648.7999999998137,
+        "decodeMs": 6.7000000001862645,
+        "hostReadyMs": 655.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 12,
+        "elapsedMs": 587.2999999998137,
+        "decodeMs": 8.800000000745058,
+        "hostReadyMs": 596.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 12,
+        "elapsedMs": 591.9000000003725,
+        "decodeMs": 3,
+        "hostReadyMs": 594.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 13,
+        "elapsedMs": 578.0999999996275,
+        "decodeMs": 12.299999999813735,
+        "hostReadyMs": 590.3999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 13,
+        "elapsedMs": 595.7999999998137,
+        "decodeMs": 3.2000000001862645,
+        "hostReadyMs": 599,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 13,
+        "elapsedMs": 586.7999999998137,
+        "decodeMs": 5.5,
+        "hostReadyMs": 592.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 13,
+        "elapsedMs": 603.0999999996275,
+        "decodeMs": 3,
+        "hostReadyMs": 606.0999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 14,
+        "elapsedMs": 574.5999999996275,
+        "decodeMs": 15,
+        "hostReadyMs": 589.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 14,
+        "elapsedMs": 603.0999999996275,
+        "decodeMs": 10.900000000372529,
+        "hostReadyMs": 614,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 14,
+        "elapsedMs": 593.7000000001863,
+        "decodeMs": 9.200000000186265,
+        "hostReadyMs": 602.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 14,
+        "elapsedMs": 620,
+        "decodeMs": 3,
+        "hostReadyMs": 623,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 15,
+        "elapsedMs": 595.3999999994412,
+        "decodeMs": 7.1000000005587935,
+        "hostReadyMs": 602.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 15,
+        "elapsedMs": 577.5,
+        "decodeMs": 8.700000000186265,
+        "hostReadyMs": 586.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 15,
+        "elapsedMs": 611.9000000003725,
+        "decodeMs": 3.099999999627471,
+        "hostReadyMs": 615,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 15,
+        "elapsedMs": 568.2000000001863,
+        "decodeMs": 7.699999999254942,
+        "hostReadyMs": 575.8999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 16,
+        "elapsedMs": 587.1000000005588,
+        "decodeMs": 14.599999999627471,
+        "hostReadyMs": 601.7000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 16,
+        "elapsedMs": 592.3000000007451,
+        "decodeMs": 8.199999999254942,
+        "hostReadyMs": 600.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 16,
+        "elapsedMs": 584.2000000001863,
+        "decodeMs": 5.2999999998137355,
+        "hostReadyMs": 589.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 16,
+        "elapsedMs": 613.7999999998137,
+        "decodeMs": 4.7999999998137355,
+        "hostReadyMs": 618.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 17,
+        "elapsedMs": 634.6999999992549,
+        "decodeMs": 7.400000000372529,
+        "hostReadyMs": 642.0999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 17,
+        "elapsedMs": 618.0999999996275,
+        "decodeMs": 4.1000000005587935,
+        "hostReadyMs": 622.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 17,
+        "elapsedMs": 595.4000000003725,
+        "decodeMs": 3.099999999627471,
+        "hostReadyMs": 598.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 17,
+        "elapsedMs": 591.9000000003725,
+        "decodeMs": 8.099999999627471,
+        "hostReadyMs": 600,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 18,
+        "elapsedMs": 593.3999999994412,
+        "decodeMs": 9.5,
+        "hostReadyMs": 602.8999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 18,
+        "elapsedMs": 586.5,
+        "decodeMs": 3.8999999994412065,
+        "hostReadyMs": 590.3999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 18,
+        "elapsedMs": 631.2000000001863,
+        "decodeMs": 9.100000000558794,
+        "hostReadyMs": 640.3000000007451,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 18,
+        "elapsedMs": 606.5,
+        "decodeMs": 3.1000000005587935,
+        "hostReadyMs": 609.6000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 19,
+        "elapsedMs": 596.5,
+        "decodeMs": 3.400000000372529,
+        "hostReadyMs": 599.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 19,
+        "elapsedMs": 603.8999999994412,
+        "decodeMs": 9.800000000745058,
+        "hostReadyMs": 613.7000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 19,
+        "elapsedMs": 592,
+        "decodeMs": 3.6000000005587935,
+        "hostReadyMs": 595.6000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 19,
+        "elapsedMs": 614.4000000003725,
+        "decodeMs": 3,
+        "hostReadyMs": 617.4000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 20,
+        "elapsedMs": 559.6000000005588,
+        "decodeMs": 10.699999999254942,
+        "hostReadyMs": 570.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 20,
+        "elapsedMs": 580.2000000001863,
+        "decodeMs": 9.099999999627471,
+        "hostReadyMs": 589.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 20,
+        "elapsedMs": 572.0999999996275,
+        "decodeMs": 11.5,
+        "hostReadyMs": 583.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 20,
+        "elapsedMs": 639.2000000001863,
+        "decodeMs": 4.1000000005587935,
+        "hostReadyMs": 643.3000000007451,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 21,
+        "elapsedMs": 586.2000000001863,
+        "decodeMs": 10.399999999441206,
+        "hostReadyMs": 596.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 21,
+        "elapsedMs": 604.0999999996275,
+        "decodeMs": 3,
+        "hostReadyMs": 607.0999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 21,
+        "elapsedMs": 585.8999999994412,
+        "decodeMs": 9.5,
+        "hostReadyMs": 595.3999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 21,
+        "elapsedMs": 605,
+        "decodeMs": 3.2000000001862645,
+        "hostReadyMs": 608.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 22,
+        "elapsedMs": 565.7999999998137,
+        "decodeMs": 3.800000000745058,
+        "hostReadyMs": 569.6000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 22,
+        "elapsedMs": 625.2999999998137,
+        "decodeMs": 10.5,
+        "hostReadyMs": 635.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 22,
+        "elapsedMs": 643.6000000005588,
+        "decodeMs": 14.5,
+        "hostReadyMs": 658.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 22,
+        "elapsedMs": 649.2999999998137,
+        "decodeMs": 3.5,
+        "hostReadyMs": 652.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 23,
+        "elapsedMs": 638.7999999998137,
+        "decodeMs": 9.099999999627471,
+        "hostReadyMs": 647.8999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 23,
+        "elapsedMs": 604.1999999992549,
+        "decodeMs": 10.600000000558794,
+        "hostReadyMs": 614.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 23,
+        "elapsedMs": 616.0999999996275,
+        "decodeMs": 4.800000000745058,
+        "hostReadyMs": 620.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 23,
+        "elapsedMs": 616.4000000003725,
+        "decodeMs": 8.399999999441206,
+        "hostReadyMs": 624.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 24,
+        "elapsedMs": 604.5999999996275,
+        "decodeMs": 9.700000000186265,
+        "hostReadyMs": 614.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 24,
+        "elapsedMs": 603.4000000003725,
+        "decodeMs": 9.599999999627471,
+        "hostReadyMs": 613,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 24,
+        "elapsedMs": 610.5999999996275,
+        "decodeMs": 13,
+        "hostReadyMs": 623.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 24,
+        "elapsedMs": 590.4000000003725,
+        "decodeMs": 7.7999999998137355,
+        "hostReadyMs": 598.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 25,
+        "elapsedMs": 609.9000000003725,
+        "decodeMs": 8.099999999627471,
+        "hostReadyMs": 618,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 25,
+        "elapsedMs": 589.8999999994412,
+        "decodeMs": 8.600000000558794,
+        "hostReadyMs": 598.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 25,
+        "elapsedMs": 613.8000000007451,
+        "decodeMs": 11.599999999627471,
+        "hostReadyMs": 625.4000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 25,
+        "elapsedMs": 588.2000000001863,
+        "decodeMs": 2.900000000372529,
+        "hostReadyMs": 591.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 26,
+        "elapsedMs": 608.7000000001863,
+        "decodeMs": 5.199999999254942,
+        "hostReadyMs": 613.8999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 26,
+        "elapsedMs": 639.0999999996275,
+        "decodeMs": 4.5,
+        "hostReadyMs": 643.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 26,
+        "elapsedMs": 592.7999999998137,
+        "decodeMs": 4.2999999998137355,
+        "hostReadyMs": 597.0999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 26,
+        "elapsedMs": 605.8999999994412,
+        "decodeMs": 3.1000000005587935,
+        "hostReadyMs": 609,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 27,
+        "elapsedMs": 583.2999999998137,
+        "decodeMs": 9,
+        "hostReadyMs": 592.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 27,
+        "elapsedMs": 585.7999999998137,
+        "decodeMs": 9.400000000372529,
+        "hostReadyMs": 595.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 27,
+        "elapsedMs": 590.9000000003725,
+        "decodeMs": 15.900000000372529,
+        "hostReadyMs": 606.8000000007451,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 27,
+        "elapsedMs": 625.5999999996275,
+        "decodeMs": 3,
+        "hostReadyMs": 628.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 28,
+        "elapsedMs": 589.7999999998137,
+        "decodeMs": 13.299999999813735,
+        "hostReadyMs": 603.0999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 28,
+        "elapsedMs": 589,
+        "decodeMs": 12.100000000558794,
+        "hostReadyMs": 601.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 28,
+        "elapsedMs": 571.5,
+        "decodeMs": 4.1000000005587935,
+        "hostReadyMs": 575.6000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 28,
+        "elapsedMs": 589,
+        "decodeMs": 3.199999999254942,
+        "hostReadyMs": 592.1999999992549,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 29,
+        "elapsedMs": 585.5,
+        "decodeMs": 11.700000000186265,
+        "hostReadyMs": 597.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 29,
+        "elapsedMs": 634.2999999998137,
+        "decodeMs": 3.599999999627471,
+        "hostReadyMs": 637.8999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 29,
+        "elapsedMs": 625,
+        "decodeMs": 7.199999999254942,
+        "hostReadyMs": 632.1999999992549,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "monody",
+        "scenario": "warm",
+        "trial": 29,
+        "elapsedMs": 583.5,
+        "decodeMs": 3.7000000001862645,
+        "hostReadyMs": 587.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "ac730d4f30bcb44170fb4791f03bc8adeaf849b2f8dc5ec42158e51d105c6332"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warmup",
+        "trial": -1,
+        "elapsedMs": 666.5999999996275,
+        "decodeMs": 11.700000000186265,
+        "hostReadyMs": 678.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warmup",
+        "trial": -1,
+        "elapsedMs": 649.8999999994412,
+        "decodeMs": 3.7999999998137355,
+        "hostReadyMs": 653.6999999992549,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warmup",
+        "trial": -1,
+        "elapsedMs": 647,
+        "decodeMs": 18.600000000558794,
+        "hostReadyMs": 665.6000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warmup",
+        "trial": -1,
+        "elapsedMs": 672.5999999996275,
+        "decodeMs": 14.300000000745058,
+        "hostReadyMs": 686.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 0,
+        "elapsedMs": 662.4000000003725,
+        "decodeMs": 9.399999999441206,
+        "hostReadyMs": 671.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 0,
+        "elapsedMs": 645.2999999998137,
+        "decodeMs": 3.7000000001862645,
+        "hostReadyMs": 649,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 0,
+        "elapsedMs": 654.2000000001863,
+        "decodeMs": 9.400000000372529,
+        "hostReadyMs": 663.6000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 0,
+        "elapsedMs": 648.7000000001863,
+        "decodeMs": 8.5,
+        "hostReadyMs": 657.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 1,
+        "elapsedMs": 625.3999999994412,
+        "decodeMs": 3.800000000745058,
+        "hostReadyMs": 629.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 1,
+        "elapsedMs": 627.2999999998137,
+        "decodeMs": 10.099999999627471,
+        "hostReadyMs": 637.3999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 1,
+        "elapsedMs": 626,
+        "decodeMs": 9.5,
+        "hostReadyMs": 635.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 1,
+        "elapsedMs": 642.4000000003725,
+        "decodeMs": 8.799999999813735,
+        "hostReadyMs": 651.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 2,
+        "elapsedMs": 646.3000000007451,
+        "decodeMs": 5.8999999994412065,
+        "hostReadyMs": 652.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 2,
+        "elapsedMs": 640.5,
+        "decodeMs": 9.5,
+        "hostReadyMs": 650,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 2,
+        "elapsedMs": 643.4000000003725,
+        "decodeMs": 8.799999999813735,
+        "hostReadyMs": 652.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 2,
+        "elapsedMs": 631.7999999998137,
+        "decodeMs": 3.900000000372529,
+        "hostReadyMs": 635.7000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 3,
+        "elapsedMs": 624.2000000001863,
+        "decodeMs": 8.599999999627471,
+        "hostReadyMs": 632.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 3,
+        "elapsedMs": 634,
+        "decodeMs": 8.399999999441206,
+        "hostReadyMs": 642.3999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 3,
+        "elapsedMs": 676.7999999998137,
+        "decodeMs": 20.799999999813735,
+        "hostReadyMs": 697.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 3,
+        "elapsedMs": 650.7999999998137,
+        "decodeMs": 3.7999999998137355,
+        "hostReadyMs": 654.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 4,
+        "elapsedMs": 659,
+        "decodeMs": 3.8999999994412065,
+        "hostReadyMs": 662.8999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 4,
+        "elapsedMs": 639.1000000005588,
+        "decodeMs": 7.7999999998137355,
+        "hostReadyMs": 646.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 4,
+        "elapsedMs": 649.6000000005588,
+        "decodeMs": 3.699999999254942,
+        "hostReadyMs": 653.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 4,
+        "elapsedMs": 655.0999999996275,
+        "decodeMs": 3.900000000372529,
+        "hostReadyMs": 659,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 5,
+        "elapsedMs": 665.7000000001863,
+        "decodeMs": 13.400000000372529,
+        "hostReadyMs": 679.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 5,
+        "elapsedMs": 651.5,
+        "decodeMs": 17.40000000037253,
+        "hostReadyMs": 668.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 5,
+        "elapsedMs": 661.7999999998137,
+        "decodeMs": 4.7999999998137355,
+        "hostReadyMs": 666.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 5,
+        "elapsedMs": 666.7999999998137,
+        "decodeMs": 11.600000000558794,
+        "hostReadyMs": 678.4000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 6,
+        "elapsedMs": 638.4000000003725,
+        "decodeMs": 9.399999999441206,
+        "hostReadyMs": 647.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 6,
+        "elapsedMs": 673,
+        "decodeMs": 10.599999999627471,
+        "hostReadyMs": 683.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 6,
+        "elapsedMs": 652,
+        "decodeMs": 10.400000000372529,
+        "hostReadyMs": 662.4000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 6,
+        "elapsedMs": 646.3999999994412,
+        "decodeMs": 3.6000000005587935,
+        "hostReadyMs": 650,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 7,
+        "elapsedMs": 642.1000000005588,
+        "decodeMs": 6.8999999994412065,
+        "hostReadyMs": 649,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 7,
+        "elapsedMs": 675.6000000005588,
+        "decodeMs": 14.299999999813735,
+        "hostReadyMs": 689.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 7,
+        "elapsedMs": 655.0999999996275,
+        "decodeMs": 4,
+        "hostReadyMs": 659.0999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 7,
+        "elapsedMs": 646.0999999996275,
+        "decodeMs": 11.5,
+        "hostReadyMs": 657.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 8,
+        "elapsedMs": 656.4000000003725,
+        "decodeMs": 18.299999999813735,
+        "hostReadyMs": 674.7000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 8,
+        "elapsedMs": 661,
+        "decodeMs": 3.900000000372529,
+        "hostReadyMs": 664.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 8,
+        "elapsedMs": 649.0999999996275,
+        "decodeMs": 10.100000000558794,
+        "hostReadyMs": 659.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 8,
+        "elapsedMs": 663.2999999998137,
+        "decodeMs": 3.6000000005587935,
+        "hostReadyMs": 666.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 9,
+        "elapsedMs": 626,
+        "decodeMs": 6.599999999627471,
+        "hostReadyMs": 632.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 9,
+        "elapsedMs": 658.4000000003725,
+        "decodeMs": 5.599999999627471,
+        "hostReadyMs": 664,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 9,
+        "elapsedMs": 641.0999999996275,
+        "decodeMs": 5.6000000005587935,
+        "hostReadyMs": 646.7000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 9,
+        "elapsedMs": 656.9000000003725,
+        "decodeMs": 8.899999999441206,
+        "hostReadyMs": 665.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 10,
+        "elapsedMs": 667.2999999998137,
+        "decodeMs": 10.899999999441206,
+        "hostReadyMs": 678.1999999992549,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 10,
+        "elapsedMs": 657.4000000003725,
+        "decodeMs": 11.099999999627471,
+        "hostReadyMs": 668.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 10,
+        "elapsedMs": 643.8999999994412,
+        "decodeMs": 10.799999999813735,
+        "hostReadyMs": 654.6999999992549,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 10,
+        "elapsedMs": 653.4000000003725,
+        "decodeMs": 4,
+        "hostReadyMs": 657.4000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 11,
+        "elapsedMs": 639.7000000001863,
+        "decodeMs": 10.099999999627471,
+        "hostReadyMs": 649.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 11,
+        "elapsedMs": 638.2000000001863,
+        "decodeMs": 9.900000000372529,
+        "hostReadyMs": 648.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 11,
+        "elapsedMs": 661.7999999998137,
+        "decodeMs": 7.2000000001862645,
+        "hostReadyMs": 669,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 11,
+        "elapsedMs": 645.6000000005588,
+        "decodeMs": 3.599999999627471,
+        "hostReadyMs": 649.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 12,
+        "elapsedMs": 638.7000000001863,
+        "decodeMs": 3.7000000001862645,
+        "hostReadyMs": 642.4000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 12,
+        "elapsedMs": 631.3999999994412,
+        "decodeMs": 10.700000000186265,
+        "hostReadyMs": 642.0999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 12,
+        "elapsedMs": 631.5,
+        "decodeMs": 23.5,
+        "hostReadyMs": 655,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 12,
+        "elapsedMs": 650.0999999996275,
+        "decodeMs": 3.7999999998137355,
+        "hostReadyMs": 653.8999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 13,
+        "elapsedMs": 635.7000000001863,
+        "decodeMs": 17.899999999441206,
+        "hostReadyMs": 653.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 13,
+        "elapsedMs": 623.6999999992549,
+        "decodeMs": 14.800000000745058,
+        "hostReadyMs": 638.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 13,
+        "elapsedMs": 653,
+        "decodeMs": 9.299999999813735,
+        "hostReadyMs": 662.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 13,
+        "elapsedMs": 640.0999999996275,
+        "decodeMs": 8.600000000558794,
+        "hostReadyMs": 648.7000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 14,
+        "elapsedMs": 646.8999999994412,
+        "decodeMs": 8.600000000558794,
+        "hostReadyMs": 655.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 14,
+        "elapsedMs": 653.5999999996275,
+        "decodeMs": 10.100000000558794,
+        "hostReadyMs": 663.7000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 14,
+        "elapsedMs": 653.7000000001863,
+        "decodeMs": 5.599999999627471,
+        "hostReadyMs": 659.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 14,
+        "elapsedMs": 647.0999999996275,
+        "decodeMs": 3.5,
+        "hostReadyMs": 650.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 15,
+        "elapsedMs": 638,
+        "decodeMs": 7.099999999627471,
+        "hostReadyMs": 645.0999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 15,
+        "elapsedMs": 700.3000000007451,
+        "decodeMs": 15.699999999254942,
+        "hostReadyMs": 716,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 15,
+        "elapsedMs": 648.8999999994412,
+        "decodeMs": 3.6000000005587935,
+        "hostReadyMs": 652.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 15,
+        "elapsedMs": 689.1000000005588,
+        "decodeMs": 4,
+        "hostReadyMs": 693.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 16,
+        "elapsedMs": 636.5,
+        "decodeMs": 17.5,
+        "hostReadyMs": 654,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 16,
+        "elapsedMs": 675.6000000005588,
+        "decodeMs": 4,
+        "hostReadyMs": 679.6000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 16,
+        "elapsedMs": 643.2999999998137,
+        "decodeMs": 9.599999999627471,
+        "hostReadyMs": 652.8999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 16,
+        "elapsedMs": 641,
+        "decodeMs": 14.599999999627471,
+        "hostReadyMs": 655.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 17,
+        "elapsedMs": 644.5,
+        "decodeMs": 10.100000000558794,
+        "hostReadyMs": 654.6000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 17,
+        "elapsedMs": 665.4000000003725,
+        "decodeMs": 16.799999999813735,
+        "hostReadyMs": 682.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 17,
+        "elapsedMs": 658.8999999994412,
+        "decodeMs": 10.600000000558794,
+        "hostReadyMs": 669.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 17,
+        "elapsedMs": 663.7999999998137,
+        "decodeMs": 10.700000000186265,
+        "hostReadyMs": 674.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 18,
+        "elapsedMs": 652.0999999996275,
+        "decodeMs": 5.7000000001862645,
+        "hostReadyMs": 657.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 18,
+        "elapsedMs": 637.8999999994412,
+        "decodeMs": 9.5,
+        "hostReadyMs": 647.3999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 18,
+        "elapsedMs": 636.5999999996275,
+        "decodeMs": 10.599999999627471,
+        "hostReadyMs": 647.1999999992549,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 18,
+        "elapsedMs": 642.2000000001863,
+        "decodeMs": 10,
+        "hostReadyMs": 652.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 19,
+        "elapsedMs": 641.0999999996275,
+        "decodeMs": 8.700000000186265,
+        "hostReadyMs": 649.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 19,
+        "elapsedMs": 694.2000000001863,
+        "decodeMs": 8.700000000186265,
+        "hostReadyMs": 702.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 19,
+        "elapsedMs": 661.8999999994412,
+        "decodeMs": 7.7999999998137355,
+        "hostReadyMs": 669.6999999992549,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 19,
+        "elapsedMs": 660.7999999998137,
+        "decodeMs": 3.7999999998137355,
+        "hostReadyMs": 664.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 20,
+        "elapsedMs": 664.7999999998137,
+        "decodeMs": 3.6000000005587935,
+        "hostReadyMs": 668.4000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 20,
+        "elapsedMs": 643.4000000003725,
+        "decodeMs": 7.7999999998137355,
+        "hostReadyMs": 651.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 20,
+        "elapsedMs": 669.7999999998137,
+        "decodeMs": 12.799999999813735,
+        "hostReadyMs": 682.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 20,
+        "elapsedMs": 638.2999999998137,
+        "decodeMs": 3.7000000001862645,
+        "hostReadyMs": 642,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 21,
+        "elapsedMs": 625.2999999998137,
+        "decodeMs": 15,
+        "hostReadyMs": 640.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 21,
+        "elapsedMs": 670.5,
+        "decodeMs": 5.3999999994412065,
+        "hostReadyMs": 675.8999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 21,
+        "elapsedMs": 661.7000000001863,
+        "decodeMs": 10.599999999627471,
+        "hostReadyMs": 672.2999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 21,
+        "elapsedMs": 643.0999999996275,
+        "decodeMs": 3.7000000001862645,
+        "hostReadyMs": 646.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 22,
+        "elapsedMs": 639.7999999998137,
+        "decodeMs": 7,
+        "hostReadyMs": 646.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 22,
+        "elapsedMs": 638.6999999992549,
+        "decodeMs": 10.300000000745058,
+        "hostReadyMs": 649,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 22,
+        "elapsedMs": 622,
+        "decodeMs": 11.099999999627471,
+        "hostReadyMs": 633.0999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 22,
+        "elapsedMs": 633.7000000001863,
+        "decodeMs": 3.7000000001862645,
+        "hostReadyMs": 637.4000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 23,
+        "elapsedMs": 624.2999999998137,
+        "decodeMs": 8.400000000372529,
+        "hostReadyMs": 632.7000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 23,
+        "elapsedMs": 637.9000000003725,
+        "decodeMs": 13.099999999627471,
+        "hostReadyMs": 651,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 23,
+        "elapsedMs": 627.3000000007451,
+        "decodeMs": 13,
+        "hostReadyMs": 640.3000000007451,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 23,
+        "elapsedMs": 640.1000000005588,
+        "decodeMs": 3.7999999998137355,
+        "hostReadyMs": 643.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 24,
+        "elapsedMs": 648,
+        "decodeMs": 12.900000000372529,
+        "hostReadyMs": 660.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 24,
+        "elapsedMs": 637.2000000001863,
+        "decodeMs": 8.700000000186265,
+        "hostReadyMs": 645.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 24,
+        "elapsedMs": 639.8000000007451,
+        "decodeMs": 9.299999999813735,
+        "hostReadyMs": 649.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 24,
+        "elapsedMs": 605.1999999992549,
+        "decodeMs": 9,
+        "hostReadyMs": 614.1999999992549,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 25,
+        "elapsedMs": 655.0999999996275,
+        "decodeMs": 9.5,
+        "hostReadyMs": 664.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 25,
+        "elapsedMs": 610.5,
+        "decodeMs": 9.700000000186265,
+        "hostReadyMs": 620.2000000001863,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 25,
+        "elapsedMs": 624.8999999994412,
+        "decodeMs": 12.799999999813735,
+        "hostReadyMs": 637.6999999992549,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 25,
+        "elapsedMs": 640.5,
+        "decodeMs": 9.899999999441206,
+        "hostReadyMs": 650.3999999994412,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 26,
+        "elapsedMs": 631.7000000001863,
+        "decodeMs": 10.700000000186265,
+        "hostReadyMs": 642.4000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 26,
+        "elapsedMs": 610.3999999994412,
+        "decodeMs": 9.700000000186265,
+        "hostReadyMs": 620.0999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 26,
+        "elapsedMs": 630.2999999998137,
+        "decodeMs": 8.700000000186265,
+        "hostReadyMs": 639,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 26,
+        "elapsedMs": 631.8999999994412,
+        "decodeMs": 3.7000000001862645,
+        "hostReadyMs": 635.5999999996275,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 27,
+        "elapsedMs": 629.3999999994412,
+        "decodeMs": 10.299999999813735,
+        "hostReadyMs": 639.6999999992549,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 27,
+        "elapsedMs": 619.9000000003725,
+        "decodeMs": 9,
+        "hostReadyMs": 628.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 27,
+        "elapsedMs": 618.2000000001863,
+        "decodeMs": 7.7999999998137355,
+        "hostReadyMs": 626,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 27,
+        "elapsedMs": 626.0999999996275,
+        "decodeMs": 3.800000000745058,
+        "hostReadyMs": 629.9000000003725,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 28,
+        "elapsedMs": 611.5,
+        "decodeMs": 4,
+        "hostReadyMs": 615.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 28,
+        "elapsedMs": 607,
+        "decodeMs": 6.7999999998137355,
+        "hostReadyMs": 613.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 28,
+        "elapsedMs": 631.6000000005588,
+        "decodeMs": 8.199999999254942,
+        "hostReadyMs": 639.7999999998137,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 28,
+        "elapsedMs": 617.7999999998137,
+        "decodeMs": 3.7000000001862645,
+        "hostReadyMs": 621.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "baseline",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 29,
+        "elapsedMs": 628.7999999998137,
+        "decodeMs": 13.700000000186265,
+        "hostReadyMs": 642.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "oz-memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 29,
+        "elapsedMs": 621.3999999994412,
+        "decodeMs": 10.600000000558794,
+        "hostReadyMs": 632,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "memory-128",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 29,
+        "elapsedMs": 633.1000000005588,
+        "decodeMs": 10,
+        "hostReadyMs": 643.1000000005588,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      },
+      {
+        "profile": "link-oz",
+        "fixture": "quartet",
+        "scenario": "warm",
+        "trial": 29,
+        "elapsedMs": 621.3000000007451,
+        "decodeMs": 8.199999999254942,
+        "hostReadyMs": 629.5,
+        "fingerprints": [
+          [
+            "score.svg",
+            "6546b21cc9496eb0be2133b84d55c0bad7e79a9179f5cb96b2452bd58949066b"
+          ]
+        ]
+      }
+    ],
+    "summary": {
+      "baseline/monody": {
+        "compile": {
+          "n": 30,
+          "min": 548.9000000003725,
+          "p50": 589,
+          "p95": 639.2000000001863,
+          "max": 654
+        },
+        "firstSvgReady": {
+          "n": 30,
+          "min": 551.9000000003725,
+          "p50": 597.0999999996275,
+          "p95": 643.3000000007451,
+          "max": 656.7999999998137
+        }
+      },
+      "link-oz/monody": {
+        "compile": {
+          "n": 30,
+          "min": 537.9000000003725,
+          "p50": 587.2999999998137,
+          "p95": 621.5999999996275,
+          "max": 634.6999999992549
+        },
+        "firstSvgReady": {
+          "n": 30,
+          "min": 549.2999999998137,
+          "p50": 596.1000000005588,
+          "p95": 630.4000000003725,
+          "max": 642.0999999996275
+        }
+      },
+      "memory-128/monody": {
+        "compile": {
+          "n": 30,
+          "min": 546.2999999998137,
+          "p50": 606,
+          "p95": 648.7999999998137,
+          "max": 649.2999999998137
+        },
+        "firstSvgReady": {
+          "n": 30,
+          "min": 550.2999999998137,
+          "p50": 611.1000000005588,
+          "p95": 652.7999999998137,
+          "max": 655.5
+        }
+      },
+      "oz-memory-128/monody": {
+        "compile": {
+          "n": 30,
+          "min": 554.3999999994412,
+          "p50": 593.7000000001863,
+          "p95": 639.0999999996275,
+          "max": 643.6000000005588
+        },
+        "firstSvgReady": {
+          "n": 30,
+          "min": 557.3999999994412,
+          "p50": 599,
+          "p95": 643.5999999996275,
+          "max": 658.1000000005588
+        }
+      },
+      "baseline/quartet": {
+        "compile": {
+          "n": 30,
+          "min": 617.7999999998137,
+          "p50": 642.4000000003725,
+          "p95": 673,
+          "max": 694.2000000001863
+        },
+        "firstSvgReady": {
+          "n": 30,
+          "min": 621.5,
+          "p50": 652.5,
+          "p95": 683.5999999996275,
+          "max": 702.9000000003725
+        }
+      },
+      "link-oz/quartet": {
+        "compile": {
+          "n": 30,
+          "min": 618.2000000001863,
+          "p50": 643.0999999996275,
+          "p95": 676.7999999998137,
+          "max": 700.3000000007451
+        },
+        "firstSvgReady": {
+          "n": 30,
+          "min": 626,
+          "p50": 652.2000000001863,
+          "p95": 697.5999999996275,
+          "max": 716
+        }
+      },
+      "memory-128/quartet": {
+        "compile": {
+          "n": 30,
+          "min": 607,
+          "p50": 643.4000000003725,
+          "p95": 665.4000000003725,
+          "max": 667.2999999998137
+        },
+        "firstSvgReady": {
+          "n": 30,
+          "min": 613.7999999998137,
+          "p50": 650,
+          "p95": 678.1999999992549,
+          "max": 682.2000000001863
+        }
+      },
+      "oz-memory-128/quartet": {
+        "compile": {
+          "n": 30,
+          "min": 605.1999999992549,
+          "p50": 640.5,
+          "p95": 670.5,
+          "max": 689.1000000005588
+        },
+        "firstSvgReady": {
+          "n": 30,
+          "min": 614.1999999992549,
+          "p50": 649.7999999998137,
+          "p95": 675.8999999994412,
+          "max": 693.1000000005588
+        }
+      }
+    }
+  }
+}
