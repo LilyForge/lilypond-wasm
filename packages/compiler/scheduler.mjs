@@ -7,7 +7,9 @@ export function createScheduler(config){
   const debounce=config.debounceMs??150,maxJobs=config.maxPendingJobs??4,maxBytes=config.maxPendingBytes??48*1024*1024;
   for(const [n,min,max] of [[debounce,0,5000],[maxJobs,1,32],[maxBytes,1,128*1024*1024]])
     if(!Number.isSafeInteger(n)||n<min||n>max)throw new CompilerError('input','Invalid scheduler limits');
-  const policy=config.supersede??'adaptive',releaseOnSuspend=config.releaseModuleOnSuspend??false;
+  // Defaults keep the measured baseline: terminate a superseded preview, release everything on
+  // suspension. 'adaptive' and keeping the Module in background are opt-in until device evidence.
+  const policy=config.supersede??'terminate',releaseOnSuspend=config.releaseModuleOnSuspend??true;
   if(!['adaptive','terminate','finish'].includes(policy)||typeof releaseOnSuspend!=='boolean')throw new CompilerError('input','Invalid scheduler policy');
   const compiler=createCompiler({...config,recycleAfterJobs:config.recycleAfterJobs??50,recycleLinearBytes:config.recycleLinearBytes??384*1024*1024});
   let preview=null,exports=[],active=null,timer=null,seq=0,closed=false,suspended=false,latest=0;

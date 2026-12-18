@@ -50,8 +50,8 @@ All four profiles: build PASS, exact variant-to-baseline corpus signatures PASS 
 | Raw assets (bytes) | 31,410,396 | 29,765,535 (−5.2%) | 31,410,396 | 29,765,535 (−5.2%) |
 | Actual Brotli cold core transfer (bytes) | 19,284,149 | 18,813,487 (−2.4%) | 19,278,828 | 18,816,835 (−2.4%) |
 | Allocated linear memory, max of 30 | 256 MiB | 256 MiB | 128 MiB | 128 MiB (−50%) |
-| Wasm compile, cold (ms) | 1270.1 | 1222.8 | 1274.9 | 1187.2 (−6.5%) |
-| Wasm compile, cached new worker (ms) | 1253.3 | 1192.8 | 1221.8 | 1151.3 (−8.1%) |
+| First score compilation on a new worker, fresh profile (ms) | 1270.1 | 1222.8 | 1274.9 | 1187.2 (−6.5%) |
+| First score compilation on a new worker, cached assets (ms) | 1253.3 | 1192.8 | 1221.8 | 1151.3 (−8.1%) |
 | Preload, cold (ms) | 571.5 | 603.6 | 573.4 | 597.4 (+4.5%) |
 | Warm monody compile p50 / p95 (ms) | 589.0 / 639.2 | 587.3 / 621.6 | 606.0 / 648.8 | 593.7 / 639.1 |
 | Warm quartet compile p50 / p95 (ms) | 642.4 / 673.0 | 643.1 / 676.8 | 643.4 / 665.4 | 640.5 / 670.5 |
@@ -60,7 +60,9 @@ All four profiles: build PASS, exact variant-to-baseline corpus signatures PASS 
 
 Phase 06 matched alternating run (30 samples per fixture and profile): monody p50 629.8 vs 632.7 ms, quartet 679.2 vs 677.9 ms, peak allocated linear memory 256 vs 128 MiB; 1,000 real scheduler jobs on -Oz/128 MiB with zero failures, slope 0 bytes/job.
 
-Interpretation: byte size, transfer, Wasm compile time and allocated linear memory improve consistently for oz-memory-128; warm latency differences are within single-run variability in both runs (no latency claim either way). The review placed all four profiles on the Pareto frontier because latency noise prevents strict dominance.
+Correction 2026-12-18: the two rows above were first published as "Wasm compile"; the harness (`benchmarks/transport/browser.mjs`, `compileMs`) times the first LilyPond job after preload, which includes one-time first-job costs, not `WebAssembly.compile` alone (see phase 06 restart cost follow-up).
+
+Interpretation: byte size, transfer, first-job time and allocated linear memory improve consistently for oz-memory-128; warm latency differences are within single-run variability in both runs (no latency claim either way). The review placed all four profiles on the Pareto frontier because latency noise prevents strict dominance.
 
 Open conditions (not covered by this evidence):
 - Memory growth is untested: in all 270 linear-memory observations (phases 05b and 06) memory never grew beyond its initial size, so the growth path from 128 MiB (and its behavior on iPadOS/Android) has not been exercised by any real score.

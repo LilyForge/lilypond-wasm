@@ -92,9 +92,9 @@ export type SupersedePolicy = 'adaptive' | 'terminate' | 'finish';
 export interface SchedulerDiagnostics extends CompilerDiagnostics { readonly supersede:{readonly policy:SupersedePolicy; readonly finish:number; readonly terminate:number}; readonly restartEstimateMs:{readonly full?:number; readonly reused?:number} }
 export interface SchedulerState { readonly suspended:boolean; readonly disposed:boolean; readonly active:'preview'|'export'|null; readonly pendingJobs:number; readonly pendingBytes:number }
 export interface SchedulerConfig extends CompilerConfig { readonly debounceMs?:number; readonly maxPendingJobs?:number; readonly maxPendingBytes?:number; readonly observeVisibility?:boolean; readonly onState?:(state:SchedulerState)=>void;
-  /** Superseded active preview: adaptive (default) finishes it only when cheaper than a restart. */
+  /** Superseded active preview: terminate (default), or adaptive: finish it only when cheaper than a restart. */
   readonly supersede?:SupersedePolicy;
-  /** Also drop the retained compiled Module on suspension (lowest background memory). Default false. */
+  /** Drop the retained compiled Module on suspension (lowest background memory). Default true. */
   readonly releaseModuleOnSuspend?:boolean }
 export interface ScheduledResult { readonly outcome:'completed'|'superseded'|'cancelled'; readonly jobId:string; readonly revision?:string; readonly result?:CompileResult }
 export interface Scheduler {

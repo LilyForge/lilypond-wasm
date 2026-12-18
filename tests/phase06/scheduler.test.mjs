@@ -92,13 +92,14 @@ test('compiled Module retained across worker restarts, bound to digest, releasab
     assert.throws(()=>createCompiler({distURL:'/dist/',retainModule:1}),e=>e.kind==='input');
   }finally{WorkerStub.ready={};}
 });
-test('suspension keeps the compiled Module unless configured to release it',async()=>{
+test('suspension releases the compiled Module by default; keeping it is opt-in',async()=>{
   WorkerStub.ready={module:wasmModule,wasmSha256:sha};
   try{
-    for(const releaseModuleOnSuspend of [false,true]){
-      const s=scheduler({releaseModuleOnSuspend});const p=s.preview(r(1));await tick();last().result();await p;
-      s.suspend();assert.equal(s.getDiagnostics().retainedModule,!releaseModuleOnSuspend);assert.equal(s.getDiagnostics().terminations.suspend,1);
-      s.resume();const q=s.preview(r(2));await tick();assert.equal(last().init.module===undefined,releaseModuleOnSuspend);last().result();await q;s.dispose();
+    for(const releaseModuleOnSuspend of [false,true,undefined]){
+      const s=scheduler(releaseModuleOnSuspend===undefined?{}:{releaseModuleOnSuspend});const p=s.preview(r(1));await tick();last().result();await p;
+      const release=releaseModuleOnSuspend??true;
+      s.suspend();assert.equal(s.getDiagnostics().retainedModule,!release);assert.equal(s.getDiagnostics().terminations.suspend,1);
+      s.resume();const q=s.preview(r(2));await tick();assert.equal(last().init.module===undefined,release);last().result();await q;s.dispose();
     }
     assert.throws(()=>scheduler({supersede:'never'}),e=>e.kind==='input');
     assert.throws(()=>scheduler({releaseModuleOnSuspend:'yes'}),e=>e.kind==='input');
@@ -107,7 +108,8 @@ test('suspension keeps the compiled Module unless configured to release it',asyn
 test('adaptive supersede finishes a nearly done preview instead of restarting; overrun still terminates',async()=>{
   WorkerStub.readyDelay=80;
   try{
-    const s=scheduler();
+    assert.equal(scheduler().getDiagnostics().supersede.policy,'terminate');
+    const s=scheduler({supersede:'adaptive'});
     let p=s.preview(r(1));await sleep(100);const w=last();await sleep(30);w.result(timed);await p;   // expected ~30 ms, restart ~80 ms
     p=s.preview(r(2));await tick();assert.equal(w.last.request.revision,'2');
     const next=s.preview(r(3));assert.equal((await p).outcome,'superseded');assert.equal(w.terminated,undefined);

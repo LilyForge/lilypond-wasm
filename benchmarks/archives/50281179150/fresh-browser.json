@@ -1,0 +1,928 @@
+{
+  "capabilities": {
+    "acceptInsecureCerts": false,
+    "browserName": "chrome",
+    "browserVersion": "158.0.8127.88",
+    "chrome": {
+      "chromedriverVersion": "158.0.8127.88 (0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e-refs/branch-heads/8127_36@{#32})",
+      "userDataDir": "/tmp/org.chromium.Chromium.scoped_dir.YkoNUm"
+    },
+    "fedcm:accounts": true,
+    "goog:chromeOptions": {
+      "debuggerAddress": "localhost:42645"
+    },
+    "goog:processID": 2167,
+    "networkConnectionEnabled": false,
+    "pageLoadStrategy": "normal",
+    "platformName": "linux",
+    "proxy": {},
+    "setWindowRect": true,
+    "strictFileInteractability": false,
+    "timeouts": {
+      "implicit": 0,
+      "pageLoad": 300000,
+      "script": 30000
+    },
+    "unhandledPromptBehavior": "dismiss and notify",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "webauthn:extension:cmtgKey": true,
+    "webauthn:extension:credBlob": true,
+    "webauthn:extension:largeBlob": true,
+    "webauthn:extension:minPinLength": true,
+    "webauthn:extension:prf": true,
+    "webauthn:virtualAuthenticators": true
+  },
+  "result": {
+    "status": "PASS",
+    "mode": "fresh",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "hardwareConcurrency": 4,
+    "checks": [
+      {
+        "name": "mode selected",
+        "ok": true,
+        "detail": "fresh"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "new worker after reset",
+        "ok": true
+      },
+      {
+        "name": "module reuse matches mode",
+        "ok": true,
+        "detail": {
+          "mode": "fresh",
+          "moduleReused": false
+        }
+      },
+      {
+        "name": "output identical after restart",
+        "ok": true,
+        "detail": "fresh"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "new worker after reset",
+        "ok": true
+      },
+      {
+        "name": "module reuse matches mode",
+        "ok": true,
+        "detail": {
+          "mode": "fresh",
+          "moduleReused": false
+        }
+      },
+      {
+        "name": "output identical after restart",
+        "ok": true,
+        "detail": "fresh"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "new worker after reset",
+        "ok": true
+      },
+      {
+        "name": "module reuse matches mode",
+        "ok": true,
+        "detail": {
+          "mode": "fresh",
+          "moduleReused": false
+        }
+      },
+      {
+        "name": "output identical after restart",
+        "ok": true,
+        "detail": "fresh"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "new worker after reset",
+        "ok": true
+      },
+      {
+        "name": "module reuse matches mode",
+        "ok": true,
+        "detail": {
+          "mode": "fresh",
+          "moduleReused": false
+        }
+      },
+      {
+        "name": "output identical after restart",
+        "ok": true,
+        "detail": "fresh"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "new worker after reset",
+        "ok": true
+      },
+      {
+        "name": "module reuse matches mode",
+        "ok": true,
+        "detail": {
+          "mode": "fresh",
+          "moduleReused": false
+        }
+      },
+      {
+        "name": "output identical after restart",
+        "ok": true,
+        "detail": "fresh"
+      },
+      {
+        "name": "Module reuse count follows mode",
+        "ok": true,
+        "detail": {
+          "workerStarts": 6,
+          "moduleReuses": 0,
+          "retainedModule": false,
+          "terminations": {
+            "reset": 6
+          }
+        }
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "resume starts a new worker",
+        "ok": true
+      },
+      {
+        "name": "resume module reuse follows policy",
+        "ok": true,
+        "detail": {
+          "release": true
+        }
+      },
+      {
+        "name": "resume output identical",
+        "ok": true
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "resume starts a new worker",
+        "ok": true
+      },
+      {
+        "name": "resume module reuse follows policy",
+        "ok": true,
+        "detail": {
+          "release": true
+        }
+      },
+      {
+        "name": "resume output identical",
+        "ok": true
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "resume starts a new worker",
+        "ok": true
+      },
+      {
+        "name": "resume module reuse follows policy",
+        "ok": true,
+        "detail": {
+          "release": true
+        }
+      },
+      {
+        "name": "resume output identical",
+        "ok": true
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "resume starts a new worker",
+        "ok": true
+      },
+      {
+        "name": "resume module reuse follows policy",
+        "ok": true,
+        "detail": {
+          "release": true
+        }
+      },
+      {
+        "name": "resume output identical",
+        "ok": true
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "resume starts a new worker",
+        "ok": true
+      },
+      {
+        "name": "resume module reuse follows policy",
+        "ok": true,
+        "detail": {
+          "release": true
+        }
+      },
+      {
+        "name": "resume output identical",
+        "ok": true
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "latest edit completes",
+        "ok": true,
+        "detail": [
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "completed"
+        ]
+      },
+      {
+        "name": "final revision is the latest edit",
+        "ok": true
+      },
+      {
+        "name": "burst output identical",
+        "ok": true
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "latest edit completes",
+        "ok": true,
+        "detail": [
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "completed"
+        ]
+      },
+      {
+        "name": "final revision is the latest edit",
+        "ok": true
+      },
+      {
+        "name": "burst output identical",
+        "ok": true
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "latest edit completes",
+        "ok": true,
+        "detail": [
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "completed"
+        ]
+      },
+      {
+        "name": "final revision is the latest edit",
+        "ok": true
+      },
+      {
+        "name": "burst output identical",
+        "ok": true
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "latest edit completes",
+        "ok": true,
+        "detail": [
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "completed"
+        ]
+      },
+      {
+        "name": "final revision is the latest edit",
+        "ok": true
+      },
+      {
+        "name": "burst output identical",
+        "ok": true
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "latest edit completes",
+        "ok": true,
+        "detail": [
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "completed"
+        ]
+      },
+      {
+        "name": "final revision is the latest edit",
+        "ok": true
+      },
+      {
+        "name": "burst output identical",
+        "ok": true
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "latest edit completes",
+        "ok": true,
+        "detail": [
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "completed"
+        ]
+      },
+      {
+        "name": "final revision is the latest edit",
+        "ok": true
+      },
+      {
+        "name": "burst output identical",
+        "ok": true
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "latest edit completes",
+        "ok": true,
+        "detail": [
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "completed"
+        ]
+      },
+      {
+        "name": "final revision is the latest edit",
+        "ok": true
+      },
+      {
+        "name": "burst output identical",
+        "ok": true
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "compilation succeeded",
+        "ok": true,
+        "detail": "succeeded"
+      },
+      {
+        "name": "latest edit completes",
+        "ok": true,
+        "detail": [
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "superseded",
+          "completed"
+        ]
+      },
+      {
+        "name": "final revision is the latest edit",
+        "ok": true
+      },
+      {
+        "name": "burst output identical",
+        "ok": true
+      },
+      {
+        "name": "terminate policy never finishes a superseded preview",
+        "ok": true
+      }
+    ],
+    "rows": [
+      {
+        "scenario": "first-load",
+        "mode": "fresh",
+        "round": 0,
+        "totalMs": 1650.300000000003,
+        "preloadMs": 404.8000000000029,
+        "workerJobMs": 1244.699999999997
+      },
+      {
+        "scenario": "restart",
+        "mode": "fresh",
+        "round": 0,
+        "totalMs": 922.2000000000116,
+        "preloadMs": 286.1000000000058,
+        "workerJobMs": 635.0999999999913,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "restart",
+        "mode": "fresh",
+        "round": 1,
+        "totalMs": 925,
+        "preloadMs": 280.6999999999971,
+        "workerJobMs": 643.0999999999913,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "restart",
+        "mode": "fresh",
+        "round": 2,
+        "totalMs": 910.6999999999971,
+        "preloadMs": 282.3000000000029,
+        "workerJobMs": 627.8000000000029,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "restart",
+        "mode": "fresh",
+        "round": 3,
+        "totalMs": 912.1999999999971,
+        "preloadMs": 278,
+        "workerJobMs": 633.4000000000087,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "restart",
+        "mode": "fresh",
+        "round": 4,
+        "totalMs": 893.1999999999971,
+        "preloadMs": 287.09999999999127,
+        "workerJobMs": 605.2999999999884,
+        "linearBytes": 134217728
+      },
+      {
+        "scenario": "resume",
+        "mode": "release-module",
+        "round": 0,
+        "totalMs": 886.3000000000029,
+        "preloadMs": 284.1000000000058
+      },
+      {
+        "scenario": "resume",
+        "mode": "release-module",
+        "round": 1,
+        "totalMs": 898.4000000000087,
+        "preloadMs": 286.79999999998836
+      },
+      {
+        "scenario": "resume",
+        "mode": "release-module",
+        "round": 2,
+        "totalMs": 916.8999999999942,
+        "preloadMs": 288.1999999999971
+      },
+      {
+        "scenario": "resume",
+        "mode": "release-module",
+        "round": 3,
+        "totalMs": 908.0999999999913,
+        "preloadMs": 288.1999999999971
+      },
+      {
+        "scenario": "resume",
+        "mode": "release-module",
+        "round": 4,
+        "totalMs": 907.3999999999942,
+        "preloadMs": 301.1999999999971
+      },
+      {
+        "scenario": "burst",
+        "mode": "adaptive",
+        "module": "fresh",
+        "round": 0,
+        "lastEditToResultMs": 1053.5,
+        "totalMs": 4206.400000000009,
+        "workerStarts": 7,
+        "completed": 1,
+        "decisions": {
+          "policy": "adaptive",
+          "finish": 0,
+          "terminate": 7
+        },
+        "restartEstimateMs": {
+          "full": 297.3999999999942
+        },
+        "terminations": {
+          "supersede": 7
+        }
+      },
+      {
+        "scenario": "burst",
+        "mode": "terminate",
+        "module": "fresh",
+        "round": 0,
+        "lastEditToResultMs": 1038.7000000000116,
+        "totalMs": 4190.299999999988,
+        "workerStarts": 7,
+        "completed": 1,
+        "decisions": {
+          "policy": "terminate",
+          "finish": 0,
+          "terminate": 7
+        },
+        "restartEstimateMs": {
+          "full": 282.3999999999942
+        },
+        "terminations": {
+          "supersede": 7
+        }
+      },
+      {
+        "scenario": "burst",
+        "mode": "terminate",
+        "module": "fresh",
+        "round": 1,
+        "lastEditToResultMs": 1071.1000000000058,
+        "totalMs": 4222.900000000023,
+        "workerStarts": 7,
+        "completed": 1,
+        "decisions": {
+          "policy": "terminate",
+          "finish": 0,
+          "terminate": 7
+        },
+        "restartEstimateMs": {
+          "full": 315
+        },
+        "terminations": {
+          "supersede": 7
+        }
+      },
+      {
+        "scenario": "burst",
+        "mode": "adaptive",
+        "module": "fresh",
+        "round": 1,
+        "lastEditToResultMs": 1073.2999999999884,
+        "totalMs": 4225.100000000006,
+        "workerStarts": 7,
+        "completed": 1,
+        "decisions": {
+          "policy": "adaptive",
+          "finish": 0,
+          "terminate": 7
+        },
+        "restartEstimateMs": {
+          "full": 313.8999999999942
+        },
+        "terminations": {
+          "supersede": 7
+        }
+      },
+      {
+        "scenario": "burst",
+        "mode": "adaptive",
+        "module": "fresh",
+        "round": 2,
+        "lastEditToResultMs": 1045.4000000000233,
+        "totalMs": 4198.900000000023,
+        "workerStarts": 6,
+        "completed": 1,
+        "decisions": {
+          "policy": "adaptive",
+          "finish": 1,
+          "terminate": 6
+        },
+        "restartEstimateMs": {
+          "full": 293.8999999999942
+        },
+        "terminations": {
+          "supersede": 6
+        }
+      },
+      {
+        "scenario": "burst",
+        "mode": "terminate",
+        "module": "fresh",
+        "round": 2,
+        "lastEditToResultMs": 1067.1000000000058,
+        "totalMs": 4222.5,
+        "workerStarts": 7,
+        "completed": 1,
+        "decisions": {
+          "policy": "terminate",
+          "finish": 0,
+          "terminate": 7
+        },
+        "restartEstimateMs": {
+          "full": 303.9000000000233
+        },
+        "terminations": {
+          "supersede": 7
+        }
+      },
+      {
+        "scenario": "burst",
+        "mode": "terminate",
+        "module": "fresh",
+        "round": 3,
+        "lastEditToResultMs": 1609.8999999999942,
+        "totalMs": 4763.200000000012,
+        "workerStarts": 7,
+        "completed": 1,
+        "decisions": {
+          "policy": "terminate",
+          "finish": 0,
+          "terminate": 7
+        },
+        "restartEstimateMs": {
+          "full": 290.80000000001746
+        },
+        "terminations": {
+          "supersede": 7
+        }
+      },
+      {
+        "scenario": "burst",
+        "mode": "adaptive",
+        "module": "fresh",
+        "round": 3,
+        "lastEditToResultMs": 1127.2000000000116,
+        "totalMs": 4279,
+        "workerStarts": 7,
+        "completed": 1,
+        "decisions": {
+          "policy": "adaptive",
+          "finish": 0,
+          "terminate": 7
+        },
+        "restartEstimateMs": {
+          "full": 298.8999999999942
+        },
+        "terminations": {
+          "supersede": 7
+        }
+      }
+    ],
+    "summary": {
+      "firstLoadPreload": {
+        "n": 1,
+        "min": 404.8000000000029,
+        "p50": 404.8000000000029,
+        "p95": 404.8000000000029,
+        "max": 404.8000000000029
+      },
+      "restartTotal": {
+        "n": 5,
+        "min": 893.1999999999971,
+        "p50": 912.1999999999971,
+        "p95": 925,
+        "max": 925
+      },
+      "restartPreload": {
+        "n": 5,
+        "min": 278,
+        "p50": 282.3000000000029,
+        "p95": 287.09999999999127,
+        "max": 287.09999999999127
+      },
+      "restartJob": {
+        "n": 5,
+        "min": 605.2999999999884,
+        "p50": 633.4000000000087,
+        "p95": 643.0999999999913,
+        "max": 643.0999999999913
+      },
+      "resumeTotal": {
+        "n": 5,
+        "min": 886.3000000000029,
+        "p50": 907.3999999999942,
+        "p95": 916.8999999999942,
+        "max": 916.8999999999942
+      },
+      "resumePreload": {
+        "n": 5,
+        "min": 284.1000000000058,
+        "p50": 288.1999999999971,
+        "p95": 301.1999999999971,
+        "max": 301.1999999999971
+      },
+      "burstLastEditToResult": {
+        "adaptive": {
+          "n": 4,
+          "min": 1045.4000000000233,
+          "p50": 1053.5,
+          "p95": 1127.2000000000116,
+          "max": 1127.2000000000116
+        },
+        "terminate": {
+          "n": 4,
+          "min": 1038.7000000000116,
+          "p50": 1067.1000000000058,
+          "p95": 1609.8999999999942,
+          "max": 1609.8999999999942
+        }
+      },
+      "burstWorkerStarts": {
+        "adaptive": 27,
+        "terminate": 28
+      },
+      "burstDecisions": {
+        "adaptive": [
+          {
+            "policy": "adaptive",
+            "finish": 0,
+            "terminate": 7
+          },
+          {
+            "policy": "adaptive",
+            "finish": 0,
+            "terminate": 7
+          },
+          {
+            "policy": "adaptive",
+            "finish": 1,
+            "terminate": 6
+          },
+          {
+            "policy": "adaptive",
+            "finish": 0,
+            "terminate": 7
+          }
+        ],
+        "terminate": [
+          {
+            "policy": "terminate",
+            "finish": 0,
+            "terminate": 7
+          },
+          {
+            "policy": "terminate",
+            "finish": 0,
+            "terminate": 7
+          },
+          {
+            "policy": "terminate",
+            "finish": 0,
+            "terminate": 7
+          },
+          {
+            "policy": "terminate",
+            "finish": 0,
+            "terminate": 7
+          }
+        ]
+      }
+    }
+  }
+}
