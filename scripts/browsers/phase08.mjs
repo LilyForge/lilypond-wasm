@@ -81,6 +81,8 @@ async function probe(label) {
       const out = {offlineState: document.querySelector('#offline-state')?.textContent, controlled: !!navigator.serviceWorker.controller,
         active: r?.active?.state, waiting: r?.waiting?.state, installing: r?.installing?.state, caches: []};
       for (const name of await caches.keys()) { const keys = await (await caches.open(name)).keys(); out.caches.push({name: name.slice(-16), entries: keys.length, marker: keys.some(q => q.url.endsWith('__offline_ready__'))}); }
+      try { const e = await navigator.storage.estimate(); out.storage = {usage: e.usage, quota: e.quota}; } catch (err) { out.storage = String(err); }
+      try { out.persisted = await navigator.storage.persisted(); } catch {}
       out.waitingStatus = await rpc(r?.waiting); out.controllerStatus = await rpc(navigator.serviceWorker.controller);
       return out;
     });
@@ -121,6 +123,7 @@ try {
   check(await wait(() => document.querySelector('#result').dataset.status) === 'PASS', `bundled host probe in ${browserName}, without service worker`);
   await page.goto(origin + '/app/');
   const release = await ready(); check(release.length === 64, 'fresh verified offline install');
+  await probe('first release installed');
 
   // Save a real two-file project through the demo UI.
   await page.setInputFiles('input[aria-label="Add source files"]', {name: 'music.ily', mimeType: 'text/plain', buffer: Buffer.from("melody = { c'4 d' e' f' }")});
