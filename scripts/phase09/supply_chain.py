@@ -43,3 +43,26 @@ for item in registry["sources"] + registry["additionalInputs"]:
     "bomFormat": "CycloneDX", "specVersion": "1.5", "version": 1,
     "metadata": {"component": {"type": "application", "name": "lilypond-wasm"}},
     "components": components}, indent=2) + "\n")
+
+# Query OSV using explicit upstream version identities. Unknown ecosystem mappings
+# and transport failures are not equivalent to a clean vulnerability scan.
+import urllib.request
+queries = []
+for item in registry["sources"] + registry["additionalInputs"]:
+    if item.get("version") and item.get("url"):
+        queries.append({"name": item["name"], "version": item["version"],
+                        "status": "UNMAPPED"})
+# OSV supports commit queries for the pinned upstream port.
+audit = {"scope": "OSV commit lookup; source version coverage incomplete",
+         "components": queries, "status": "BLOCKED"}
+try:
+    payload = json.dumps({"commit": registry["upstream"]["commit"]}).encode()
+    request = urllib.request.Request("https://api.osv.dev/v1/query", data=payload,
+                                     headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=20) as response:
+        audit["upstreamResult"] = json.load(response)
+except Exception as exc:
+    audit["lookupError"] = str(exc)
+(out / "vulnerability-review.json").write_text(json.dumps(audit, indent=2) + "\n")
+report["gates"]["knownVulnerabilityReview"] = "BLOCKED"
+(out / "supply-chain.json").write_text(json.dumps(report, indent=2) + "\n")
