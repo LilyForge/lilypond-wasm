@@ -67,6 +67,26 @@ const awaitWaiting = () => js(async () => {
   while (Date.now() < end) { if (r.waiting) return true; await new Promise(x => setTimeout(x, 200)); }
   return false;
 });
+// Diagnostic only (never gates): cache/registration state and direct status RPCs.
+async function probe(label) {
+  try {
+    const state = await page.evaluate(async () => {
+      const rpc = (worker) => new Promise(resolve => {
+        if (!worker) return resolve(null);
+        const ch = new MessageChannel(); const t = setTimeout(() => resolve('no reply in 30 s'), 30000);
+        ch.port1.onmessage = e => { clearTimeout(t); resolve(e.data); };
+        worker.postMessage({type: 'offline-status'}, [ch.port2]);
+      });
+      const r = await navigator.serviceWorker.getRegistration();
+      const out = {offlineState: document.querySelector('#offline-state')?.textContent, controlled: !!navigator.serviceWorker.controller,
+        active: r?.active?.state, waiting: r?.waiting?.state, installing: r?.installing?.state, caches: []};
+      for (const name of await caches.keys()) { const keys = await (await caches.open(name)).keys(); out.caches.push({name: name.slice(-16), entries: keys.length, marker: keys.some(q => q.url.endsWith('__offline_ready__'))}); }
+      out.waitingStatus = await rpc(r?.waiting); out.controllerStatus = await rpc(navigator.serviceWorker.controller);
+      return out;
+    });
+    console.log('probe', label, JSON.stringify(state)); log.push({type: 'probe', label, state});
+  } catch (e) { console.log('probe', label, 'unavailable', String(e)); }
+}
 async function closeClientReopen(url, origin) {
   const fresh = watch(await context.newPage());
   await page.close(); page = fresh;
@@ -153,8 +173,10 @@ try {
   check(await ready() === release, 'previous release still active after failed upgrade');
   writeFileSync(damaged, original);
   check(await awaitWaiting(), 'corrected upgrade waiting, no forced update');
+  await probe('corrected upgrade waiting');
   check(await ready() === release, 'old release remains active in open client');
   await closeClientReopen(origin + '/app/', origin);
+  await probe('reopened after upgrade');
   const upgraded = await ready(); check(upgraded !== release, 'new release activates after old client closes');
   check(await js(() => document.querySelector('#source').value) === project, 'upgrade retains project');
   // Restore the previous immutable version: rollback.
