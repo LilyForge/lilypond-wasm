@@ -5,9 +5,9 @@ let generation,engine,state='idle',snapshot=null;
 const send=(type,fields={},transfer=[])=>self.postMessage(envelope(generation,type,fields),transfer);
 self.onmessage=async({data:m})=>{
   if(m?.type==='init'&&state==='idle'){
-    generation=m.generation;state='loading';try{if(m.version!==protocolVersion)throw Error('Protocol mismatch');engine=await loadEngine(m.distURL,progress=>send('progress',{progress}));state='ready';send('ready',{lilypondVersion});}catch(e){state='failed';send('fatal',{kind:e.kind??'io',message:String(e)});}return;
+    generation=m.generation;state='loading';try{if(m.version!==protocolVersion||!Number.isSafeInteger(generation)||generation<1)throw Error('Protocol mismatch');const base=new URL(m.distURL);if(!['http:','https:'].includes(base.protocol)||base.origin!==self.location.origin||!base.pathname.endsWith('/')||base.search||base.hash||base.username||base.password)throw Error('Invalid asset origin');engine=await loadEngine(m.distURL,progress=>send('progress',{progress}));state='ready';send('ready',{lilypondVersion});}catch(e){state='failed';send('fatal',{kind:e.kind??'io',message:String(e)});}return;
   }
-  if(m?.version!==protocolVersion||m.generation!==generation||m.type!=='compile'||state!=='ready'){send('fatal',{kind:'incompatibility',message:'Unexpected protocol message'});return;}
+  if(m?.version!==protocolVersion||m.generation!==generation||m.type!=='compile'||state!=='ready'||!Number.isSafeInteger(m.sequence)||m.sequence<1){send('fatal',{kind:'incompatibility',message:'Unexpected protocol message'});return;}
   state='running';const started=performance.now(),jobId=m.request?.jobId,sequence=m.sequence;
   try{let r;
     if(m.sync){const applied=applySync(snapshot,m.request,m.sync,sequence);r=applied.request;snapshot=applied.snapshot;}
