@@ -97,8 +97,9 @@ def main():
         fixture = f.stem[len('diff-'):-len(f'-{fmt}-{engine}')]
         pdfs = [sorted((out / e / fixture / 'pdf').glob('*.pdf')) for e in ('native', engine)]
         for a_pdf, b_pdf in zip(*pdfs):
-            for line in raster_delta(a_pdf, b_pdf):
-                print('    raster', line)
+            for dpi in (72, 300):
+                for line in raster_delta(a_pdf, b_pdf, dpi):
+                    print(f'    raster {dpi} dpi', line)
         for s in samples[:limit]:
             print('   ', s[:260])
     print('== totals'); [print(f'   {k}: {v}') for k, v in total.most_common()]
