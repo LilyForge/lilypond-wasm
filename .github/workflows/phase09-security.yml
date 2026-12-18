@@ -82,6 +82,20 @@ jobs:
               check('reject '+path,rejected);
             }
             await good();
+            const project=(id,source,files=[])=>req(source,{projectId:id,revision:'1',files:[{path:'score.ly',bytes:enc.encode(source)},...files]});
+            const secret={path:'private.ly',bytes:enc.encode("{ d'4 }")};
+            const include='\\include "private.ly"';
+            const a=await c.compile(project('isolation-a',include,[secret]));
+            check('private include available in owning project',a.status.startsWith('succeeded'),a.status);
+            const b=await c.compile(project('isolation-b',include));
+            check('private include absent in other project',b.status==='failed',b.status);
+            await good();
+            const mem=await c.compile(req('#(let loop ((xs (list))) (loop (cons (make-string 1048576 #\\x) xs)))',{timeoutMs:8000}));
+            check('bounded allocation attack',!mem.status.startsWith('succeeded'),{status:mem.status,kind:mem.errorKind});
+            await good();
+            let rejected=false;
+            try{createCompiler({distURL:'https://example.invalid/dist/'});}catch{rejected=true;}
+            check('cross origin engine rejected',rejected);
             out.dataset.status='PASS';
           }catch(e){checks.push({error:String(e),stack:e.stack});out.dataset.status='FAIL';}
           finally{c.dispose();out.textContent=JSON.stringify(checks);}
