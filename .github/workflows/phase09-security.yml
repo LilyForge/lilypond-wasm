@@ -103,6 +103,12 @@ jobs:
             const mem=await c.compile(req('#(let loop ((xs (list))) (loop (cons (make-string 1048576 #\\x) xs)))',{timeoutMs:8000}));
             check('bounded allocation attack',!mem.status.startsWith('succeeded'),{status:mem.status,kind:mem.errorKind});
             await good();
+            const excessiveLog=await c.compile(req('#(display (make-string 1100000 #\\x)) #(newline)\n{ c\\'4 }',{timeoutMs:15000}));
+            check('oversized log discarded',!excessiveLog.status.startsWith('succeeded')&&excessiveLog.artifacts.length===0,{status:excessiveLog.status,kind:excessiveLog.errorKind});
+            await good();
+            const excessiveOutput=await c.compile(req('#(call-with-output-file "/output/oversized.svg" (lambda (p) (do ((i 0 (+ i 1))) ((= i 65)) (display (make-string 1048576 #\\x) p))))\n{ c\\'4 }',{timeoutMs:30000}));
+            check('oversized output discarded',!excessiveOutput.status.startsWith('succeeded')&&excessiveOutput.artifacts.length===0,{status:excessiveOutput.status,kind:excessiveOutput.errorKind});
+            await good();
             let rejected=false;
             try{createCompiler({distURL:'https://example.invalid/dist/'});}catch{rejected=true;}
             check('cross origin engine rejected',rejected);
