@@ -1,4 +1,4 @@
-name: Runtime restart cost
+name: Runtime restart cost and per-pass profile
 # Called by regression.yml on every phase branch; manual runs only from the default branch.
 # Real headless Chrome on the pinned, verified engine: retained compiled Module across worker
 # restarts, suspension/resume and superseded previews. Correctness and worker counts gate;
@@ -50,6 +50,31 @@ jobs:
         run: |
           for m in fresh retained; do
             test -f acceptance/$m/browser.json && python3 -c "import json,sys;r=json.load(open(sys.argv[1]))['result'];print(sys.argv[1]);print(json.dumps(r.get('summary',r.get('error')),indent=1))" acceptance/$m/browser.json || true
+          done
+      # Per-pass profile and runtime integrity; A/B against the last copying implementation
+      # (0c7d2fb: runtime files copied into each pass's MEMFS), each in its own browser session.
+      - name: Stage per-pass profile harness and copying baseline
+        run: |
+          set -eux
+          git fetch --no-tags --depth=1 origin 0c7d2fb3c8892dafc42e7322df4ef7e2af99f33f
+          mkdir -p work/restart/baseline/packages/compiler
+          for f in $(git ls-tree --name-only 0c7d2fb3c8892dafc42e7322df4ef7e2af99f33f packages/compiler/); do
+            git show "0c7d2fb3c8892dafc42e7322df4ef7e2af99f33f:$f" > "work/restart/baseline/$f"
+          done
+          cp scripts/phase06/profile.mjs work/restart/profile.mjs
+          cp tests/phase04/fixtures/quartet/main.ly work/restart/quartet.ly
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><pre id="result"></pre><script type="module" src="./profile.mjs"></script>' > work/restart/browser.html
+          node --check work/restart/profile.mjs
+      - name: Real browser per-pass profile, copying baseline
+        run: python3 scripts/phase01/browser_test.py work/restart acceptance/profile-baseline --query impl=baseline --timeout 600 --cache
+      - name: Real browser per-pass profile, shared runtime files
+        run: python3 scripts/phase01/browser_test.py work/restart acceptance/profile-current --query impl=current --timeout 600 --cache
+      - name: Summarize profile
+        if: always()
+        run: |
+          for m in baseline current; do
+            f=acceptance/profile-$m/browser.json
+            test -f $f && python3 -c "import json,sys;r=json.load(open(sys.argv[1]))['result'];print(sys.argv[1]);print(json.dumps({k:{a:(b or {}).get('p50') for a,b in v.items()} for k,v in r.get('summary',{}).items()},indent=1) if r.get('summary') else r.get('error'))" $f || true
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

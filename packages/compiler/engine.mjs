@@ -53,6 +53,9 @@ export async function loadEngine(distURL,progress,observe=()=>{},reuse){
   return {factory,wasmModule,assets,wasmSha256,moduleReused};
 }
 const mime={svg:'image/svg+xml',pdf:'application/pdf',midi:'audio/midi'};
+// Progress lines LilyPond emits at its default log level. A milestone is the time the line was
+// emitted (end of line: a phase that prints bar counters marks its end), relative to main().
+const MILESTONES=[['banner',/^GNU LilyPond /],['processing',/^Processing `/],['parsing',/^Parsing\.\.\./],['interpreting',/^Interpreting music/],['preprocessing',/^Preprocessing graphical objects/],['page-breaking',/^Finding the ideal number of pages/],['fitting',/^Fitting music on /],['drawing',/^Drawing systems/],['output',/^(Layout output to|Converting to|MIDI output to|Writing )/],['success',/^Success: compilation successfully completed/]];
 const formatOf=name=>/\.svg$/i.test(name)?'svg':/\.pdf$/i.test(name)?'pdf':/\.midi?$/i.test(name)?'midi':null;
 // Resolve by Wasm descriptors, not Emscripten's optional/minified JS heap exports.
 export function linearMemoryOf(module,instance,imports){
@@ -64,7 +67,9 @@ export function linearMemoryOf(module,instance,imports){
 }
 export async function runJob(engine,r,observe){
   const logs=[],artifacts=[],seen=new Set();let logBytes=0,outBytes=0,overflow=false,exitCode=0;const encoder=new TextEncoder();
-  const log=text=>{text=String(text);if(overflow)return;if(text.length>limits.maxLogBytes-logBytes){overflow=true;return;}logBytes+=encoder.encode(text).byteLength+1;if(logBytes>limits.maxLogBytes||logs.length>=16384){overflow=true;return;}logs.push(text);};
+  let marks=null,markStart=0;
+  const mark=text=>{for(const [label,re] of MILESTONES)if(re.test(text)){if(!marks.some(m=>m.label===label))marks.push({label,ms:performance.now()-markStart});return;}};
+  const log=text=>{text=String(text);if(marks&&marks.length<MILESTONES.length)mark(text);if(overflow)return;if(text.length>limits.maxLogBytes-logBytes){overflow=true;return;}logBytes+=encoder.encode(text).byteLength+1;if(logBytes>limits.maxLogBytes||logs.length>=16384){overflow=true;return;}logs.push(text);};
   // Separate passes preserve LilyPond native SVG rather than requesting Cairo SVG.
   const passes=r.formats.filter(f=>f!=='midi');if(!passes.length)passes.push('midi');
   for(const format of passes){
@@ -75,7 +80,12 @@ export async function runJob(engine,r,observe){
       receive(instance);
     }).catch(rejectInstantiation);return {};},print:log,printErr:log,onExit:c=>{code=c;},preRun:[m=>{
       const startFS=performance.now();const write=(path,bytes)=>{m.FS.mkdirTree(path.slice(0,path.lastIndexOf('/'))||'/');m.FS.writeFile(path,bytes);};
-      for(const [path,bytes] of engine.assets)write(path,bytes);for(const f of r.files)write('/input/'+f.path,f.bytes);
+      // Runtime files share the verified, decompressed bytes (canOwn: no 70 MB copy per pass).
+      // Safe only because protectRuntime below seals every runtime node against writes, truncation,
+      // writable shared mappings and renames; MAP_PRIVATE mappings copy. Inputs stay copied:
+      // they are writable and the worker reuses its snapshot across jobs.
+      for(const [path,bytes] of engine.assets){m.FS.mkdirTree(path.slice(0,path.lastIndexOf('/'))||'/');m.FS.writeFile(path,bytes,{canOwn:true});}
+      for(const f of r.files)write('/input/'+f.path,f.bytes);
       for(const path of ['/output','/tmp/fontconfig','/lilypond/lib','/home/wasm'])m.FS.mkdirTree(path);
       outputRoot=m.FS.lookupPath('/output',{follow:false}).node;
       protectRuntime(m.FS);
@@ -86,11 +96,11 @@ export async function runJob(engine,r,observe){
     // dot component. This is the original working directory, before user -I paths.
     const args=[r.pointAndClick?'-dpoint-and-click':'-dno-point-and-click','-o','/output/score','-I','/input/.'];for(const p of r.includePaths)args.push('-I','/input/'+p);
     args.push(...(format==='pdf'?['-dbackend=cairo','--pdf']:['-dbackend=svg','--svg',...(format==='midi'?['-dno-print-pages']:[])]),'/input/'+r.entry);
-    const startMain=performance.now();const initialLinearBytes=linearMemory?.buffer.byteLength??null;
+    const startMain=performance.now();const initialLinearBytes=linearMemory?.buffer.byteLength??null;marks=[];markStart=startMain;
     try{const c=mod.callMain(args);if(typeof c==='number')code=c;}catch(e){if(e?.name!=='ExitStatus')throw e;code=e.status;}
-    const afterMain=performance.now();const finalLinearBytes=linearMemory?.buffer.byteLength??null;
+    const afterMain=performance.now();const finalLinearBytes=linearMemory?.buffer.byteLength??null;const milestones=marks;marks=null;
     if(overflow)throw err('resource','Compiler log limit exceeded (result discarded)');
-    if(code!==0){observe?.('pass',{format,instantiateAndSetupMs:startMain-startInstantiate,fsSetupMs:fsMs,mainMs:afterMain-startMain,extractMs:0,initialLinearBytes,finalLinearBytes});exitCode=code;return {status:'failed',errorKind:'compile',exitCode,logs,artifacts:[]};}
+    if(code!==0){observe?.('pass',{format,instantiateAndSetupMs:startMain-startInstantiate,fsSetupMs:fsMs,mainMs:afterMain-startMain,extractMs:0,initialLinearBytes,finalLinearBytes,milestones});exitCode=code;return {status:'failed',errorKind:'compile',exitCode,logs,artifacts:[]};}
     // Reject replacement of the mount itself as well as symlink/non-regular leaves.
     if(mod.FS.lookupPath('/output',{follow:false}).node!==outputRoot||!mod.FS.isDir(mod.FS.lstat('/output').mode))throw err('io','Output root replaced');
     // No directory walking outside the dedicated output root; symlinks rejected.
@@ -100,7 +110,7 @@ export async function runJob(engine,r,observe){
       if(outBytes+stat.size>limits.maxOutputBytes||artifacts.length>=limits.maxOutputs)throw err('resource','Output limit exceeded');
       const bytes=new Uint8Array(mod.FS.readFile(path));outBytes+=bytes.byteLength;if(outBytes>limits.maxOutputBytes)throw err('resource','Output limit exceeded');seen.add(name);artifacts.push({path:name,format:kind,mime:mime[kind],bytes});
     }
-    observe?.('pass',{format,instantiateAndSetupMs:startMain-startInstantiate,fsSetupMs:fsMs,mainMs:afterMain-startMain,extractMs:performance.now()-afterMain,initialLinearBytes,finalLinearBytes});
+    observe?.('pass',{format,instantiateAndSetupMs:startMain-startInstantiate,fsSetupMs:fsMs,mainMs:afterMain-startMain,extractMs:performance.now()-afterMain,initialLinearBytes,finalLinearBytes,milestones});
   }
   if(r.formats.some(f=>!artifacts.some(a=>a.format===f)))return {status:'failed',errorKind:'compile',exitCode,logs:[...logs,'error: requested output missing (MIDI requires a \\midi block)'],artifacts:[]};
   return {status:logs.some(x=>/\bwarning:/i.test(x))?'succeeded-with-warnings':'succeeded',exitCode,logs,artifacts};

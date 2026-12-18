@@ -35,6 +35,8 @@ export interface PassTiming {
   readonly extractMs: number;
   readonly initialLinearBytes: number | null;
   readonly finalLinearBytes: number | null;
+  /** LilyPond progress milestones: ms from main() start to the emission of each recognized line. */
+  readonly milestones?: readonly {readonly label: 'banner'|'processing'|'parsing'|'interpreting'|'preprocessing'|'page-breaking'|'fitting'|'drawing'|'output'|'success'; readonly ms: number}[];
 }
 export interface CompileTimings {
   readonly workerWasReady: boolean;
