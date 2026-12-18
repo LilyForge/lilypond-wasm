@@ -8,7 +8,9 @@ Original engine artifact 17134530183 (run 50075003325, expires 2026-12-24T14:23:
 
 ## Continuous regression (2026-12-18)
 
-New single entry point `regression.yml` on every `phase*` branch and PR to main/phase branches: unit tier (all Python/Node/TypeScript/syntax) then phase 07/08/09 pinned-engine browser acceptance as reusable workflows (their own push triggers removed). Pinned rebuild now triggers on any phase branch. Locally: unit job steps PASS (Python 57+7+2+5, Node 25, tsc 5.8.3, syntax); actual CI NOT RUN at implementation. Source-build tiers (phase 01/02/04/05/06/07-preview, rebuild) remain on demand, not per push.
+New single entry point `regression.yml` on every `phase*` branch and PR to main/phase branches: unit tier (all Python/Node/TypeScript/syntax) then phase 07/08/09 pinned-engine browser acceptance as reusable workflows (their own push triggers removed). Pinned rebuild now triggers on any phase branch. Locally: unit job steps PASS (Python 57+7+2+5, Node 25, tsc 5.8.3, syntax). First CI [50272249597](https://github.com/LilyForge/lilypond-wasm/actions/runs/50272249597) PASS: unit, phase 07 real Chrome demo acceptance, phase 08 offline acceptance (zero compiler/app requests offline, corrupt upgrade rejected, rollback), phase 09 protocol and browser security; all engine jobs discovered and verified rebuild archive pinned-engine-50258280613-1. No duplicate runs.
+
+**Integration decision (2026-12-18):** `main` stays at phase 04; `phase09-security` is the integration base until a release is approved; new phase branches start from it. See [ADR 0005](adr/0005-integration-branch.md). Source-build tiers (phase 01/02/04/05/06/07-preview, rebuild) remain on demand, not per push.
 
 ## Phase 09 (experimental branch)
 

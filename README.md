@@ -159,6 +159,10 @@ directory.
 
 ## Continuous regression
 
+Integration base: `phase09-security` (`main` stays at phase 04 until an
+authorized release; see `docs/adr/0005-integration-branch.md`). Start new phase
+branches from it and target it with pull requests.
+
 `.github/workflows/regression.yml` is the single per-push entry point for every
 `phase*` branch and for pull requests to `main` or a phase branch
 (documentation-only changes are skipped). The `unit` job runs every Python,
