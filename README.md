@@ -157,6 +157,24 @@ recipe, and only the engine digests decide acceptance. A maintainer copy of
 the original ZIP is kept outside Git in the ignored `engine-archive/`
 directory.
 
+## Continuous regression
+
+`.github/workflows/regression.yml` is the single per-push entry point for every
+`phase*` branch and for pull requests to `main` or a phase branch
+(documentation-only changes are skipped). The `unit` job runs every Python,
+Node and TypeScript regression plus syntax checks of all tracked scripts, with
+no engine. After it passes, the phase 07 demo acceptance, phase 08 offline
+acceptance and phase 09 security smoke run in parallel on the pinned, verified
+engine (they are reusable workflows with no push trigger of their own, so there
+are no duplicate runs). `tests/test_regression_workflow.py` fails if a new test
+file falls outside the regression or a called workflow regains a push trigger.
+
+Not per push, because they need a source build or native reference (minutes to
+hours): phase 01 build, phase 02 worker, phase 04 HTTP, phase 05 experiments,
+phase 06 runtime, phase 07 preview build and the pinned engine rebuild. Their
+last results are recorded in `docs/status.md`; run them when their inputs
+change.
+
 ## Phase 08 — experimental offline distribution
 
 Use the phase07 evidence ZIP from run 50075003325 (artifact 17134530183, SHA-256 bf3f3c410cbe10699f9d4b03d25a078ea24f24e4a254bffd7a44fbc566eddb1e; see [Pinned engine](#pinned-engine)). This stage intentionally refuses different engine bytes. Extract it locally, then:

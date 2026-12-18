@@ -5,7 +5,7 @@ name: Pinned engine verified rebuild
 # it is never a new engine. A mismatch fails and uploads diagnostics only.
 on:
   push:
-    branches: [phase09-security]
+    branches: ['phase[0-9]*']
     paths:
       - '.github/workflows/pinned-engine-rebuild.yml'
       - 'scripts/ci/pinned_engine.py'

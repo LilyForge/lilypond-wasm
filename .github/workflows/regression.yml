@@ -1,0 +1,61 @@
+name: Phase regression
+# Single entry point: every phase branch and PR runs all available regressions
+# that do not need a source build. Tiers:
+#   unit       Python/Node/TypeScript/syntax, no engine (~minutes)
+#   phase07-09 real headless Chrome acceptance on the pinned, verified engine
+# Not per push (source build or native reference, minutes to hours): phase01
+# build, phase02 worker, phase04 HTTP, phase05 experiments, phase06 runtime,
+# phase07 preview build and the pinned engine rebuild.
+on:
+  push:
+    branches: ['phase[0-9]*']
+    paths-ignore: ['docs/**', '**/*.md', 'benchmarks/archives/**']
+  pull_request:
+    branches: [main, 'phase[0-9]*']
+    paths-ignore: ['docs/**', '**/*.md', 'benchmarks/archives/**']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: regression-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Environment
+        run: python3 --version && node --version
+      - name: Python regressions
+        env:
+          REGRESSION_REQUIRE_YAML: '1'
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 -m unittest discover -s tests/phase05 -v
+          python3 -m unittest discover -s tests/phase08 -v
+          python3 -m unittest discover -s benchmarks/transport -p 'test_*.py' -v
+          python3 scripts/verify_phase00_lock.py
+      - name: Node controller, scheduler, snapshot and store regressions
+        run: node --test tests/phase02/*.test.mjs tests/phase03/*.test.mjs tests/phase06/*.test.mjs tests/phase08/*.test.mjs tests/phase09-controller.test.mjs
+      - name: TypeScript public contract
+        run: npx --yes --package typescript@5.8.3 tsc --strict --noEmit --target ES2022 --module nodenext --lib ES2022,DOM packages/compiler/contract.ts packages/compiler/index.d.mts tests/phase02/consumer.mts tests/phase06/consumer.mts
+      - name: Syntax of every tracked script
+        run: |
+          git ls-files -z '*.mjs' | xargs -0 -n1 node --check
+          git ls-files -z '*.sh' | xargs -0 -n1 bash -n
+          git ls-files -z '*.py' | xargs -0 python3 -m py_compile
+  phase07:
+    needs: unit
+    uses: ./.github/workflows/phase07-e2e.yml
+  phase08:
+    needs: unit
+    uses: ./.github/workflows/phase08-offline.yml
+  phase09:
+    needs: unit
+    uses: ./.github/workflows/phase09-security.yml

@@ -1,8 +1,8 @@
 name: Phase 07 demo acceptance
 on:
-  push:
-    branches: [phase07-preview]
-    paths: ['scripts/phase07/**', 'packages/compiler/**', 'tests/phase06/**', '.github/workflows/phase07-e2e.yml', 'scripts/ci/pinned-engine.json', 'scripts/ci/pinned_engine.py']
+  # Called by regression.yml on every phase-branch push/PR (single entry point,
+  # no duplicate runs). Manual dispatch is available from the default branch.
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read

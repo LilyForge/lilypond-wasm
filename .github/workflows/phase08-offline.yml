@@ -1,15 +1,12 @@
 name: Phase 08 offline acceptance
 on:
-  push:
-    branches: [phase08-offline]
-    paths: ['packages/compiler/**', 'scripts/phase07/**', 'scripts/phase08/**', 'tests/phase08/**', '.github/workflows/phase08-offline.yml', 'scripts/ci/pinned-engine.json', 'scripts/ci/pinned_engine.py']
+  # Called by regression.yml on every phase-branch push/PR (single entry point,
+  # no duplicate runs). Manual dispatch is available from the default branch.
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
   actions: read
-concurrency:
-  group: phase08-offline
-  cancel-in-progress: false
 jobs:
   offline:
     runs-on: ubuntu-24.04

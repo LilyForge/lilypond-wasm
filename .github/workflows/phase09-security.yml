@@ -1,7 +1,8 @@
 name: Phase 09 security smoke
 on:
-  push:
-    branches: [phase09-security]
+  # Called by regression.yml on every phase-branch push/PR (single entry point,
+  # no duplicate runs). Manual dispatch is available from the default branch.
+  workflow_call:
   workflow_dispatch:
 permissions:
   contents: read
