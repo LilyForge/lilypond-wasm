@@ -243,32 +243,6 @@ jobs:
           </script>
           HTML
           python3 scripts/phase01/browser_test.py work/security acceptance/offline-pwa --offline-after-preload --timeout 120 --browser "$BROWSER"
-      - name: Firefox worker policy variants (diagnostic, does not gate)
-        if: ${{ !cancelled() && inputs.browser == 'firefox' }}
-        continue-on-error: true
-        run: |
-          set -u
-          python3 - <<'PY'
-          import hashlib, shutil
-          from pathlib import Path
-          raw = Path('work/security/release.json').read_bytes()
-          template = Path('scripts/phase08/sw.js').read_text()
-          line = next(l for l in template.splitlines() if "headers['Content-Security-Policy']" in l)
-          variants = {
-              'no-worker-csp': template.replace(line, ''),
-              'worker-src-self': template.replace('worker-src "+workerImports+";', "worker-src 'self';"),
-              'no-worker-src': template.replace(' worker-src "+workerImports+";', ''),
-          }
-          for name, text in variants.items():
-              assert text != template, name
-              d = Path('work/variant-' + name)
-              shutil.copytree('work/security', d)
-              (d / 'sw.js').write_text(text.replace('__RELEASE_DIGEST__', hashlib.sha256(raw).hexdigest()).replace('__RELEASE_BYTES__', str(len(raw))))
-          PY
-          for v in no-worker-csp worker-src-self no-worker-src; do
-            if python3 scripts/phase01/browser_test.py work/variant-$v acceptance/variant-$v --offline-after-preload --timeout 120 --browser "$BROWSER" > acceptance-variant-$v.log 2>&1; then r=PASS; else r=FAIL; fi
-            echo "VARIANT $v: $r"; grep -E "^Error|page-log" acceptance-variant-$v.log | cut -c1-300 | head -5
-          done
       - name: Browser worker CSP enforcement
         if: ${{ !cancelled() }}
         run: |
