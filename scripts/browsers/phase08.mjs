@@ -94,15 +94,19 @@ async function closeClientReopen(url, origin) {
   await page.close(); page = fresh;
   // Stay outside the app scope until the waiting worker activates (avoids acquiring the old controller).
   await page.goto(origin + '/activation.html');
-  const end = Date.now() + 30000; let activated = false;
+  const started = Date.now(), end = started + 90000; let activated = false, last = null, lastLog = 0;
   while (Date.now() < end && !activated) {
-    activated = await js(async scope => {
+    last = await js(async scope => {
       const r = await navigator.serviceWorker.getRegistration(scope);
-      return !!r?.active && r.active.state === 'activated' && !r.waiting && !r.installing;
-    }, origin + '/app/').catch(() => false);
+      return {active: r?.active?.state ?? null, waiting: r?.waiting?.state ?? null, installing: r?.installing?.state ?? null};
+    }, origin + '/app/').catch(e => ({error: String(e)}));
+    activated = last.active === 'activated' && !last.waiting && !last.installing;
+    if (!activated && Date.now() - lastLog > 5000) { lastLog = Date.now(); console.log('activation wait', Date.now() - started, 'ms', JSON.stringify(last)); }
     if (!activated) await sleep(200);
   }
-  if (!activated) throw new Error('Waiting service worker did not activate after old client closed');
+  log.push({type: 'activation', ms: Date.now() - started, activated, last});
+  console.log('activation', activated ? 'after' : 'not within', Date.now() - started, 'ms');
+  if (!activated) throw new Error('Waiting service worker did not activate after old client closed: ' + JSON.stringify(last));
   await page.goto(url);
 }
 
