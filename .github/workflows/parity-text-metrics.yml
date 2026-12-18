@@ -1,0 +1,107 @@
+name: Native text metrics diagnostic
+# Diagnostic for the strict graphical parity investigation (phase 04 deviations): runs the
+# pinned official native LilyPond 2.26.0 binary under several fontconfig configurations and
+# compares SVG text placement with the archived Wasm candidate and with C059 font metrics.
+# Diagnostic only: it changes no comparator, threshold or recorded deviation.
+on:
+  push:
+    branches: ['phase[0-9]*']
+    paths:
+      - .github/workflows/parity-text-metrics.yml
+      - scripts/phase04/text_metrics.py
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      NATIVE_URL: https://gitlab.com/lilypond/lilypond/-/releases/v2.26.0/downloads/lilypond-2.26.0-linux-x86_64.tar.gz
+      NATIVE_SHA256: cd8a097a9f52cb2b9f4e7914774786f203f4fc61fcd299afcbb63c23fa5c6b24
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch and verify pinned native LilyPond (phase 00 lock)
+        run: |
+          set -eux
+          grep -q "$NATIVE_SHA256" build/provenance/phase00-lock.json
+          mkdir -p work && curl -fsSL --retry 3 -o work/native.tar.gz "$NATIVE_URL"
+          echo "$NATIVE_SHA256  work/native.tar.gz" | sha256sum -c -
+          tar -xzf work/native.tar.gz -C work
+          work/lilypond-2.26.0/bin/lilypond --version | head -1
+      - name: Record native bundle text stack evidence
+        run: |
+          set -eux
+          N=work/lilypond-2.26.0
+          mkdir -p evidence
+          { find $N/etc -maxdepth 3 | sort; } > evidence/native-etc.txt
+          { for v in 1.57.0 1.56.4 12.3.2 11.2.1 2.14.1 2.13.3 2.17.1 1.18.4 2.86.3 2.82.5; do printf '%s ' "$v"; strings -n 5 $N/bin/lilypond | grep -cxF "$v" || true; done; } > evidence/native-version-strings.txt
+          cat evidence/native-version-strings.txt
+          ls /usr/share/fonts 2>/dev/null | head > evidence/runner-system-fonts.txt || true
+      - name: Prepare corpus subset and fontconfig variants
+        run: |
+          set -eux
+          N=$PWD/work/lilypond-2.26.0; F=$N/share/lilypond/2.26.0/fonts/otf
+          mkdir -p work/corpus/fixtures
+          python3 - <<'PY'
+          import json, shutil
+          keep = ['monody', 'orchestra', 'unicode', 'book', 'chamber']
+          cases = [dict(c, formats=['svg', 'pdf']) for c in json.load(open('tests/phase04/corpus.json')) if c['id'] in keep]
+          json.dump(cases, open('work/corpus/corpus.json', 'w'))
+          for c in cases: shutil.copytree('tests/phase04/fixtures/' + c['id'], 'work/corpus/fixtures/' + c['id'])
+          PY
+          conf() { # name, extra match rules
+            printf '<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig>\n  <dir>%s</dir>\n  <cachedir>%s</cachedir>\n%s\n</fontconfig>\n' "$F" "$PWD/work/fc-$1" "$2" > work/$1.conf
+          }
+          conf minimal ''
+          conf hinting-off '<match target="font"><edit name="hinting" mode="assign"><bool>false</bool></edit></match>'
+          conf hintfull '<match target="font"><edit name="hinting" mode="assign"><bool>true</bool></edit><edit name="hintstyle" mode="assign"><const>hintfull</const></edit></match>'
+          conf hintslight '<match target="font"><edit name="hinting" mode="assign"><bool>true</bool></edit><edit name="hintstyle" mode="assign"><const>hintslight</const></edit></match>'
+          cp work/*.conf evidence/
+      - name: Run native under each configuration
+        run: |
+          set -eux
+          N=$PWD/work/lilypond-2.26.0/bin/lilypond
+          python3 scripts/phase04/native.py "$N" work/corpus work/out-default
+          for c in minimal hinting-off hintfull hintslight; do
+            FONTCONFIG_FILE=$PWD/work/$c.conf python3 scripts/phase04/native.py "$N" work/corpus work/out-$c
+          done
+          grep -h '"exitCode"' work/out-*/native/*/*/result.json | sort | uniq -c
+      - name: Record which font fontconfig gives Pango per backend
+        run: |
+          set -eux
+          N=$PWD/work/lilypond-2.26.0/bin/lilypond
+          cd work/corpus/fixtures/monody
+          for c in default minimal; do
+            for b in svg pdf; do
+              args=$([ $b = svg ] && echo '-dbackend=svg --svg' || echo '-dbackend=cairo --pdf')
+              env $([ $c = default ] || echo FONTCONFIG_FILE=$GITHUB_WORKSPACE/work/$c.conf) FC_DEBUG=1 "$N" -dno-point-and-click -o /tmp/fc-$c-$b $args main.ly > $GITHUB_WORKSPACE/work/fcdebug-$c-$b.log 2>&1 || true
+              { echo "## $c $b"; grep -oE 'file: "[^"]+"' $GITHUB_WORKSPACE/work/fcdebug-$c-$b.log | sort | uniq -c | sort -rn | head -15; } | tee -a $GITHUB_WORKSPACE/evidence/fontconfig-files.txt
+            done
+          done
+          gzip -c $GITHUB_WORKSPACE/work/fcdebug-default-svg.log > $GITHUB_WORKSPACE/evidence/fcdebug-default-svg.log.gz
+          gzip -c $GITHUB_WORKSPACE/work/fcdebug-default-pdf.log > $GITHUB_WORKSPACE/evidence/fcdebug-default-pdf.log.gz
+      - name: Compare with archived native and Wasm candidate outputs
+        run: |
+          set -eux
+          mkdir -p work/archived && cd work/archived
+          unzip -q ../../benchmarks/archives/49892642492/phase02-evidence.zip 'phase01-runs/worker-1/evidence/phase04/native/*' 'phase01-runs/worker-1/evidence/phase04/candidate/*'
+          cd ../..
+          A=work/archived/phase01-runs/worker-1/evidence/phase04
+          F=work/lilypond-2.26.0/share/lilypond/2.26.0/fonts/otf
+          for d in native candidate; do mkdir -p work/cmp-$d; for id in monody orchestra unicode book chamber; do mkdir -p work/cmp-$d/$id/svg; cp $A/$d/$id/svg/*.svg work/cmp-$d/$id/svg/; done; done
+          for c in default minimal hinting-off hintfull hintslight; do
+            echo "### $c vs archived native"; python3 scripts/phase04/text_metrics.py work/cmp-native work/out-$c/native --fonts $F --json evidence/$c-vs-archived-native.json | head -1
+            echo "### $c vs Wasm candidate"; python3 scripts/phase04/text_metrics.py work/out-$c/native work/cmp-candidate --fonts $F --json evidence/$c-vs-candidate.json
+          done
+          for c in default minimal hinting-off hintfull hintslight; do mkdir -p evidence/svg-$c && cp -r work/out-$c/native/. evidence/svg-$c/; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: native-text-metrics-evidence
+          path: evidence/
+          retention-days: 7
