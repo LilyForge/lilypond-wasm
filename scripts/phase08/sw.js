@@ -68,7 +68,6 @@ async function install(){
       const total=m.files.reduce((sum,f)=>sum+f.bytes,0);let loaded=0;
       for(const f of m.files){
         // Keep an entry that is already present and valid; write only missing or invalid ones.
-        // Rewriting a valid entry under the same key lost it on WebKit 27.2 (phase 08 report).
         let present=false;
         try{await validated(await cache.match(url(f.path)),f);present=true;}catch{}
         if(!present)await cache.put(url(f.path),await validated(await fetch(url(f.path),{cache:'no-store',redirect:'error',credentials:'same-origin'}),f));
@@ -82,7 +81,10 @@ async function install(){
   })();
   try{return await installPromise;}finally{installPromise=undefined;}
 }
-self.addEventListener('install',event=>event.waitUntil(install()));
+// A failed install leaves no partial cache behind: WebKit 27.2 later dropped entries that a
+// failed installing worker had written, after a retry had already validated them (phase 08
+// report). The next attempt starts from an empty cache. No other release cache is touched.
+self.addEventListener('install',event=>event.waitUntil(install().catch(async error=>{await caches.delete(cacheName);throw error;})));
 // Do not skipWaiting: the old tab continues to use its complete release until closed.
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim()));
 self.addEventListener('message',event=>{
