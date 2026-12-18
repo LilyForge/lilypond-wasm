@@ -57,7 +57,7 @@ export function linearMemoryOf(module,instance,imports){
 }
 export async function runJob(engine,r,observe){
   const logs=[],artifacts=[],seen=new Set();let logBytes=0,outBytes=0,overflow=false,exitCode=0;const encoder=new TextEncoder();
-  const log=text=>{text=String(text);if(overflow)return;logBytes+=encoder.encode(text).byteLength+1;if(logBytes>limits.maxLogBytes||logs.length>=16384){overflow=true;return;}logs.push(text);};
+  const log=text=>{text=String(text);if(overflow)return;if(text.length>limits.maxLogBytes-logBytes){overflow=true;return;}logBytes+=encoder.encode(text).byteLength+1;if(logBytes>limits.maxLogBytes||logs.length>=16384){overflow=true;return;}logs.push(text);};
   // Separate passes preserve LilyPond native SVG rather than requesting Cairo SVG.
   const passes=r.formats.filter(f=>f!=='midi');if(!passes.length)passes.push('midi');
   for(const format of passes){
