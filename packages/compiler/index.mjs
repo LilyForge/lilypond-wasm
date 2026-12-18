@@ -1,4 +1,4 @@
-import {CompilerError,protocolVersion,lilypondVersion,formats,limits,normalizeRequest,envelope,diagnostics} from './protocol.mjs';
+import {CompilerError,protocolVersion,lilypondVersion,formats,limits,normalizeRequest,envelope,diagnostics,relativePath} from './protocol.mjs';
 import {makeSync} from './snapshot.mjs';
 export {CompilerError,protocolVersion};
 export {createScheduler} from './scheduler.mjs';
@@ -28,6 +28,15 @@ export function createCompiler(config){
       if(m.type==='fatal'){reset(m.kind??'worker-crash',String(m.message));return;}
       if(m.type==='result'&&active&&m.jobId===active.request.jobId&&m.sequence===active.sequence){
         if(!Array.isArray(m.logs)||!Array.isArray(m.artifacts)||!['succeeded','succeeded-with-warnings','failed','runtime-error'].includes(m.status)){reset('incompatibility','Malformed result');return;}
+        let logBytes=0,outputBytes=0;const encoder=new TextEncoder(),paths=new Set();
+        try{
+          if(m.logs.length>16385||m.artifacts.length>limits.maxOutputs)throw Error('Result count limit');
+          for(const log of m.logs){if(typeof log!=='string'||(logBytes+=encoder.encode(log).byteLength+1)>limits.maxLogBytes+128)throw Error('Invalid result log');}
+          for(const a of m.artifacts){
+            if(!a||typeof a.path!=='string'||a.path.includes('/')||relativePath(a.path)!==a.path||paths.has(a.path)||!active.request.formats.includes(a.format)||a.mime!==({svg:'image/svg+xml',pdf:'application/pdf',midi:'audio/midi'})[a.format]||!(a.bytes instanceof Uint8Array)||(outputBytes+=a.bytes.byteLength)>limits.maxOutputBytes)throw Error('Invalid result artifact');
+            paths.add(a.path);
+          }
+        }catch(e){reset('incompatibility',String(e));return;}
         if(m.linearMemory!==undefined&&(!Number.isSafeInteger(m.linearMemory.peakBytes)||m.linearMemory.peakBytes<=0)){reset('incompatibility','Invalid memory observation');return;}
         const recycle=m.status==='runtime-error'||(++jobs>=maxJobs&&maxJobs>0)||(maxLinear>0&&(!m.linearMemory||m.linearMemory.peakBytes>=maxLinear));
         if(m.status==='runtime-error')drop();
