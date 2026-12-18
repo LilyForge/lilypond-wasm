@@ -6,6 +6,8 @@ const cacheName='lilyforge-offline:'+scope.href+':'+release;
 const url=path=>new URL(path,scope).href;
 const marker=url('__offline_ready__');
 const manifestURL=url('release.json');
+// Static import closure of packages/compiler/worker.mjs (checked by tests/phase08/test_worker_csp.py).
+const workerImports=['protocol.mjs','engine.mjs','snapshot.mjs','vfs.mjs'].map(f=>url('packages/compiler/'+f)).join(' ');
 const hex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
 const hash=async b=>hex(await crypto.subtle.digest('SHA-256',b));
 let installPromise;
@@ -23,7 +25,10 @@ async function validated(response,descriptor){
   if(size!==descriptor.bytes||await hash(bytes)!==descriptor.sha256)throw Error('Integrity mismatch: '+descriptor.path);
   const headers={'Content-Type':descriptor.mime,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
   // The compiler worker may load only same-origin modules/assets; no external connections.
-  if(descriptor.path==='packages/compiler/worker.mjs')headers['Content-Security-Policy']="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'";
+  // Static imports of a module worker are fetched with destination "worker" (HTML spec;
+  // WebKit and Firefox enforce it, Chrome checks script-src), so worker-src lists exactly
+  // the worker's static import graph instead of 'none'; no other worker can be started.
+  if(descriptor.path==='packages/compiler/worker.mjs')headers['Content-Security-Policy']="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src "+workerImports+"; object-src 'none'; base-uri 'none'";
   return new Response(bytes,{headers});
 }
 async function manifest(response){
