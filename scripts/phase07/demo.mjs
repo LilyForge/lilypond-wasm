@@ -9,6 +9,9 @@ function recordPerformance(result,format,started){
  const record={revision:result.revision,format,status:result.status,elapsedMs:Math.round(result.elapsedMs),clickToResultMs:Math.round(performance.now()-started),synchronization:result.synchronization,linearMemory:result.linearMemory,timings:result.timings};
  perfHistory.push(record);if(perfHistory.length>12)perfHistory.shift();showPerformance();return record;
 }
+// Start from the markup text, not a value the browser restored from an earlier page load
+// (Firefox restores textarea content on reload, which would look like a saved project).
+source.value=source.defaultValue;
 const files=new Map([['score.ly',source.value]]);
 let active='score.ly';
 const picker=document.createElement('select');picker.setAttribute('aria-label','Source file');

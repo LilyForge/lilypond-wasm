@@ -194,6 +194,16 @@ try {
   console.log(`Phase 08 offline acceptance PASS (${browserName} ${info.version}, Playwright ${info.playwright})`);
 } catch (e) {
   checks.push(String(e)); console.error(e.stack || String(e));
+  try {
+    const state = await page.evaluate(async () => {
+      const out = {url: location.href, offlineState: document.querySelector('#offline-state')?.textContent, controller: navigator.serviceWorker.controller?.scriptURL, registrations: [], caches: []};
+      for (const r of await navigator.serviceWorker.getRegistrations()) out.registrations.push({scope: r.scope, active: r.active?.state, waiting: r.waiting?.state, installing: r.installing?.state});
+      for (const name of await caches.keys()) { const keys = await (await caches.open(name)).keys(); out.caches.push({name: name.slice(-64), entries: keys.length, marker: keys.some(q => q.url.endsWith('__offline_ready__'))}); }
+      return out;
+    });
+    console.error('state', JSON.stringify(state)); checks.push({state});
+  } catch (err) { console.error('state unavailable', String(err)); }
+  try { for (const r of (await requestLog()).requestDetails.slice(-25)) console.error('request', JSON.stringify(r)); } catch {}
   for (const entry of log.slice(-40)) console.error('page-log', JSON.stringify(entry));
 } finally {
   let requests = {};
