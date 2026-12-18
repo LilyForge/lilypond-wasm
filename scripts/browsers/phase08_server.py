@@ -4,12 +4,17 @@ Same handler as scripts/phase08/browser_test.py (request log with Service-Worker
 Sec-Fetch-Dest headers; blocked mode drops the connection). Commands, one per line:
 block, unblock, requests (prints one JSON line), quit. Prints the port first.
 """
-import functools, json, sys, threading
+import functools, importlib.util, json, sys, threading
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'phase08'))
-from browser_test import ServerHandler  # noqa: E402
+# scripts/phase08/browser_test.py imports scripts/phase01/browser_test.py by the same
+# module name; load the phase 08 file under its own name to keep both importable.
+SCRIPTS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SCRIPTS / 'phase01'))
+_spec = importlib.util.spec_from_file_location('phase08_browser_test', SCRIPTS / 'phase08' / 'browser_test.py')
+_module = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_module)
+ServerHandler = _module.ServerHandler
 
 
 def main():

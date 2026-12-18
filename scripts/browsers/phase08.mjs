@@ -27,7 +27,13 @@ writeFileSync(join(root, 'activation.html'), '<!doctype html><title>Uncontrolled
 const server = spawn('python3', [join(here, 'phase08_server.py'), root], {stdio: ['pipe', 'pipe', 'inherit']});
 const lines = [], waiters = [];
 createInterface({input: server.stdout}).on('line', line => { const w = waiters.shift(); if (w) w(line); else lines.push(line); });
-const nextLine = () => lines.length ? Promise.resolve(lines.shift()) : new Promise(r => waiters.push(r));
+let serverGone = null;
+server.on('exit', code => { serverGone = new Error('phase08_server.py exited with ' + code); for (const w of waiters.splice(0)) w(null); });
+const nextLine = async () => {
+  const line = lines.length ? lines.shift() : serverGone ? null : await new Promise(r => waiters.push(r));
+  if (line === null) throw serverGone ?? new Error('phase08_server.py closed');
+  return line;
+};
 const ctl = async cmd => { server.stdin.write(cmd + '\n'); return nextLine(); };
 const requestLog = async () => JSON.parse(await ctl('requests'));
 
