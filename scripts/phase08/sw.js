@@ -21,7 +21,10 @@ async function validated(response,descriptor){
   const bytes=new Uint8Array(size);let offset=0;
   for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}
   if(size!==descriptor.bytes||await hash(bytes)!==descriptor.sha256)throw Error('Integrity mismatch: '+descriptor.path);
-  return new Response(bytes,{headers:{'Content-Type':descriptor.mime,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+  const headers={'Content-Type':descriptor.mime,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+  // The compiler worker may load only same-origin modules/assets; no external connections.
+  if(descriptor.path==='packages/compiler/worker.mjs')headers['Content-Security-Policy']="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'; base-uri 'none'";
+  return new Response(bytes,{headers});
 }
 async function manifest(response){
   if(!response?.ok || response.redirected)throw Error('Missing release manifest');
