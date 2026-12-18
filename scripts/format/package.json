@@ -1,0 +1,13 @@
+{
+  "name": "lilyforge-format",
+  "private": true,
+  "description": "CI-only pinned formatter for packages/compiler. Not shipped.",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "check": "prettier --config ../../.prettierrc.json --check ../../packages/compiler",
+    "write": "prettier --config ../../.prettierrc.json --write ../../packages/compiler"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}
