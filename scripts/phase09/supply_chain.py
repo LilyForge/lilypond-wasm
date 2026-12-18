@@ -25,3 +25,21 @@ report = {"scope": "staged distribution file inventory; not linked-component SBO
           "releaseAllowed": False}
 (out / "supply-chain.json").write_text(json.dumps(report, indent=2) + "\n")
 print("Inventory verified; binary release remains blocked.")
+
+# Source-candidate SBOM: never assert that every source is linked.
+registry = json.loads(Path(lock["reference"]["sourceRegistry"]).read_text())
+components = []
+for item in registry["sources"] + registry["additionalInputs"]:
+    c = {"type": "library", "name": item["name"],
+         "properties": [{"name": "lilyforge:role", "value": item["role"]},
+                        {"name": "lilyforge:linkage", "value": "unverified"}],
+         "licenses": [{"license": {"name": item["license"]}}]}
+    if item.get("version"):
+        c["version"] = item["version"]
+    if item.get("sha256"):
+        c["hashes"] = [{"alg": "SHA-256", "content": item["sha256"]}]
+    components.append(c)
+(out / "source-candidates.cdx.json").write_text(json.dumps({
+    "bomFormat": "CycloneDX", "specVersion": "1.5", "version": 1,
+    "metadata": {"component": {"type": "application", "name": "lilypond-wasm"}},
+    "components": components}, indent=2) + "\n")
