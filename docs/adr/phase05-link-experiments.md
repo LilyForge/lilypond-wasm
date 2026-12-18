@@ -1,6 +1,6 @@
 # ADR — controlled link-only optimization experiments before a release choice
 
-Status: experimental, no production profile promotion; CI NOT RUN at implementation.
+Status: experimental, no production profile promotion; CI NOT RUN at implementation. Superseded for profile selection by [phase05-profile-selection.md](phase05-profile-selection.md) (oz-memory-128 selected 2026-12-18).
 
 The immutable phase04 source-built candidate is the control. Preserve the pinned host image, sources, SDK, generated Guile bytecode, runtime font assets, C/C++ objects, Emscripten exception/longjmp model, `-g2`, `--spill-pointers`, stack, single-threading and maximum/growth settings. In particular, do not apply arbitrary post-link Binaryen optimization after the pointer-spilling GC pass. No SIMD, pthread, memory64, new JIT, CDN, or runtime service.
 

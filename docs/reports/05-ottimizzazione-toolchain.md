@@ -74,4 +74,5 @@ Open conditions (not covered by this evidence):
 | Offline assets complete, provenance retained | PASS for oz-memory-128 (phase 08 offline gate; pinned and reproduced byte-identically by two source rebuilds) |
 | Mobile memory, physical devices | NOT RUN (phase 10) |
 | Memory growth beyond initial size | NOT RUN |
-| Profile selection | See `docs/adr/phase05-profile-selection.md` |
+| Profile selection | PASS — oz-memory-128 selected by maintainer 2026-12-18 (`docs/adr/phase05-profile-selection.md`); baseline kept as fallback |
+| Handoff | PASS to phase 10 with the memory-growth condition open |
