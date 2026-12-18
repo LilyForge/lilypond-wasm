@@ -4,7 +4,7 @@
 // Playwright desktop WebKit is not Safari, iPadOS Safari or WKWebView (plan phase 10).
 import {spawn} from 'node:child_process';
 import {createRequire} from 'node:module';
-import {mkdirSync, writeFileSync} from 'node:fs';
+import {mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {createServer} from 'node:net';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -57,7 +57,11 @@ async function main() {
     const page = await context.newPage();
     page.on('console', m => log.push({type: 'console', level: m.type(), text: m.text().slice(0, 2000)}));
     page.on('pageerror', e => log.push({type: 'pageerror', text: String(e).slice(0, 2000)}));
-    page.on('worker', w => log.push({type: 'worker', url: w.url()}));
+    page.on('worker', w => {
+      log.push({type: 'worker', url: w.url()});
+      w.on('console', m => log.push({type: 'worker-console', url: w.url(), level: m.type(), text: m.text().slice(0, 2000)}));
+      w.on('close', () => log.push({type: 'worker-close', url: w.url()}));
+    });
     page.on('crash', () => log.push({type: 'crash'}));
     page.setDefaultTimeout(240000);
     await page.goto(origin + '/browser.html' + (a.query ? '?' + a.query : ''), {waitUntil: 'load', timeout: 240000});
@@ -90,4 +94,13 @@ async function main() {
   }
 }
 
-main().catch(e => { console.error(e.stack || String(e)); process.exit(1); });
+main().catch(e => {
+  console.error(e.stack || String(e));
+  // Make browser-side errors visible in the CI log as well as in page-log.json.
+  try {
+    const evidence = parse(process.argv.slice(2)).evidence;
+    const entries = JSON.parse(readFileSync(join(evidence, 'page-log.json'), 'utf8'));
+    for (const entry of entries.filter(x => x.type !== 'worker-console' || x.level !== 'log').slice(-40)) console.error('page-log', JSON.stringify(entry));
+  } catch {}
+  process.exit(1);
+});
