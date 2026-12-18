@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: phase07-preview-evidence
           run-id: 50075003325
@@ -135,6 +135,8 @@ jobs:
           PY
           test -f work/security/packages/compiler/index.mjs
           node --check work/security/adversarial.mjs
+      - name: Distribution inventory and release gate
+        run: python3 scripts/phase09/supply_chain.py work/security acceptance/supply-chain
       - name: Reject tampered pinned assets
         run: |
           set -eux
