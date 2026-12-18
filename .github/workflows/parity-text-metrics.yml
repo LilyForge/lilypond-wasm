@@ -66,9 +66,9 @@ jobs:
         run: |
           set -eux
           N=$PWD/work/lilypond-2.26.0/bin/lilypond
-          python3 scripts/phase04/native.py "$N" work/corpus work/out-default
+          python3 scripts/phase04/native.py "$N" $PWD/work/corpus $PWD/work/out-default
           for c in minimal hinting-off hintfull hintslight; do
-            FONTCONFIG_FILE=$PWD/work/$c.conf python3 scripts/phase04/native.py "$N" work/corpus work/out-$c
+            FONTCONFIG_FILE=$PWD/work/$c.conf python3 scripts/phase04/native.py "$N" $PWD/work/corpus $PWD/work/out-$c
           done
           grep -h '"exitCode"' work/out-*/native/*/*/result.json | sort | uniq -c
       - name: Record which font fontconfig gives Pango per backend
