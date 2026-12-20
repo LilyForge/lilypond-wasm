@@ -3,21 +3,45 @@ import {protectRuntime} from './vfs.mjs';
 const err=(kind,message)=>new CompilerError(kind,message);
 const MAX_ASSET=128*1024*1024, MAX_UNPACKED=256*1024*1024;
 async function readBounded(response,max,progress=()=>{}){
-  if(!response.ok||!response.body)throw err('io',`Asset HTTP ${response.status}`);
   const reader=response.body.getReader(), chunks=[];let size=0;
   try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max)throw err('resource','Asset size limit');chunks.push(value);progress(size);}}finally{await reader.cancel();reader.releaseLock();}
   const bytes=new Uint8Array(size);let offset=0;for(const c of chunks){bytes.set(c,offset);offset+=c.byteLength;}return bytes;
 }
 const hex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('');
-async function get(url,max,progress){return readBounded(await fetch(url,{credentials:'same-origin',redirect:'error'}),max,progress);}
+// A static host can answer 5xx/429 or drop a connection for a moment. Only those failures are
+// retried, a fixed number of times; permanent statuses, size limits and digest mismatches are not.
+// Waiting needs no cancellation of its own: abort, timeout and dispose terminate this worker.
+const RETRY_DELAYS_MS = [500, 1500, 3000];
+const TRANSIENT_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
+export async function fetchAsset(url, max, progress = () => {}, deps = {}) {
+  const request = deps.fetch ?? ((u, init) => fetch(u, init)),
+    sleep = deps.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms)));
+  const name = new URL(url).pathname.split('/').pop();
+  for (let attempt = 1; ; attempt++) {
+    let failure;
+    try {
+      const response = await request(url, {credentials: 'same-origin', redirect: 'error'});
+      if (response.ok && response.body) return await readBounded(response, max, progress);
+      failure = `Asset HTTP ${response.status}: ${name}`;
+      response.body?.cancel().catch(() => {});
+      if (!TRANSIENT_STATUS.has(response.status)) throw err('io', failure);
+    } catch (e) {
+      if (e instanceof CompilerError) throw e;
+      failure = `Asset download failed: ${name}: ${e?.message ?? e}`;
+    }
+    if (attempt > RETRY_DELAYS_MS.length) throw err('io', `${failure} (${attempt} attempts)`);
+    await sleep(RETRY_DELAYS_MS[attempt - 1]);
+    progress(0);
+  }
+}
 export async function loadEngine(distURL,progress,observe=()=>{}){
   if(!globalThis.crypto?.subtle||!globalThis.DecompressionStream||!globalThis.WebAssembly)throw err('incompatibility','Secure context, Wasm and gzip decompression required');
-  const base=new URL(distURL);const manifest=JSON.parse(new TextDecoder().decode(await get(new URL('manifest.json',base),65536)));
+  const base=new URL(distURL);const manifest=JSON.parse(new TextDecoder().decode(await fetchAsset(new URL('manifest.json',base),65536)));
   if(manifest.schemaVersion!==1||manifest.lilypond!=='2.26.0'||!Array.isArray(manifest.files)||manifest.files.length!==3)throw err('incompatibility','Unexpected candidate manifest');
   const read=async name=>{
     const rows=manifest.files.filter(x=>x.path===name);const r=rows[0];
     if(rows.length!==1||!Number.isSafeInteger(r.bytes)||r.bytes<1||r.bytes>MAX_ASSET||!/^[a-f0-9]{64}$/.test(r.sha256))throw err('io','Invalid asset descriptor');
-    progress({asset:name,loaded:0,total:r.bytes});const b=await get(new URL(name,base),r.bytes,loaded=>progress({asset:name,loaded,total:r.bytes}));
+    progress({asset:name,loaded:0,total:r.bytes});const b=await fetchAsset(new URL(name,base),r.bytes,loaded=>progress({asset:name,loaded,total:r.bytes}));
     if(b.length!==r.bytes||hex(await crypto.subtle.digest('SHA-256',b))!==r.sha256)throw err('io',`Asset integrity mismatch: ${name}`);return b;
   };
   const startWasm=performance.now();const wasm=await read('lilypond.wasm');const afterWasmRead=performance.now();const wasmModule=await WebAssembly.compile(wasm);
@@ -34,7 +58,8 @@ export async function loadEngine(distURL,progress,observe=()=>{}){
   // ES module must retain its original URL (CSP/relative references). The trusted static
   // origin must serve immutable glue; this digest check is not a cryptographic import lock.
   observe('runtime',{readVerifyMs:afterRuntimeRead-startRuntime,unpackValidateMs:performance.now()-afterRuntimeRead,packedBytes:packed.length,expandedBytes:raw.length});
-  const startGlue=performance.now();await read('lilypond.mjs');const factory=(await import(new URL('lilypond.mjs',base).href)).default;
+  const startGlue=performance.now();await read('lilypond.mjs');let factory;
+  try{factory=(await import(new URL('lilypond.mjs',base).href)).default;}catch(e){throw err('io',`Engine module import failed: lilypond.mjs: ${e?.message??e}`);}
   if(typeof factory!=='function')throw err('incompatibility','Missing engine factory');
   observe('glue',{readVerifyImportMs:performance.now()-startGlue});
   return {factory,wasmModule,assets};
