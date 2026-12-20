@@ -4,7 +4,6 @@ const err = (kind, message) => new CompilerError(kind, message);
 const MAX_ASSET = 128 * 1024 * 1024,
   MAX_UNPACKED = 256 * 1024 * 1024;
 async function readBounded(response, max, progress = () => {}) {
-  if (!response.ok || !response.body) throw err('io', `Asset HTTP ${response.status}`);
   const reader = response.body.getReader(),
     chunks = [];
   let size = 0;
@@ -31,12 +30,31 @@ async function readBounded(response, max, progress = () => {}) {
 }
 const hex = bytes =>
   Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2, '0')).join('');
-async function get(url, max, progress) {
-  return readBounded(
-    await fetch(url, {credentials: 'same-origin', redirect: 'error'}),
-    max,
-    progress,
-  );
+// A static host can answer 5xx/429 or drop a connection for a moment. Only those failures are
+// retried, a fixed number of times; permanent statuses, size limits and digest mismatches are not.
+// Waiting needs no cancellation of its own: abort, timeout and dispose terminate this worker.
+const RETRY_DELAYS_MS = [500, 1500, 3000];
+const TRANSIENT_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
+export async function fetchAsset(url, max, progress = () => {}, deps = {}) {
+  const request = deps.fetch ?? ((u, init) => fetch(u, init)),
+    sleep = deps.sleep ?? (ms => new Promise(resolve => setTimeout(resolve, ms)));
+  const name = new URL(url).pathname.split('/').pop();
+  for (let attempt = 1; ; attempt++) {
+    let failure;
+    try {
+      const response = await request(url, {credentials: 'same-origin', redirect: 'error'});
+      if (response.ok && response.body) return await readBounded(response, max, progress);
+      failure = `Asset HTTP ${response.status}: ${name}`;
+      response.body?.cancel().catch(() => {});
+      if (!TRANSIENT_STATUS.has(response.status)) throw err('io', failure);
+    } catch (e) {
+      if (e instanceof CompilerError) throw e;
+      failure = `Asset download failed: ${name}: ${e?.message ?? e}`;
+    }
+    if (attempt > RETRY_DELAYS_MS.length) throw err('io', `${failure} (${attempt} attempts)`);
+    await sleep(RETRY_DELAYS_MS[attempt - 1]);
+    progress(0);
+  }
 }
 // reuse: optional {module,sha256} from an earlier worker of this page, compiled from bytes that
 // matched the same manifest digest. Only a matching digest skips read, verification and compilation.
@@ -45,7 +63,7 @@ export async function loadEngine(distURL, progress, observe = () => {}, reuse) {
     throw err('incompatibility', 'Secure context, Wasm and gzip decompression required');
   const base = new URL(distURL);
   const manifest = JSON.parse(
-    new TextDecoder().decode(await get(new URL('manifest.json', base), 65536)),
+    new TextDecoder().decode(await fetchAsset(new URL('manifest.json', base), 65536)),
   );
   if (
     manifest.schemaVersion !== 1 ||
@@ -66,7 +84,7 @@ export async function loadEngine(distURL, progress, observe = () => {}, reuse) {
     )
       throw err('io', 'Invalid asset descriptor');
     progress({asset: name, loaded: 0, total: r.bytes});
-    const b = await get(new URL(name, base), r.bytes, loaded =>
+    const b = await fetchAsset(new URL(name, base), r.bytes, loaded =>
       progress({asset: name, loaded, total: r.bytes}),
     );
     if (b.length !== r.bytes || hex(await crypto.subtle.digest('SHA-256', b)) !== r.sha256)
@@ -158,7 +176,12 @@ export async function loadEngine(distURL, progress, observe = () => {}, reuse) {
   });
   const startGlue = performance.now();
   await read('lilypond.mjs');
-  const factory = (await import(new URL('lilypond.mjs', base).href)).default;
+  let factory;
+  try {
+    factory = (await import(new URL('lilypond.mjs', base).href)).default;
+  } catch (e) {
+    throw err('io', `Engine module import failed: lilypond.mjs: ${e?.message ?? e}`);
+  }
   if (typeof factory !== 'function') throw err('incompatibility', 'Missing engine factory');
   observe('glue', {readVerifyImportMs: performance.now() - startGlue});
   return {factory, wasmModule, assets, wasmSha256, moduleReused};
