@@ -9,6 +9,9 @@ on:
     paths:
       - '.github/workflows/pinned-engine-rebuild.yml'
       - 'scripts/ci/pinned_engine.py'
+      - 'scripts/ci/pinned-engine.json'
+      - 'scripts/ci/wasm_locals.py'
+      - 'scripts/ci/engine_equivalence.mjs'
       - 'build/**'
       - 'patches/**'
       - 'scripts/phase01/**'
@@ -32,6 +35,7 @@ jobs:
       JOBS: '2'
       PINNED_RUN: work/phase01-runs/pinned
       PINNED_OUT: work/pinned-archive
+      PINNED_PROFILE: oz-memory-128-locals
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -70,15 +74,19 @@ jobs:
             --cap-drop ALL --security-opt no-new-privileges -e HOME=/work/home -e JOBS="$JOBS" \
             -v "$PWD:/project:ro" -v "$PWD/work/phase01-inputs:/inputs:ro" -v "$PWD/$PINNED_RUN:/work:rw" \
             "$image" bash /project/scripts/phase05/relink.sh
-          test "$(cat "$PINNED_RUN/phase05-evidence/oz-memory-128/build-status.txt")" = PASS
+          test "$(cat "$PINNED_RUN/phase05-evidence/$PINNED_PROFILE/build-status.txt")" = PASS
       - name: Stage with the original phase 07 layout
         run: |
           mkdir -p "$PINNED_OUT/evidence"
-          bash scripts/phase02/stage.sh "$PINNED_RUN/profiles/oz-memory-128" "$PINNED_OUT/phase07-browser"
+          bash scripts/phase02/stage.sh "$PINNED_RUN/profiles/$PINNED_PROFILE" "$PINNED_OUT/phase07-browser"
           cp scripts/phase07/demo.* "$PINNED_OUT/phase07-browser/"
           cp work/host-provision.txt "$PINNED_RUN/evidence/full-build-ms.txt" "$PINNED_RUN/phase05-evidence/toolchain.txt" "$PINNED_OUT/evidence/"
-          for p in baseline oz-memory-128; do cp "$PINNED_RUN/phase05-evidence/$p/assets.sha256" "$PINNED_OUT/evidence/$p-assets.sha256"; done
+          for p in baseline oz-memory-128 "$PINNED_PROFILE"; do cp "$PINNED_RUN/phase05-evidence/$p/assets.sha256" "$PINNED_OUT/evidence/$p-assets.sha256"; done
           git rev-parse HEAD > "$PINNED_OUT/evidence/commit.txt"
+      - name: Bounded Wasm locals, same outputs as the link without the extra passes
+        run: |
+          python3 scripts/ci/wasm_locals.py "$PINNED_OUT/phase07-browser/dist/lilypond.wasm" --max 256 | tee "$PINNED_OUT/evidence/locals.txt"
+          node scripts/ci/engine_equivalence.mjs "$PINNED_RUN/profiles/oz-memory-128/dist" "$PINNED_OUT/phase07-browser/dist" tests/phase04 | tee "$PINNED_OUT/evidence/equivalence.txt"
       - name: Accept only a byte-identical engine
         run: |
           (cd "$PINNED_OUT/phase07-browser/dist" && sha256sum manifest.json lilypond.mjs lilypond.wasm runtime.data.bin) | tee "$PINNED_OUT/evidence/rebuilt.sha256"
