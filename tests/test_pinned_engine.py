@@ -40,8 +40,8 @@ def synthetic(root):
 class RepositoryPin(unittest.TestCase):
     def test_repository_pin_is_valid_and_single_source(self):
         pin = pe.load_pin()
-        self.assertEqual(pin['profile'], 'oz-memory-128')
-        self.assertEqual(pin['origin']['buildRunId'], 50075003325)
+        self.assertEqual(pin['profile'], 'oz-memory-128-locals')
+        self.assertEqual(pin['origin']['buildRunId'], 50671159850)
         sys.path.insert(0, str(ROOT / 'scripts/phase08'))
         import stage
         self.assertEqual(stage.PIN, pin['assets'])

@@ -4,6 +4,10 @@ Current state of every acceptance gate: [docs/gates.md](gates.md); features: [do
 
 Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; same-host repeatability passed on run 48767604094; independent host reconstruction and remaining gates pending. Desktop repository unchanged.
 
+## Worker stack overflow on iPadOS (2026-12-20)
+
+With the iPad connected to the Mac, Safari on iPadOS 27.2 showed the real error: `RangeError: Maximum call stack size exceeded` in the compiler worker (3 of 3 sessions), not the asset 503 below. Cause and remedy: [ADR](adr/phase05-wasm-locals.md). New pinned engine `oz-memory-128-locals` (`lilypond.wasm` a92d1c19…), built by [50671159850](https://github.com/LilyForge/lilypond-wasm/actions/runs/50671159850): locals bounded, corpus outputs equal to the previous engine, every corpus project compiled on the iPad in a Safari worker. Byte-identical rebuild, regression on the new pin and the republished demo: see below as they complete.
+
 ## Asset download failures (2026-12-20)
 
 The maintainer reported on 2026-12-18 that the Pages demo ends in `runtime-error` on iPadOS (Safari and Chrome); the log text from the iPad has not been seen, so the cause there is not established. The same demo in Safari 26.6.1 on macOS failed once with `Asset HTTP 503` from GitHub Pages and then compiled in every later session (one repeat, then 8 of 8 fresh sessions). The compiler downloaded each asset once only. It now retries transient failures (HTTP 408/425/429/5xx gateway statuses, lost connections) up to three times after 0.5, 1.5 and 3 s, and the error names the asset. Permanent statuses, size limits and SHA-256 mismatches still fail at once. Not covered: failed loading of the worker's own modules, and the phase 08 service worker install. iPadOS acceptance NOT RUN.

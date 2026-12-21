@@ -124,7 +124,8 @@ scheduler.dispose();
 ## Pinned engine
 
 Phase 07-09 CI and `scripts/phase08/stage.py` consume one experimental engine
-(-Oz final link, 128 MiB initial memory) identified by content only:
+(-Oz final link, 128 MiB initial memory, Wasm locals coalesced after the GC
+pointer spill; see `docs/adr/phase05-wasm-locals.md`) identified by content only:
 `scripts/ci/pinned-engine.json` holds the manifest and asset SHA-256 and the
 original build run (provenance). The GitHub artifacts that store it are
 interchangeable retrieval sources listed under `archives`; repository artifact
