@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "profile": "oz-memory-128-locals",
+  "lilypond": "2.26.0",
+  "origin": {
+    "description": "Source-built experimental engine: phase 01 clean build, phase 05 -Oz final link with 128 MiB initial memory, Wasm locals coalesced after the GC pointer spill (docs/adr/phase05-wasm-locals.md). Provenance identity: never changes when the engine is re-archived.",
+    "buildRunId": 50671159850,
+    "buildCommit": "5149dac5d2123dabc39b273959c1b50fd8ead9e2",
+    "emscripten": "6.0.9-git (4e4223852a0835923411059a3929907d7df1232e)",
+    "binaryen": "132 (132-49-gd03c25ea4)",
+    "replaces": {
+      "profile": "oz-memory-128",
+      "manifestSha256": "0e55b713c31a44bbacd366584d8378d2ddb468a29f0ae08e42530be51b97822c",
+      "lilypondWasm": "511c5832e9534330657305882e368291edbea4fb5d70530f7f14d0138713db1e",
+      "buildRunId": 50075003325
+    }
+  },
+  "manifestSha256": "48b78607bd4d229f83d05ebb4799a22b179cf67a13064116b495bd84a23cc7f9",
+  "assets": {
+    "lilypond.mjs": "b6cd94af9c856465896eb41a6dd1393f96dd5d055cf8d182e6edafc0394b93c1",
+    "lilypond.wasm": "a92d1c19973a1893c95be4d2a0213d548de68502c96a000dba151c4bd12679e9",
+    "runtime.data.bin": "00ed44c35194be89c9350ff7f195f6a55a96f9fe8b45b782aa6d2ce3823abe2b"
+  },
+  "archives": [
+    {
+      "description": "First build of this engine (pinned-engine-rebuild.yml at 5149dac). Uploaded as a mismatch artifact because the pin still named the previous engine; content is verified against manifestSha256 and assets like any archive.",
+      "runId": 50671159850,
+      "artifactId": 17386414906,
+      "name": "pinned-engine-mismatch-50671159850-1",
+      "zipSha256": "94c77c5848f44620a41cc5543f430e8845608eaf29c56169281b75a6d562d3be",
+      "expiresAt": "2026-12-27T19:42:15Z"
+    }
+  ]
+}
