@@ -16,7 +16,7 @@ One row per gate of the plan's acceptance matrix, with the latest state on the i
 | Offline | 08, 10 | PASS desktop / NOT RUN devices | Install, offline compile, upgrade, rollback, backup on four desktop engines 50311041097 ([08](reports/08-offline-storage-distribuzione.md)) | PWA and WebViews on devices, quota pressure phase 10 |
 | Security | 09 | PASS tested cases / BLOCKED | Protocol, isolation, CSP, cache, limits ([09](reports/09-security.md)) | Linked SBOM and full OSV coverage BLOCKED; exhaustive host audit open |
 | Web browsers | 10 | PASS Playwright desktop / NOT RUN Safari | Chromium 161, Firefox 162, WebKit 27.2 for phases 07–09 | Real Safari on macOS; desktop WebKit is not Safari |
-| iPad | 10 | NOT RUN | — | Safari/PWA and WKWebView on a physical iPad |
+| iPad | 10 | PASS demo in Safari (tested scope) / NOT RUN | iPadOS 27.2: demo and phase 04 corpus compile in a Safari worker after the stack fix ([ADR](adr/phase05-wasm-locals.md), [status](status.md)) | PWA, WKWebView, other iPadOS versions; phase 10 measurements |
 | Android | 10 | NOT RUN | — | Chrome/PWA and System WebView on a physical device |
 | Licenses/store | 09, 11 | BLOCKED | Inventory and source candidates ([licenses](../licenses/phase09-distribution.md)) | Corresponding source, legal and store review |
 | Package | 11 | NOT RUN | Private npm staging and clean consumers PASS in phase 08 (test bundle only) | RC, versioned tarball, release CI |

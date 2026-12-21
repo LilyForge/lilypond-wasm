@@ -146,7 +146,7 @@ longest, together with the static `archives` in the pin. Discovery chooses
 only the download source; `verify` still decides. No commit is needed to
 refresh:
 
-    gh run rerun 50248933973   # before the newest copy expires (7-day cap)
+    gh run rerun 50748094138   # before the newest copy expires (7-day cap)
 
 GitHub allows re-running a workflow run for 30 days after it started; after
 that, start a new rebuild by pushing a change to one of its trigger paths. Never
@@ -191,7 +191,7 @@ change.
 
 ## Phase 08 — experimental offline distribution
 
-Use the phase07 evidence ZIP from run 50075003325 (artifact 17134530183, SHA-256 bf3f3c410cbe10699f9d4b03d25a078ea24f24e4a254bffd7a44fbc566eddb1e; see [Pinned engine](#pinned-engine)). This stage intentionally refuses different engine bytes. Extract it locally, then:
+Use an archive of the pinned engine (`python3 scripts/ci/pinned_engine.py resolve`; see [Pinned engine](#pinned-engine)). This stage intentionally refuses different engine bytes. Extract it locally, then:
 
     python3 scripts/phase08/stage.py evidence/phase07-browser/dist work/offline-app
     python3 -m http.server 8000 --bind 127.0.0.1 --directory work/offline-app
