@@ -191,7 +191,7 @@ change.
 
 ## Phase 08 — experimental offline distribution
 
-Use an archive of the pinned engine (`python3 scripts/ci/pinned_engine.py resolve`; see [Pinned engine](#pinned-engine)). This stage intentionally refuses different engine bytes. Extract it locally, then:
+Use an archive of the pinned engine (`python3 scripts/ci/pinned_engine.py resolve`; see [Pinned engine](#pinned-engine)). This stage intentionally refuses different engine bytes. Extract it into `evidence/`; `python3 scripts/ci/pinned_engine.py verify evidence` prints its `dist` directory (below, `evidence/phase07-browser/dist`; in a rebuild archive it is under `pinned-archive/`). Then:
 
     python3 scripts/phase08/stage.py evidence/phase07-browser/dist work/offline-app
     python3 -m http.server 8000 --bind 127.0.0.1 --directory work/offline-app
