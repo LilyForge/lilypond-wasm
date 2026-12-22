@@ -1,6 +1,6 @@
 # Phase 10 — Validation on browsers, iPadOS and Android (2026-12-22)
 
-Base: 76aaa4ff76fd976124e6f38deb5672b55108aa62 (`phase09-security`). Changes are on branch `phase10-validation`, not pushed. Engine in every run: the pinned `oz-memory-128-locals` (`lilypond.wasm` a92d1c19…, rebuild artifact `pinned-engine-50748094138-1`, verified against `scripts/ci/pinned-engine.json`). Comparison engine: pinned Sightread 0.2.0 / engine v0.1.1, three assets verified against `build/sightread-baseline.json`.
+Base: 76aaa4ff76fd976124e6f38deb5672b55108aa62 (`phase09-security`). Changes are on branch `phase10-validation`, pushed; no PR. Engine in every run: the pinned `oz-memory-128-locals` (`lilypond.wasm` a92d1c19…, rebuild artifact `pinned-engine-50748094138-1`, verified against `scripts/ci/pinned-engine.json`). Comparison engine: pinned Sightread 0.2.0 / engine v0.1.1, three assets verified against `build/sightread-baseline.json`.
 
 Evidence: [`benchmarks/archives/phase10-20261222/`](../../benchmarks/archives/phase10-20261222/summary.md) (summary, per-run JSON, `trials.csv`; device serials, UDIDs, names and LAN addresses removed). Reproduction: [device test plan](../device-test-plan.md).
 
@@ -15,7 +15,7 @@ The engine produces the same SVG and MIDI on every target measured, and works of
 | `scripts/phase10/` | Suite, harness page, staging, drivers, static server, offline scenario, summary tool, Android WebView host, WKWebView host |
 | `tests/phase10/` | 5 Node and 4 Python tests without engine |
 | `scripts/phase08/stage.py` | `stage()` accepts extra release files; release metadata takes the engine profile from the pin (it still said `oz-memory-128`) |
-| `.github/workflows/regression.yml` | Runs the phase 10 tests (not yet run in CI) |
+| `.github/workflows/regression.yml` | Runs the phase 10 tests |
 | `docs/` | This report, support policy, test plan, ADR, gates, status; amendments to the phase 05 and 06 ADRs |
 
 `packages/compiler` is unchanged. No desktop repository change.
@@ -132,7 +132,8 @@ Harness defects found and fixed during the phase (not engine defects): DevTools 
 | `node --test` over phases 02, 03, 06, 08, 09, 10 | Node 25.8.1 (CI pins 24) | 51/51 PASS |
 | `tsc` 5.8.3 public contract; syntax of all scripts | Mac | PASS |
 | `scripts/browsers/phase08.mjs firefox` with the Vite step removed in a temporary copy | Playwright Firefox 162 | PASS; **Vite step NOT RUN** (package not cached, download not authorized) |
-| Phase 07 and 09 browser suites, CI | — | NOT RUN (compiler unchanged; nothing pushed) |
+| Phase 07 and 09 browser suites, local | — | NOT RUN (compiler unchanged); run in CI, next row |
+| Regression [51049006678](https://github.com/LilyForge/lilypond-wasm/actions/runs/51049006678) on f7f102a: unit tier with the phase 10 tests, phase 07/08/09 browser suites (Vite step included), restart cost | Linux CI | PASS (the three per-engine `phase09 protocol` jobs are skipped; the single protocol job passed) |
 | Playwright WebKit | macOS 14 | BLOCKED: build 2251 rejects a protocol setting (`Unknown setting: PushAPIEnabled`); Linux CI covers it for earlier phases |
 | Playwright Chromium 161 | — | NOT RUN (not installed; installed Google Chrome used) |
 
@@ -180,6 +181,5 @@ Single device per class; few trials on slow targets; thermal state not recorded 
 2. Run the manual checklist on the iPad; build the WKWebView host with a matching Xcode.
 3. Measure a mid-range Android and finish the Xiaomi run, including WebView.
 4. Investigate P10-1 before claiming orchestral use; evaluate `adaptive` as default (P10-2 needs a product answer besides it).
-5. Push when authorized and run the regression in CI (Node 24, Playwright engines, Vite step).
 
 Phase 11 is not started by this work.
