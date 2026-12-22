@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LilyPond WASM device validation</title>
+<style>body{font:16px system-ui;margin:1rem}button,select,input{font:inherit;padding:.7rem;margin:.2rem}textarea{width:100%;height:12rem;box-sizing:border-box;font:12px monospace}#log{white-space:pre-wrap;font:12px monospace}.bad{color:#b00}</style>
+<h1>Device validation (phase 10)</h1>
+<p>Only synthetic fixtures are compiled. Results stay on this device until you export them.</p>
+<p><label>Device label <input id="device" placeholder="e.g. iPad Air 13 M3"></label>
+<label>Profile <select id="profile"><option value="smoke">smoke</option><option value="quick" selected>quick</option><option value="full">full</option></select></label></p>
+<p><button id="start">Run suite</button><button id="install">Install for offline use</button><button id="share">Share / save JSON</button><button id="csv">Save CSV</button><button id="copy">Copy JSON</button><button id="clear">Clear results</button></p>
+<p id="status" role="status">Idle.</p>
+<details open><summary>Manual checks (tick after doing them; they are recorded in the export)</summary>
+<ol id="manual">
+<li><label><input type="checkbox" data-check="background"> Start "Run suite", switch to another app for 60 s, come back: the run continues or reports an error you can read.</label></li>
+<li><label><input type="checkbox" data-check="rotate"> Rotate portrait ↔ landscape during a run: the page stays usable.</label></li>
+<li><label><input type="checkbox" data-check="low-power"> Turn on Low Power Mode / Battery Saver and run the quick profile again.</label></li>
+<li><label><input type="checkbox" data-check="airplane"> After "Offline ready", enable Airplane Mode, close and reopen, run the quick profile.</label></li>
+<li><label><input type="checkbox" data-check="workflow"> In the editor page (index.html): type with the keyboard, compile, tap a note, export PDF.</label></li>
+</ol></details>
+<textarea id="out" readonly aria-label="Results JSON"></textarea>
+<div id="log" aria-live="polite"></div>
+<script type="module" src="./harness.mjs"></script></html>

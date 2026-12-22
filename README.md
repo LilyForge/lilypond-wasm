@@ -189,6 +189,10 @@ phase 06 runtime, phase 07 preview build and the pinned engine rebuild. Their
 last results are recorded in `docs/status.md`; run them when their inputs
 change.
 
+## Phase 10 — device validation (experimental)
+
+Harness, drivers and minimal WebView/WKWebView hosts live in `scripts/phase10/`; results stay on the device until exported. Build with `python3 scripts/phase10/build.py DIST work/phase10/site`, then follow the [device test plan](docs/device-test-plan.md). Results and limits: [report](docs/reports/10-validazione-mobile.md), [support policy](docs/support-policy.md). Local tests: `node --test tests/phase10/*.test.mjs` and `python3 -m unittest discover -s tests/phase10 -v`.
+
 ## Phase 08 — experimental offline distribution
 
 Use an archive of the pinned engine (`python3 scripts/ci/pinned_engine.py resolve`; see [Pinned engine](#pinned-engine)). This stage intentionally refuses different engine bytes. Extract it into `evidence/`; `python3 scripts/ci/pinned_engine.py verify evidence` prints its `dist` directory (below, `evidence/phase07-browser/dist`; in a rebuild archive it is under `pinned-archive/`). Then:

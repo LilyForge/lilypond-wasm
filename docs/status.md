@@ -1,8 +1,12 @@
-# Status — phase 09 experimental hardening; release blocked
+# Status — phase 10 device validation; release blocked
 
 Current state of every acceptance gate: [docs/gates.md](gates.md); features: [docs/features.md](features.md). The sections below are the chronological log.
 
 Maintainer approved GPL-3.0-or-later and bounded Linux CI on 2026-12-10. Phase 01 source build and runtime smoke passed on run 48755054581; same-host repeatability passed on run 48767604094; independent host reconstruction and remaining gates pending. Desktop repository unchanged.
+
+## Phase 10 device validation (2026-12-22)
+
+Physical iPad Air 13 M3 (Safari 27.2), Huawei Android 7 2 GB (Chrome and WebView 114), Xiaomi 13 Pro (Chrome, partial), and Chrome, Firefox, Safari, WKWebView on macOS, all on the pinned engine. SVG and MIDI byte-identical across hosts; offline scenario PASS on iPad Safari, Android Chrome and desktop. Sightread fails every corpus compile on the iPad. Gates: iPadOS release BLOCKED (no physical WKWebView), Android release FAIL (only complete Android evidence misses the interactive budget). Large-score SVG time and preview starvation on slow devices recorded as open defects. See [report](reports/10-validazione-mobile.md), [support policy](support-policy.md), [test plan](device-test-plan.md). On branch `phase10-validation`, not pushed, not run in CI.
 
 ## Worker stack overflow on iPadOS (2026-12-20)
 

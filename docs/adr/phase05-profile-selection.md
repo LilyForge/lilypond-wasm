@@ -13,3 +13,8 @@ Condition (blocking any mobile claim, to close before or at the start of phase 1
 Not decided here: folding the relink into the phase 01 recipe (packaging, phase 11; would change build inputs and must reproduce the pinned bytes), PGO/LTO/binary splitting (deferred), release approval, mobile memory benefit (plausible, not demonstrated: no RSS, retained heap or device data).
 
 Alternatives: keep -O2/256 MiB (would require re-validating phases 07–09 and a new pin, for no measured benefit); defer to phase 10 and measure both profiles on devices (doubles scarce physical-device time; the fallback stays available if the condition fails).
+
+
+## Amendment 2026-12-22 (phase 10)
+
+The open condition is met: compiled scores and held allocations grew linear memory beyond 128 MiB on physical devices (856 MiB for 128 bars on ten staves on an iPad Air M3; 382 MiB on a 2 GB Android tablet). No profile change. [Report](../reports/10-validazione-mobile.md).

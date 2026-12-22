@@ -1,0 +1,1294 @@
+{
+  "status": "PASS",
+  "browser": {
+    "name": "firefox",
+    "version": "162.0.1",
+    "playwright": "1.66.1"
+  },
+  "checks": [
+    "clean npm package: actual SVG/PDF/MIDI",
+    "bundled host probe in firefox, without service worker",
+    "memory probe: engine declaration, fresh instances, growth to 1 GiB",
+    "fresh verified offline install",
+    "offline reload controlled by same release with static origin disconnected",
+    "IndexedDB snapshot restored after offline reload",
+    "offline multifile compile compilation",
+    "Scheme evaluated during offline engraving",
+    "offline multifile pdf compilation",
+    "pdf signature",
+    "offline multifile midi compilation",
+    "midi signature",
+    "offline multifile svg compilation",
+    "svg signature",
+    "zero compiler/app HTTP requests during offline jobs: [{\"path\":\"/app/sw.js\",\"serviceWorker\":\"script\",\"fetchDest\":\"serviceworker\",\"denied\":true},{\"path\":\"/app/sw.js\",\"serviceWorker\":\"script\",\"fetchDest\":\"serviceworker\",\"denied\":true},{\"path\":\"/app/sw.js\",\"serviceWorker\":\"script\",\"fetchDest\":\"serviceworker\",\"denied\":true},{\"path\":\"/app/sw.js\",\"serviceWorker\":\"script\",\"fetchDest\":\"serviceworker\",\"denied\":true},{\"path\":\"/app/sw.js\",\"serviceWorker\":\"script\",\"fetchDest\":\"serviceworker\",\"denied\":true},{\"path\":\"/app/sw.js\",\"serviceWorker\":\"script\",\"fetchDest\":\"serviceworker\",\"denied\":true},{\"path\":\"/app/sw.js\",\"serviceWorker\":\"script\",\"fetchDest\":\"serviceworker\",\"denied\":true},{\"path\":\"/app/sw.js\",\"serviceWorker\":\"script\",\"fetchDest\":\"serviceworker\",\"denied\":true},{\"path\":\"/app/sw.js\",\"serviceWorker\":\"script\",\"fetchDest\":\"serviceworker\",\"denied\":true},{\"path\":\"/app/sw.js\",\"serviceWorker\":\"script\",\"fetchDest\":\"serviceworker\",\"denied\":true}]",
+    "only browser-managed SW script check attempted at disconnected origin",
+    "eviction fixture removed runtime asset",
+    "partial cache rejects readiness offline",
+    "compile blocked on missing asset",
+    "online asset repair",
+    "repair retains saved project",
+    "corrupt update fails installation",
+    "previous release still active after failed upgrade",
+    "corrected upgrade waiting, no forced update",
+    "old release remains active in open client",
+    "new release activates after old client closes",
+    "upgrade retains project",
+    "previous release verifies as rollback",
+    "rollback activates previous version",
+    "rollback retains project",
+    "actual portable project download",
+    "export contains saved multifile source",
+    "simulated project database eviction",
+    "release still loads after project storage loss",
+    "evicted project does not falsely appear restored",
+    "portable backup restores project without network",
+    "invalid import preserves restored project",
+    "fresh manifest mismatch refuses install",
+    "fresh install never claims readiness"
+  ],
+  "requests": [
+    "/consumer/index.html",
+    "/consumer/consumer.mjs",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/index.mjs",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/protocol.mjs",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/snapshot.mjs",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/scheduler.mjs",
+    "/favicon.ico",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/worker.mjs",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/protocol.mjs",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/snapshot.mjs",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/engine.mjs",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/vfs.mjs",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/dist/manifest.json",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/dist/lilypond.wasm",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/dist/runtime.data.bin",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/dist/lilypond.mjs",
+    "/consumer/node_modules/@lilyforge/lilypond-wasm/dist/lilypond.mjs",
+    "/native/host.html",
+    "/native/host.mjs",
+    "/native/packages/compiler/index.mjs",
+    "/native/packages/compiler/snapshot.mjs",
+    "/native/packages/compiler/protocol.mjs",
+    "/native/packages/compiler/scheduler.mjs",
+    "/native/packages/compiler/worker.mjs",
+    "/native/packages/compiler/protocol.mjs",
+    "/native/packages/compiler/snapshot.mjs",
+    "/native/packages/compiler/engine.mjs",
+    "/native/packages/compiler/vfs.mjs",
+    "/native/dist/manifest.json",
+    "/native/dist/lilypond.wasm",
+    "/native/dist/runtime.data.bin",
+    "/native/dist/lilypond.mjs",
+    "/native/dist/lilypond.mjs",
+    "/native/memory.html?ceilingMiB=1024",
+    "/native/memory.mjs",
+    "/native/dist/lilypond.wasm",
+    "/app/",
+    "/app/offline.mjs",
+    "/app/sw.js",
+    "/app/release.json",
+    "/app/app.webmanifest",
+    "/app/demo.mjs",
+    "/app/dist/lilypond.mjs",
+    "/app/dist/lilypond.wasm",
+    "/app/dist/manifest.json",
+    "/app/dist/runtime.data.bin",
+    "/app/host.html",
+    "/app/host.mjs",
+    "/app/icon-192.png",
+    "/app/icon-512.png",
+    "/app/index.html",
+    "/app/memory.html",
+    "/app/memory.mjs",
+    "/app/offline.mjs",
+    "/app/packages/compiler/engine.mjs",
+    "/app/packages/compiler/index.mjs",
+    "/app/packages/compiler/package.json",
+    "/app/packages/compiler/project-store.mjs",
+    "/app/packages/compiler/protocol.mjs",
+    "/app/packages/compiler/scheduler.mjs",
+    "/app/packages/compiler/snapshot.mjs",
+    "/app/packages/compiler/vfs.mjs",
+    "/app/packages/compiler/worker.mjs",
+    "/app/recover.html",
+    "/app/recover.mjs",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/release.json",
+    "/app/dist/runtime.data.bin",
+    "/app/sw.js",
+    "/app/release.json",
+    "/app/app.webmanifest",
+    "/app/demo.mjs",
+    "/app/dist/lilypond.mjs",
+    "/app/sw.js",
+    "/app/release.json",
+    "/app/app.webmanifest",
+    "/app/demo.mjs",
+    "/app/dist/lilypond.mjs",
+    "/app/dist/lilypond.wasm",
+    "/app/dist/manifest.json",
+    "/app/dist/runtime.data.bin",
+    "/app/host.html",
+    "/app/host.mjs",
+    "/app/icon-192.png",
+    "/app/icon-512.png",
+    "/app/index.html",
+    "/app/memory.html",
+    "/app/memory.mjs",
+    "/app/offline.mjs",
+    "/app/packages/compiler/engine.mjs",
+    "/app/packages/compiler/index.mjs",
+    "/app/packages/compiler/package.json",
+    "/app/packages/compiler/project-store.mjs",
+    "/app/packages/compiler/protocol.mjs",
+    "/app/packages/compiler/scheduler.mjs",
+    "/app/packages/compiler/snapshot.mjs",
+    "/app/packages/compiler/vfs.mjs",
+    "/app/packages/compiler/worker.mjs",
+    "/app/recover.html",
+    "/app/recover.mjs",
+    "/activation.html",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/activation.html",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/broken/",
+    "/broken/offline.mjs",
+    "/broken/sw.js",
+    "/broken/release.json"
+  ],
+  "blockedRequests": [
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js",
+    "/app/sw.js"
+  ],
+  "requestDetails": [
+    {
+      "path": "/consumer/index.html",
+      "serviceWorker": null,
+      "fetchDest": "document",
+      "denied": false
+    },
+    {
+      "path": "/consumer/consumer.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/index.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/protocol.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/snapshot.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/scheduler.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/favicon.ico",
+      "serviceWorker": null,
+      "fetchDest": "image",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/worker.mjs",
+      "serviceWorker": null,
+      "fetchDest": "worker",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/protocol.mjs",
+      "serviceWorker": null,
+      "fetchDest": "worker",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/snapshot.mjs",
+      "serviceWorker": null,
+      "fetchDest": "worker",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/engine.mjs",
+      "serviceWorker": null,
+      "fetchDest": "worker",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/vfs.mjs",
+      "serviceWorker": null,
+      "fetchDest": "worker",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/dist/manifest.json",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/dist/lilypond.wasm",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/dist/runtime.data.bin",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/dist/lilypond.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/consumer/node_modules/@lilyforge/lilypond-wasm/dist/lilypond.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/native/host.html",
+      "serviceWorker": null,
+      "fetchDest": "document",
+      "denied": false
+    },
+    {
+      "path": "/native/host.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/native/packages/compiler/index.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/native/packages/compiler/snapshot.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/native/packages/compiler/protocol.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/native/packages/compiler/scheduler.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/native/packages/compiler/worker.mjs",
+      "serviceWorker": null,
+      "fetchDest": "worker",
+      "denied": false
+    },
+    {
+      "path": "/native/packages/compiler/protocol.mjs",
+      "serviceWorker": null,
+      "fetchDest": "worker",
+      "denied": false
+    },
+    {
+      "path": "/native/packages/compiler/snapshot.mjs",
+      "serviceWorker": null,
+      "fetchDest": "worker",
+      "denied": false
+    },
+    {
+      "path": "/native/packages/compiler/engine.mjs",
+      "serviceWorker": null,
+      "fetchDest": "worker",
+      "denied": false
+    },
+    {
+      "path": "/native/packages/compiler/vfs.mjs",
+      "serviceWorker": null,
+      "fetchDest": "worker",
+      "denied": false
+    },
+    {
+      "path": "/native/dist/manifest.json",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/native/dist/lilypond.wasm",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/native/dist/runtime.data.bin",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/native/dist/lilypond.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/native/dist/lilypond.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/native/memory.html?ceilingMiB=1024",
+      "serviceWorker": null,
+      "fetchDest": "document",
+      "denied": false
+    },
+    {
+      "path": "/native/memory.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/native/dist/lilypond.wasm",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/",
+      "serviceWorker": null,
+      "fetchDest": "document",
+      "denied": false
+    },
+    {
+      "path": "/app/offline.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": false
+    },
+    {
+      "path": "/app/release.json",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/app.webmanifest",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/demo.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/dist/lilypond.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/dist/lilypond.wasm",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/dist/manifest.json",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/dist/runtime.data.bin",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/host.html",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/host.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/icon-192.png",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/icon-512.png",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/index.html",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/memory.html",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/memory.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/offline.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/engine.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/index.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/package.json",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/project-store.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/protocol.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/scheduler.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/snapshot.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/vfs.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/worker.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/recover.html",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/recover.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/release.json",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/dist/runtime.data.bin",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": false
+    },
+    {
+      "path": "/app/release.json",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/app.webmanifest",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/demo.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/dist/lilypond.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": false
+    },
+    {
+      "path": "/app/release.json",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/app.webmanifest",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/demo.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/dist/lilypond.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/dist/lilypond.wasm",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/dist/manifest.json",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/dist/runtime.data.bin",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/host.html",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/host.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/icon-192.png",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/icon-512.png",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/index.html",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/memory.html",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/memory.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/offline.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/engine.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/index.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/package.json",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/project-store.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/protocol.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/scheduler.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/snapshot.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/vfs.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/packages/compiler/worker.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/recover.html",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/app/recover.mjs",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    },
+    {
+      "path": "/activation.html",
+      "serviceWorker": null,
+      "fetchDest": "document",
+      "denied": false
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": false
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": false
+    },
+    {
+      "path": "/activation.html",
+      "serviceWorker": null,
+      "fetchDest": "document",
+      "denied": false
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/app/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": true
+    },
+    {
+      "path": "/broken/",
+      "serviceWorker": null,
+      "fetchDest": "document",
+      "denied": false
+    },
+    {
+      "path": "/broken/offline.mjs",
+      "serviceWorker": null,
+      "fetchDest": "script",
+      "denied": false
+    },
+    {
+      "path": "/broken/sw.js",
+      "serviceWorker": "script",
+      "fetchDest": "serviceworker",
+      "denied": false
+    },
+    {
+      "path": "/broken/release.json",
+      "serviceWorker": null,
+      "fetchDest": "empty",
+      "denied": false
+    }
+  ],
+  "pageLog": [
+    {
+      "type": "worker",
+      "url": "http://127.0.0.1:59292/consumer/node_modules/@lilyforge/lilypond-wasm/worker.mjs"
+    },
+    {
+      "type": "console",
+      "level": "warning",
+      "text": "[JavaScript Warning: \"The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.\"]"
+    },
+    {
+      "type": "console",
+      "level": "warning",
+      "text": "[JavaScript Warning: \"The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.\"]"
+    },
+    {
+      "type": "worker",
+      "url": "http://127.0.0.1:59292/native/packages/compiler/worker.mjs"
+    },
+    {
+      "type": "console",
+      "level": "warning",
+      "text": "[JavaScript Warning: \"The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.\"]"
+    },
+    {
+      "type": "console",
+      "level": "warning",
+      "text": "[JavaScript Warning: \"The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.\"]"
+    },
+    {
+      "type": "probe",
+      "label": "first release installed",
+      "state": {
+        "offlineState": "Offline ready — 641d0936828f (28.9 MiB cached).",
+        "controlled": true,
+        "active": "activated",
+        "caches": [
+          {
+            "name": "60edafb3530676fb",
+            "entries": 27,
+            "marker": true
+          }
+        ],
+        "storage": {
+          "usage": 23067545,
+          "quota": 10737418240
+        },
+        "persisted": false,
+        "waitingStatus": null,
+        "controllerStatus": {
+          "ready": true,
+          "release": "641d0936828ff0c929458adb040375773b6d442cc1b418f960edafb3530676fb",
+          "bytes": 30252330
+        }
+      }
+    },
+    {
+      "type": "worker",
+      "url": "http://127.0.0.1:59292/app/packages/compiler/worker.mjs"
+    },
+    {
+      "type": "console",
+      "level": "warning",
+      "text": "[JavaScript Warning: \"The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.\"]"
+    },
+    {
+      "type": "console",
+      "level": "warning",
+      "text": "[JavaScript Warning: \"The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.\"]"
+    },
+    {
+      "type": "console",
+      "level": "warning",
+      "text": "[JavaScript Warning: \"The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.\"]"
+    },
+    {
+      "type": "console",
+      "level": "warning",
+      "text": "[JavaScript Warning: \"The WebAssembly exception handling 'try' instruction is deprecated and should no longer be used. Please recompile to use the 'try_table' instruction instead.\"]"
+    },
+    {
+      "type": "probe",
+      "label": "corrected upgrade waiting",
+      "state": {
+        "offlineState": "Installing recover.mjs…",
+        "controlled": true,
+        "active": "activated",
+        "waiting": "installed",
+        "caches": [
+          {
+            "name": "60edafb3530676fb",
+            "entries": 27,
+            "marker": true
+          },
+          {
+            "name": "da5d178a02acabe6",
+            "entries": 27,
+            "marker": true
+          }
+        ],
+        "storage": {
+          "usage": 45411674,
+          "quota": 10737418240
+        },
+        "persisted": false,
+        "waitingStatus": {
+          "ready": true,
+          "release": "5476ad44a2a4c60240f3576513d4255746d87359d38a2f10da5d178a02acabe6",
+          "bytes": 30252330
+        },
+        "controllerStatus": {
+          "ready": true,
+          "release": "641d0936828ff0c929458adb040375773b6d442cc1b418f960edafb3530676fb",
+          "bytes": 30252330
+        }
+      }
+    },
+    {
+      "type": "activation",
+      "ms": 4,
+      "activated": true,
+      "last": {
+        "active": "activated",
+        "waiting": null,
+        "installing": null
+      }
+    },
+    {
+      "type": "probe",
+      "label": "reopened after upgrade",
+      "state": {
+        "offlineState": "Verifying offline assets…",
+        "controlled": true,
+        "active": "activated",
+        "caches": [
+          {
+            "name": "60edafb3530676fb",
+            "entries": 27,
+            "marker": true
+          },
+          {
+            "name": "da5d178a02acabe6",
+            "entries": 27,
+            "marker": true
+          }
+        ],
+        "storage": {
+          "usage": 45407370,
+          "quota": 10737418240
+        },
+        "persisted": false,
+        "waitingStatus": null,
+        "controllerStatus": {
+          "ready": true,
+          "release": "5476ad44a2a4c60240f3576513d4255746d87359d38a2f10da5d178a02acabe6",
+          "bytes": 30252330
+        }
+      }
+    },
+    {
+      "type": "activation",
+      "ms": 5,
+      "activated": true,
+      "last": {
+        "active": "activated",
+        "waiting": null,
+        "installing": null
+      }
+    }
+  ]
+}

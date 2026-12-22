@@ -25,7 +25,7 @@ def verify_engine(dist):
     if (dist/'lilypond.wasm').read_bytes()[:8] != b'\0asm\1\0\0\0': raise ValueError('Wasm magic')
     return manifest
 
-def stage(dist, target, variant='initial'):
+def stage(dist, target, variant='initial', extra=None):
     manifest = verify_engine(dist)
     if target.exists(): raise ValueError('Stage must be a new directory')
     target.mkdir(parents=True)
@@ -43,6 +43,10 @@ def stage(dist, target, variant='initial'):
     (target/'index.html').write_text(html)
     for name in ['offline.mjs','app.webmanifest','recover.html','recover.mjs','icon-192.png','icon-512.png','host.html','host.mjs','memory.html','memory.mjs']: shutil.copyfile(ROOT/'scripts/phase08'/name,target/name)
     shutil.copyfile(ROOT/'scripts/phase07/demo.mjs',target/'demo.mjs')
+    # Additional release files (the phase 10 device harness); never replace a shell file.
+    for name, data in (extra or {}).items():
+        if (target/name).exists(): raise ValueError(f'Extra file would replace a release file: {name}')
+        (target/name).write_bytes(data)
     files = []
     for path in sorted(target.rglob('*')):
         if path.is_file() and path.suffix in MIME:
@@ -51,7 +55,7 @@ def stage(dist, target, variant='initial'):
                    'gzipBytes':len(gzip.compress(data,mtime=0)),'mime':MIME[path.suffix]}
             files.append(row)
     sw = (ROOT/'scripts/phase08/sw.js').read_text()
-    release = {'schemaVersion':1,'engine':{'lilypond':'2.26.0','profile':'oz-memory-128',
+    release = {'schemaVersion':1,'engine':{'lilypond':'2.26.0','profile':ENGINE_PIN['profile'],
                'emscripten':'6.0.9-git (4e4223852a0835923411059a3929907d7df1232e)',
                'binaryen':'132 (132-49-gd03c25ea4)','artifactRun':ENGINE_PIN['origin']['buildRunId'],
                'runtimeUnpackedBytes':manifest['files'][-1]['unpackedBytes'],
