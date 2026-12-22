@@ -120,7 +120,7 @@ Orchestral corpus score (ten staves, 24 bars) in SVG: not possible within 300 s 
 | P10-2 | Blocking for slow devices | Rapid typing starves the preview when a compile outlasts the pauses |
 | P10-3 | Open | Xiaomi new-worker load rose to 5.9 s after repeated termination |
 | P10-4 | Usability | Point-and-click targets too small for touch |
-| P10-5 | Release blocker | 2 GB Android 7 class is outside the interactive budget |
+| P10-5 | Out of scope (maintainer, 2026-12-22) | 2 GB Android 7 class is outside the interactive budget; declared unsupported |
 
 Harness defects found and fixed during the phase (not engine defects): DevTools rejections were swallowed; `storage.persist()` blocked installation on Firefox; a second tab with the same run ID interrupted a run; Sightread's MIDI was decoded as SVG.
 
@@ -177,7 +177,7 @@ Single device per class; few trials on slow targets; thermal state not recorded 
 
 ## Handoff to phase 11
 
-1. Decide the support policy (proposed) and whether the 2 GB Android class is out of scope.
+1. Approve the rest of the support policy (proposed); 2 GB Android tablets were declared unsupported on 2026-12-22.
 2. Run the manual checklist on the iPad; build the WKWebView host with a matching Xcode.
 3. Measure a mid-range Android and finish the Xiaomi run, including WebView.
 4. Investigate P10-1 before claiming orchestral use; evaluate `adaptive` as default (P10-2 needs a product answer besides it).

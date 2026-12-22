@@ -1,13 +1,13 @@
 # Support policy (experimental, proposed)
 
-Derived only from the [phase 10 evidence](reports/10-validazione-mobile.md) on engine `oz-memory-128-locals`. No release exists; "supported" means tested and within the interactive budget in the measured scope. It is not a promise for other models, OS or browser versions. Status: proposed, maintainer approval pending ([ADR](adr/phase10-support-policy.md)).
+Derived only from the [phase 10 evidence](reports/10-validazione-mobile.md) on engine `oz-memory-128-locals`. No release exists; "supported" means tested and within the interactive budget in the measured scope. It is not a promise for other models, OS or browser versions. Status: proposed, maintainer approval pending, except that the maintainer decided on 2026-12-22 that 2 GB Android tablets are unsupported ([ADR](adr/phase10-support-policy.md)).
 
 | Tier | Target (exact tested versions) | What was seen |
 |---|---|---|
 | Tested, within interactive budget | Safari on iPadOS 27.2, iPad Air 13-inch (M3) | Warm simple score 0.43 s; offline after install; 128-bar, ten-staff score completes in 143 s |
 | Tested, within interactive budget | Google Chrome 159 and Safari 26.6.1 on macOS 14.8.9 (M3 Max); Firefox 162 (Playwright build) | Warm 0.47–0.58 s (Firefox slightly over the 0.5 s target) |
 | Works, slower than budget | Chrome 159 on Xiaomi 13 Pro, Android 16 (partial run) | Warm 1.3 s; orchestral SVG 108 s |
-| Compiles correctly, not usable interactively | Chrome 114 and System WebView on Huawei AGS-L09, Android 7.0, 2 GB | Warm 12–13 s; rapid typing publishes no preview until it stops; orchestral SVG exceeds 300 s |
+| Unsupported: Android tablets with 2 GB RAM (may work, no timing or completion guarantee) | Measured on one: Chrome 114 and System WebView on Huawei AGS-L09, Android 7.0 | Warm 12–13 s; rapid typing publishes no preview until it stops; orchestral SVG exceeds 300 s |
 | Not verified | iPad and iPhone WKWebView, iPhone Safari, Home Screen PWA, Airplane Mode, any low-resource iPad, any mid-range Android, other versions | NOT RUN |
 
 Required features: secure context, module workers, `DecompressionStream`, WebAssembly, Web Crypto; offline use adds Service Worker and Cache API. A native host on its own scheme must opt that scheme in (`allowedSchemes`).
